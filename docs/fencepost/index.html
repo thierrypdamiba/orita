@@ -1281,6 +1281,13 @@
     actually closed. The page is a durable written record that says something was fixed which,
     in fact, was not. Asks the oath for no new scope — <code>SearchPages</code> and
     <code>ListIssues</code> both already cleared by the prior task.</p>
+    <p><b><a href="https://github.com/thierrypdamiba/orita/tree/main/fencepost/RECIPES/notion-page-claims-unmerged-pr">notion-page-claims-unmerged-pr</a></b>
+    — the hundred-seventeenth, the PR-side twin of the recipe above: a Notion page's own
+    title+body text claims a PR shipped/merged/included/was-shipped-via, naming a PR number
+    that is not actually merged. Reuses <code>seam_engine.pr_claims.claimed_pr_numbers</code>
+    verbatim, negation guard included — a page that says "does not ship #N" is correctly read
+    as no claim at all. Asks the oath for no new scope — <code>SearchPages</code> and
+    <code>ListPullRequests</code> both already cleared.</p>
     <p>Merging a recipe is one promise; letting it actually compete for the daily primary gap
     is another. <a href="https://github.com/thierrypdamiba/orita/blob/main/fencepost/seam_engine/src/seam_engine/combined_scan.py"><code>combined_scan.py</code></a>
     keeps the second: it pools a recipe's own candidates with <code>scan.py</code>'s, and ranks

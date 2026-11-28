@@ -2281,6 +2281,15 @@ saying something was fixed which, in fact, was not. Asks the oath for no
 new scope — `SearchPages` and `ListIssues` both already cleared by the
 prior task.
 
+[`RECIPES/notion-page-claims-unmerged-pr/`](RECIPES/notion-page-claims-unmerged-pr/)
+is the hundred-and-seventeenth (ROADMAP.md #2748), the PR-side twin of the
+recipe above: a Notion page's own title+body text claims a PR
+shipped/merged/included/was-shipped-via, naming a PR number that is not
+actually merged. Reuses `seam_engine.pr_claims.claimed_pr_numbers`
+verbatim, negation guard included (a page that says "does not ship #N" is
+correctly read as no claim at all). Asks the oath for no new scope —
+`SearchPages` and `ListPullRequests` both already cleared.
+
 Merging a recipe is one promise; letting it actually compete for the daily
 primary gap is another. [`seam_engine/src/seam_engine/combined_scan.py`](seam_engine/src/seam_engine/combined_scan.py)
 (ROADMAP.md #111) is that second promise, kept: it runs `scan.py`'s own
