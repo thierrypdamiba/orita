@@ -674,6 +674,7 @@ _CARDINAL_WORDS = {
     "one hundred eleven": 111, "one hundred twelve": 112,
     "one hundred thirteen": 113, "one hundred fourteen": 114,
     "one hundred fifteen": 115, "one hundred sixteen": 116,
+    "one hundred seventeen": 117,
 }
 
 # The total-count word may be a single hyphenated token ("ninety-nine") or
@@ -764,13 +765,17 @@ def test_real_plus_joined_counts_are_currently_thirty_eight_of_one_hundred_eleve
     # together this time: 39 of 115. Then notion-page-claims-unfixed-issue
     # merged (ROADMAP.md #2731, the hundred-sixteenth real recipe, toolkit
     # "notion+github" -- the second recipe to name Notion -- plus-joined,
-    # so both counts climb together again this time: 40 of 116.
+    # so both counts climb together again this time: 40 of 116. Then
+    # notion-page-claims-unmerged-pr merged (ROADMAP.md #2748, the
+    # hundred-seventeenth real recipe, toolkit "notion+github" -- the
+    # third recipe to name Notion -- plus-joined, so both counts climb
+    # together again this time: 41 of 117.
     # `real_plus_joined_counts` counts every recipe whose OWN toolkit
     # string contains "+" -- not distinct toolkit-pair strings. Verified
     # against the live tree, not assumed from a prior task's own note:
     # every one of today's plus-joined recipes was grepped by hand before
     # pinning this number.
-    assert real_plus_joined_counts(FENCEPOST_ROOT) == (40, 116)
+    assert real_plus_joined_counts(FENCEPOST_ROOT) == (41, 117)
 
 
 def test_oath_scopes_for_toolkit_docstring_matches_the_real_live_counts():

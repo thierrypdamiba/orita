@@ -1,0 +1,37 @@
+[
+  {
+    "number": 2201,
+    "title": "Repaint the badge after cache invalidation",
+    "state": "open",
+    "merged": false,
+    "url": "https://github.com/thierrypdamiba/orita/pull/2201"
+  },
+  {
+    "number": 2202,
+    "title": "Fix onboarding doc typo",
+    "state": "closed",
+    "merged": true,
+    "url": "https://github.com/thierrypdamiba/orita/pull/2202"
+  },
+  {
+    "number": 2203,
+    "title": "Widen streak status to cover weekly resets",
+    "state": "open",
+    "merged": false,
+    "url": "https://github.com/thierrypdamiba/orita/pull/2203"
+  },
+  {
+    "number": 2204,
+    "title": "Tighten negation guard around claim verbs",
+    "state": "open",
+    "merged": false,
+    "url": "https://github.com/thierrypdamiba/orita/pull/2204"
+  },
+  {
+    "number": 2205,
+    "title": "Unrelated background discussion PR",
+    "state": "open",
+    "merged": false,
+    "url": "https://github.com/thierrypdamiba/orita/pull/2205"
+  }
+]
