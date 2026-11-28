@@ -2304,6 +2304,18 @@ not exist right now will not spontaneously start existing later. Asks
 the oath for no new scope — `SearchPages` and `ListMilestones` both
 already cleared.
 
+[`RECIPES/notion-page-claims-open-milestone/`](RECIPES/notion-page-claims-open-milestone/)
+is the hundred-and-nineteenth (ROADMAP.md #2751), the fifth Notion leg of
+the claims-* grid and the fifteenth leg of the claims-open-milestone
+family: a Notion page's own title+body text claims a milestone shipped,
+naming a milestone that DOES exist but is still open. Distinct from
+`notion-page-claims-dangling-milestone` — that recipe's seam is a
+claimed number that does not exist at all; this recipe's seam is a
+claimed number that exists and disagrees with GitHub's own open/closed
+state. Confidence is age-gated (0.85 stale / 0.5 fresh, 24-hour bar) off
+the page's own last-edited time. Asks the oath for no new scope —
+`SearchPages` and `ListMilestones` both already cleared.
+
 Merging a recipe is one promise; letting it actually compete for the daily
 primary gap is another. [`seam_engine/src/seam_engine/combined_scan.py`](seam_engine/src/seam_engine/combined_scan.py)
 (ROADMAP.md #111) is that second promise, kept: it runs `scan.py`'s own

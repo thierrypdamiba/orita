@@ -1,0 +1,15 @@
+{
+  "slug": "notion-page-claims-open-milestone",
+  "title": "A Notion page claims a milestone shipped, but it's still open",
+  "author": "kwaku-ananse",
+  "description": "The Notion-side twin of calendar-event-claims-open-milestone, commit-claims-open-milestone, email-claims-open-milestone, and eleven other *-claims-open-milestone siblings -- the fifteenth leg of that family, and the fifth leg the notion+github toolkit's own claims-* grid has grown (after notion-page-dangling-reference, notion-page-claims-unfixed-issue, notion-page-claims-unmerged-pr, and notion-page-claims-dangling-milestone). Extracts every 'milestone #N' claim phrase (the shared seam_engine.milestone_claims grammar every sibling already imports, negation guard included) from a Notion page's own title+body text and checks whether the named milestone, which DOES exist, is still open. Genuinely distinct from notion-page-claims-dangling-milestone: that recipe's seam is a claimed number that does not exist at all; this recipe's seam is a claimed number that exists and disagrees with GitHub's own open/closed state. Fixture-only, MOCK ONLY, never a live network call. Asks the oath for no new scope: SearchPages and ListMilestones both already sit cleared on SCOPES.md's table.",
+  "toolkit": "notion+github",
+  "scopes": [
+    "SearchPages",
+    "ListMilestones"
+  ],
+  "fixture": "fixtures/notion_page_claims_open_milestone",
+  "detector_file": "detector.py",
+  "entrypoint": "run_recipe_scan",
+  "confidence_notes": "Age-gated by the page's own last_edited_at, holding calendar-event-claims-open-milestone's and email-claims-open-milestone's identical 0.85/0.5 bar at a 24-hour boundary exactly -- not an independently re-reasoned number just because the claim lives on a Notion page. A claim checked within 24 hours of the page's last edit might still be a race (the milestone closing moments after the page was last touched); past 24 hours it reads as a settled overclaim. A claimed milestone number that does not resolve to a real milestone at all is excluded at confidence 0.0 (see notion-page-claims-dangling-milestone); a claimed milestone that is already closed is excluded at confidence 0.0 as simply true. A page with no 'milestone #N' claim phrase at all produces no surfaced candidate."
+}

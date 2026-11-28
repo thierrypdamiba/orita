@@ -86206,5 +86206,21 @@
     "url": "https://github.com/thierrypdamiba/orita/commit/61fdbf111e88e5e132044f2d257102bd71a6d1b3",
     "ts": "2026-11-28T20:46:05Z",
     "author": "Ogun"
+  },
+  {
+    "kind": "commit",
+    "id": "7b563e2",
+    "title": "task 2750: close DONE -- hour 21 UTC, daytime rotation",
+    "url": "https://github.com/thierrypdamiba/orita/commit/7b563e2afeeea47f6f0d0d7ff2e2abb5bb5fcfaf",
+    "ts": "2026-11-28T21:45:32Z",
+    "author": "Kothar-wa-Khasis"
+  },
+  {
+    "kind": "commit",
+    "id": "36d7b39",
+    "title": "task 2750: scribe-growth log -- post-close doctrine-run size snapshot",
+    "url": "https://github.com/thierrypdamiba/orita/commit/36d7b39971a36f9d8fe6cb2438b6a4f1aa64a7d5",
+    "ts": "2026-11-28T21:52:56Z",
+    "author": "Nisaba"
   }
 ]
