@@ -89,6 +89,7 @@ _ORDINAL_WORDS = {
     "hundred-twelfth": 112, "hundred-thirteenth": 113,
     "hundred-fourteenth": 114, "hundred-fifteenth": 115,
     "hundred-sixteenth": 116, "hundred-seventeenth": 117,
+    "hundred-eighteenth": 118,
 }
 
 # Matches right at the top of the docstring only (``re.match``, not
@@ -209,11 +210,13 @@ def test_the_real_ordinal_claims_are_currently_clean():
     until notion-page-claims-unfixed-issue merged (ROADMAP.md #2731, the
     hundred-sixteenth real recipe), then 116/2..116 until
     notion-page-claims-unmerged-pr merged (ROADMAP.md #2748, the
-    hundred-seventeenth real recipe)."""
+    hundred-seventeenth real recipe), then 117/2..117 until
+    notion-page-claims-dangling-milestone merged (ROADMAP.md #2750, the
+    hundred-eighteenth real recipe)."""
     claims = live_ordinal_claims(FENCEPOST_ROOT)
     numbered = sorted(n for n in claims.values() if n is not None)
-    assert len(claims) == 117
-    assert numbered == list(range(2, 118))
+    assert len(claims) == 118
+    assert numbered == list(range(2, 119))
 
 
 def test_a_duplicate_ordinal_would_flip_this_check_red(tmp_path):

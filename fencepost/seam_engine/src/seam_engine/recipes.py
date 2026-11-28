@@ -420,14 +420,14 @@ def _check_scope_is_read_only(scope: str, *, where: str) -> None:
 def _oath_scopes_for_toolkit(toolkit: str) -> frozenset[str]:
     """The union of `consent.REQUIRED_SCOPES` for one recipe's `toolkit`
     field. A recipe's toolkit is usually a single Arcade toolkit ("github"),
-    but forty-one of the one hundred seventeen real recipes today name a plus-joined pair
+    but forty-two of the one hundred eighteen real recipes today name a plus-joined pair
     spanning two ("github+x", "x+github" -- both directions appear, cosmetic
     either way -- plus "slack+github" (five recipes), "linear+github" (five
     recipes), "github+google_calendar"/"google_calendar+github" (six
     recipes, both directions, cosmetic either way, the first, second,
     third, fourth, fifth, and sixth to pair GitHub with Google Calendar), "gmail+github" (five recipes, the
-    first, second, third, fourth, and fifth to pair GitHub with Gmail), and "notion+github" (three recipes, the
-    first, second, and third to pair GitHub with Notion, and the first recipe in
+    first, second, third, fourth, and fifth to pair GitHub with Gmail), and "notion+github" (four recipes, the
+    first, second, third, and fourth to pair GitHub with Notion, and the first recipe in
     the engine to ask the oath for a Notion READ scope at all)) because their seam compares
     a GitHub timeline against a second toolkit's own timeline (or, for the
     newest ones, a second toolkit's own dated records, inbox, or pages).

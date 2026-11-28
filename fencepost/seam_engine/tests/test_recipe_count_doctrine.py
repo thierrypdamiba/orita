@@ -67,7 +67,7 @@ _CARDINAL_WORDS = {
     "one hundred eleven": 111, "one hundred twelve": 112,
     "one hundred thirteen": 113, "one hundred fourteen": 114,
     "one hundred fifteen": 115, "one hundred sixteen": 116,
-    "one hundred seventeen": 117,
+    "one hundred seventeen": 117, "one hundred eighteen": 118,
 }
 
 # The cardinal word itself may be a single hyphenated token ("ninety-nine")
@@ -142,11 +142,13 @@ def test_real_recipe_count_is_currently_one_hundred_eleven():
     reference/ merged (ROADMAP.md #2729, the hundred-fifteenth), then 115
     until RECIPES/notion-page-claims-unfixed-issue/ merged (ROADMAP.md
     #2731, the hundred-sixteenth), then 116 until RECIPES/notion-page-
-    claims-unmerged-pr/ merged (ROADMAP.md #2748, the hundred-seventeenth)
+    claims-unmerged-pr/ merged (ROADMAP.md #2748, the hundred-seventeenth),
+    then 117 until RECIPES/notion-page-claims-dangling-milestone/ merged
+    (ROADMAP.md #2750, the hundred-eighteenth)
     -- the exact drift this whole doctrine file exists to catch, now
     caught once for real instead of only rehearsed by the mutation test
     below."""
-    assert real_recipe_count(FENCEPOST_ROOT) == 117
+    assert real_recipe_count(FENCEPOST_ROOT) == 118
 
 
 def test_site_claim_matches_the_real_live_count():

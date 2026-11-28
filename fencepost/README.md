@@ -2290,6 +2290,20 @@ verbatim, negation guard included (a page that says "does not ship #N" is
 correctly read as no claim at all). Asks the oath for no new scope —
 `SearchPages` and `ListPullRequests` both already cleared.
 
+[`RECIPES/notion-page-claims-dangling-milestone/`](RECIPES/notion-page-claims-dangling-milestone/)
+is the hundred-and-eighteenth (ROADMAP.md #2750), the fourth Notion leg of
+the claims-* grid and the fifteenth leg of the much older
+claims-dangling-milestone family: a Notion page's own title+body text
+names a "milestone #N" claim phrase, but no milestone with that number
+exists at all. Distinct from `notion-page-dangling-reference` —
+milestones and issues/PRs are separate GitHub number spaces — this
+recipe never opens `ListIssues` or `ListPullRequests`, only
+`ListMilestones`. Confidence is flat (0.8), not age-gated: an open
+milestone could close at any moment, but a milestone number that does
+not exist right now will not spontaneously start existing later. Asks
+the oath for no new scope — `SearchPages` and `ListMilestones` both
+already cleared.
+
 Merging a recipe is one promise; letting it actually compete for the daily
 primary gap is another. [`seam_engine/src/seam_engine/combined_scan.py`](seam_engine/src/seam_engine/combined_scan.py)
 (ROADMAP.md #111) is that second promise, kept: it runs `scan.py`'s own

@@ -352,6 +352,7 @@ def test_runs_all_real_recipes_in_the_actual_repo_without_error(monkeypatch):
         "notion-page-dangling-reference",
         "notion-page-claims-unfixed-issue",
         "notion-page-claims-unmerged-pr",
+        "notion-page-claims-dangling-milestone",
     }
 
 

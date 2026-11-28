@@ -1,0 +1,34 @@
+[
+  {
+    "id": "NTN-C-9201",
+    "title": "Release train notes",
+    "author": "town-crier",
+    "text": "targets milestone #9401 for the next cut -- tracking here.",
+    "last_edited_at": "2026-11-20T10:00:00Z",
+    "url": "https://www.notion.so/orita-town/Release-train-notes-9201"
+  },
+  {
+    "id": "NTN-C-9202",
+    "title": "Quarter plan draft",
+    "author": "quiet-shipper",
+    "text": "milestone #9402 covers the whole surface, already filed on GitHub.",
+    "last_edited_at": "2026-11-21T08:00:00Z",
+    "url": "https://www.notion.so/orita-town/Quarter-plan-draft-9202"
+  },
+  {
+    "id": "NTN-C-9203",
+    "title": "Incident retro",
+    "author": "helpful-mod",
+    "text": "we haven't hit milestone #9403 yet, still in progress.",
+    "last_edited_at": "2026-11-22T09:00:00Z",
+    "url": "https://www.notion.so/orita-town/Incident-retro-9203"
+  },
+  {
+    "id": "NTN-C-9204",
+    "title": "Changelog draft",
+    "author": "quiet-watcher",
+    "text": "see #9404 for background, nothing about a milestone here.",
+    "last_edited_at": "2026-11-22T09:00:00Z",
+    "url": "https://www.notion.so/orita-town/Changelog-draft-9204"
+  }
+]
