@@ -108,6 +108,55 @@ class FindAuthorDriftCase(_TempRepoCase):
         self.assertEqual(drift["grandfathered"], [])
 
 
+class ReadCommitsShallowCloneCase(unittest.TestCase):
+    """Task 2756. Hit live: a 50-commit shallow checkout silently read
+    fewer commits than commit_author_check's own 200-commit window asked
+    for, and find_author_drift() had no way to tell that apart from "read
+    the full window, found nothing" -- it reported the already-known
+    494aa0c drift as gone when it was really just past the shallow
+    horizon. read_commits() must raise rather than silently truncate."""
+
+    def test_raises_on_a_shallow_clone_with_fewer_commits_than_requested(self):
+        with tempfile.TemporaryDirectory() as origin, tempfile.TemporaryDirectory() as clone:
+            _git(origin, "init", "-q", "-b", "main")
+            for i in range(5):
+                _commit(origin, "Ogun", "ogun@orita.gods", f"task {i}: close DONE -- clean", _AFTER_FIX)
+            _git(
+                os.path.dirname(clone), "clone", "-q", "--no-local", "--depth", "2",
+                "--branch", "main", origin, clone,
+            )
+            self.assertEqual(
+                subprocess.run(
+                    ["git", "rev-parse", "--is-shallow-repository"],
+                    cwd=clone, capture_output=True, text=True, check=True,
+                ).stdout.strip(),
+                "true",
+            )
+            with self.assertRaises(cac.ShallowCloneTruncatedHistoryError):
+                cac.read_commits(repo_root=clone, max_commits=200)
+
+    def test_does_not_raise_when_local_history_already_covers_max_commits(self):
+        with tempfile.TemporaryDirectory() as origin, tempfile.TemporaryDirectory() as clone:
+            _git(origin, "init", "-q", "-b", "main")
+            for i in range(5):
+                _commit(origin, "Ogun", "ogun@orita.gods", f"task {i}: close DONE -- clean", _AFTER_FIX)
+            _git(
+                os.path.dirname(clone), "clone", "-q", "--no-local", "--depth", "2",
+                "--branch", "main", origin, clone,
+            )
+            # Asking for fewer commits than the shallow clone actually holds
+            # must not raise -- the window was genuinely satisfied.
+            commits = cac.read_commits(repo_root=clone, max_commits=2)
+            self.assertEqual(len(commits), 2)
+
+    def test_does_not_raise_on_an_ordinary_non_shallow_repo_with_short_history(self):
+        with tempfile.TemporaryDirectory() as repo:
+            _git(repo, "init", "-q", "-b", "main")
+            _commit(repo, "Ogun", "ogun@orita.gods", "task 1: close DONE -- clean", _AFTER_FIX)
+            commits = cac.read_commits(repo_root=repo, max_commits=200)
+            self.assertEqual(len(commits), 1)
+
+
 class FormatDriftCase(unittest.TestCase):
     def test_clean_message_shape(self):
         self.assertIn("clean", cac.format_drift({"violations": [], "grandfathered": []}))

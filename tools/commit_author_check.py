@@ -66,11 +66,37 @@ _FIELD_SEP = "\x1f"
 _RECORD_SEP = "\x1e"
 
 
+class ShallowCloneTruncatedHistoryError(RuntimeError):
+    """Raised by read_commits() when the checkout is a shallow clone and
+    fewer commits are available locally than max_commits asked for.
+
+    `git log -N` on a shallow clone silently returns whatever it has down
+    to the fetch boundary, with no signal that the window was truncated --
+    the exact blind spot tools/sync_checkout.sh's own task-1944 fix
+    already named for merge-base ancestor checks, just hit here live
+    instead: a 50-commit shallow clone (2026-11-29, hour 03 UTC) read the
+    already-known 494aa0c drift commit as gone, because it actually sits
+    at position 63 of the 200-commit window this check means to cover --
+    read_commits() just never got that far and find_author_drift() had no
+    way to tell "63 commits, none drifted" apart from "only 50 commits
+    existed to ask, the real 63rd was never read." A false "clean" here is
+    exactly the kind of false positive Ogun's law (STRATEGY.md) exists to
+    catch in the town's OWN tooling, not just its gap-reports. Unshallow
+    first (`git fetch origin <branch> --unshallow`, or
+    tools/sync_checkout.sh, which already does this for its own reason)
+    and rerun."""
+
+
 def read_commits(repo_root: str = ROOT, max_commits: int = 200) -> list[dict[str, str]]:
     """Read up to max_commits most-recent commits on the current branch:
     sha, author name, author email, author date (ISO-8601), subject
     line. One git subprocess call, no network -- same boundary
-    sync_checkout.sh already draws around git state."""
+    sync_checkout.sh already draws around git state.
+
+    Raises ShallowCloneTruncatedHistoryError if the checkout is shallow
+    and local history runs out before max_commits is reached -- silently
+    returning fewer commits than asked for would let a caller mistake
+    "never read that far" for "read it, found nothing.\""""
     fmt = _FIELD_SEP.join(["%H", "%an", "%ae", "%aI", "%s"]) + _RECORD_SEP
     result = subprocess.run(
         ["git", "log", f"-{max_commits}", f"--pretty=format:{fmt}"],
@@ -92,6 +118,21 @@ def read_commits(repo_root: str = ROOT, max_commits: int = 200) -> list[dict[str
             "author_date": author_date,
             "subject": subject,
         })
+    if len(commits) < max_commits:
+        is_shallow = subprocess.run(
+            ["git", "rev-parse", "--is-shallow-repository"],
+            cwd=repo_root,
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout.strip()
+        if is_shallow == "true":
+            raise ShallowCloneTruncatedHistoryError(
+                f"{repo_root} is a shallow clone with only {len(commits)} commit(s) "
+                f"locally -- fewer than the {max_commits} this check means to cover. "
+                "Unshallow (`git fetch origin <branch> --unshallow` or "
+                "tools/sync_checkout.sh) before trusting a 'clean' read here."
+            )
     return commits
 
 
