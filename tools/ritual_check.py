@@ -1013,6 +1013,7 @@ def check_commit_authors(repo_root: str | None = None, max_commits: int = 200) -
         "count": len(drift["violations"]),
         "violations": drift["violations"],
         "grandfathered": drift["grandfathered"],
+        "confessed": drift.get("confessed", []),
     }
 
 

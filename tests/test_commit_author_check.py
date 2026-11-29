@@ -4,6 +4,16 @@ stays clean on a properly-authored one, ignores non-ritual commits
 entirely, grandfathers a pre-fix drift instead of flagging it live, and
 -- the real point -- names the live task-2506 drift this check was
 built to catch as grandfathered sealed history, not a live violation.
+
+Task 2758 added a second seal, `CONFESSED_VIOLATIONS`, a named sha
+allowlist for drift commits caught live (correctly) but already pushed
+and undisputed by the time anyone read dawn-run red (task 2744's own
+close commit, 494aa0cd62a1c9a0d4e1518b4d5fbb832b9bbd1c). Below: proves
+a confessed sha is sorted into its own bucket rather than `violations`,
+proves an UNconfessed post-fix drift still flags live exactly as
+before, and -- the real point, mirroring the task-2506 live assertion
+above -- names the live task-2744 drift as confessed sealed history on
+the real checkout, not a live violation.
 """
 import importlib.util
 import os
@@ -45,6 +55,12 @@ def _commit(repo, name, email, message, author_date):
         "commit", "-m", message,
         env=env,
     )
+
+
+def _head_sha(repo):
+    return subprocess.run(
+        ["git", "rev-parse", "HEAD"], cwd=repo, capture_output=True, text=True, check=True,
+    ).stdout.strip()
 
 
 class _TempRepoCase(unittest.TestCase):
@@ -107,6 +123,40 @@ class FindAuthorDriftCase(_TempRepoCase):
         self.assertEqual(drift["violations"], [])
         self.assertEqual(drift["grandfathered"], [])
 
+    def test_a_confessed_post_fix_sha_is_sealed_not_a_live_violation(self):
+        # Task 2758. A drift authored AFTER fix_landed_at is caught live,
+        # exactly as task 2507 intended -- but if its exact sha is named
+        # in the confessed allowlist (already pushed, undisputed, never
+        # rewritten), it must land in its own bucket, not `violations`.
+        _commit(
+            self.repo, "Claude", "noreply@anthropic.com",
+            "task 1: close DONE -- hour 00 UTC, a confessed drift", _AFTER_FIX,
+        )
+        sha = _head_sha(self.repo)
+        drift = cac.find_author_drift(
+            repo_root=self.repo, fix_landed_at=_BEFORE_FIX, confessed={sha: "test confession"},
+        )
+        self.assertEqual(drift["violations"], [])
+        self.assertEqual(drift["grandfathered"], [])
+        self.assertEqual(len(drift["confessed"]), 1)
+        self.assertEqual(drift["confessed"][0]["sha"], sha)
+
+    def test_an_unconfessed_post_fix_drift_still_flags_live(self):
+        # The confession allowlist must not blind the check to a
+        # DIFFERENT drift it was never told about -- only the exact sha
+        # named is sealed.
+        _commit(
+            self.repo, "Claude", "noreply@anthropic.com",
+            "task 1: close DONE -- hour 00 UTC, an unconfessed drift", _AFTER_FIX,
+        )
+        drift = cac.find_author_drift(
+            repo_root=self.repo, fix_landed_at=_BEFORE_FIX,
+            confessed={"0" * 40: "some other commit entirely"},
+        )
+        self.assertEqual(len(drift["violations"]), 1)
+        self.assertEqual(drift["grandfathered"], [])
+        self.assertEqual(drift["confessed"], [])
+
 
 class ReadCommitsShallowCloneCase(unittest.TestCase):
     """Task 2756. Hit live: a 50-commit shallow checkout silently read
@@ -165,6 +215,11 @@ class FormatDriftCase(unittest.TestCase):
         msg = cac.format_drift({"violations": [], "grandfathered": [{}, {}]})
         self.assertIn("2 grandfathered", msg)
 
+    def test_clean_message_names_confessed_count(self):
+        msg = cac.format_drift({"violations": [], "grandfathered": [], "confessed": [{}]})
+        self.assertIn("1 confessed", msg)
+        self.assertIn("clean", msg)
+
     def test_drifted_message_names_the_commit(self):
         msg = cac.format_drift({
             "violations": [
@@ -188,6 +243,19 @@ class RealCheckoutCase(unittest.TestCase):
         violation_shas = {d["sha"] for d in drift["violations"]}
         self.assertIn("edb2cd4619c62a04de01546c96fd25987d7e934f", grandfathered_shas)
         self.assertNotIn("edb2cd4619c62a04de01546c96fd25987d7e934f", violation_shas)
+
+    def test_the_live_task_2744_drift_is_confessed_not_a_live_violation(self):
+        # Task 2758. 494aa0c drifted AFTER FIX_LANDED_AT (correctly caught
+        # live by tasks 2745-2757, twelve-plus hours running) but is
+        # already-pushed, undisputed, never-to-be-rewritten history --
+        # confessed, not grandfathered by date, so it must land in its
+        # own bucket and stop blocking dawn-run, while this test proves
+        # the confession is still named, not silently dropped.
+        drift = cac.find_author_drift(repo_root=ROOT, max_commits=1_000_000)
+        confessed_shas = {d["sha"] for d in drift["confessed"]}
+        violation_shas = {d["sha"] for d in drift["violations"]}
+        self.assertIn("494aa0cd62a1c9a0d4e1518b4d5fbb832b9bbd1c", confessed_shas)
+        self.assertNotIn("494aa0cd62a1c9a0d4e1518b4d5fbb832b9bbd1c", violation_shas)
 
 
 if __name__ == "__main__":

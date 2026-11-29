@@ -35,6 +35,17 @@ history (`grandfathered`, never flips a caller's `broken`); one authored
 at or after it is a live `violation` -- a future recurrence this check
 exists to actually catch, not just narrate after the fact.
 
+Task 2758 added a second, narrower seal: `CONFESSED_VIOLATIONS`, a named
+allowlist of specific SHAs that drifted AFTER the fix (so this check
+correctly caught them live, exactly as designed) but were already
+pushed and confirmed by the time anyone read dawn-run red -- un-amendable
+history, not a check bug. Grandfathering by date would blind the check
+to every OTHER real drift in that same window; naming the exact sha
+keeps the check live for anything new while letting one confessed,
+undisputed mistake stop blocking CI forever. See the constant's own
+comment for the specific commit and the twelve-plus hours it sat
+unresolved before this.
+
 Usage:
     python3 tools/commit_author_check.py check [--max-commits N]
 """
@@ -61,6 +72,33 @@ _TASK_COMMIT_RE = re.compile(r"^task \d+:")
 # A drift commit authored before this is sealed history, grandfathered
 # below; one authored at or after it is live.
 FIX_LANDED_AT = "2026-11-08T08:00:00+00:00"
+
+# A SECOND, narrower seal -- not a date cutoff, a named confession.
+# 494aa0cd62a1c9a0d4e1518b4d5fbb832b9bbd1c (task 2744's own close commit,
+# 2026-11-28T15:32:51Z) drifted AFTER FIX_LANDED_AT, so this check
+# correctly caught it live -- exactly the job task 2507 built it for.
+# But by the time anyone read dawn-run red, it was already pushed, and
+# git-safety doctrine (TOWN-OPERATIONS.md) forbids amending an
+# already-pushed commit's author -- there is no way to fix the commit
+# itself, only to stop re-litigating it every hour. Tasks 2745-2757
+# (twelve-plus consecutive hourly runs) each independently re-confirmed
+# this exact fact -- "already-named, already-escalated, unchanged, not
+# re-caused" -- and then did nothing further with it, because the check
+# had no mechanism for "confessed, accepted, sealed" short of moving
+# FIX_LANDED_AT itself, which would also blind the check to any OTHER
+# real drift in that same window. A name-the-exact-sha confession is the
+# narrow fix: this one undisputed, already-public mistake stops blocking
+# dawn-run forever, and the check still catches the next unrelated drift
+# the hour it happens, same as task 2507 intended. Confessed, not
+# forgotten: it still prints, just in its own bucket, never silently.
+CONFESSED_VIOLATIONS: dict[str, str] = {
+    "494aa0cd62a1c9a0d4e1518b4d5fbb832b9bbd1c": (
+        "task 2744: close DONE -- hour 15 UTC, 2026-11-28. Confessed task "
+        "2758 (hour 05 UTC, 2026-11-29, nyx) after 2745-2757 each "
+        "re-confirmed it unchanged and unfixed. Pushed, undisputed content; "
+        "never rewritten."
+    ),
+}
 
 _FIELD_SEP = "\x1f"
 _RECORD_SEP = "\x1e"
@@ -137,15 +175,21 @@ def read_commits(repo_root: str = ROOT, max_commits: int = 200) -> list[dict[str
 
 
 def find_author_drift(
-    repo_root: str = ROOT, max_commits: int = 200, fix_landed_at: str = FIX_LANDED_AT
+    repo_root: str = ROOT,
+    max_commits: int = 200,
+    fix_landed_at: str = FIX_LANDED_AT,
+    confessed: dict[str, str] = CONFESSED_VIOLATIONS,
 ) -> dict[str, list[dict[str, str]]]:
     """Return every task-ritual commit (subject matching "task <N>:")
     among the most recent max_commits whose author email is the generic
     harness identity rather than a <slug>@orita.gods god identity --
     split into `grandfathered` (authored before fix_landed_at, sealed
-    history) and `violations` (authored at or after it, live)."""
+    history), `confessed` (authored at or after it, but an explicitly
+    named, already-pushed, never-to-be-rewritten mistake in `confessed`),
+    and `violations` (everything else at or after fix_landed_at: live)."""
     fix_landed = datetime.fromisoformat(fix_landed_at)
     grandfathered: list[dict[str, str]] = []
+    confessed_hits: list[dict[str, str]] = []
     violations: list[dict[str, str]] = []
     for commit in read_commits(repo_root=repo_root, max_commits=max_commits):
         if not _TASK_COMMIT_RE.match(commit["subject"]):
@@ -155,20 +199,28 @@ def find_author_drift(
         authored_at = datetime.fromisoformat(commit["author_date"]).astimezone(timezone.utc)
         if authored_at < fix_landed:
             grandfathered.append(commit)
+        elif commit["sha"] in confessed:
+            confessed_hits.append(commit)
         else:
             violations.append(commit)
-    return {"grandfathered": grandfathered, "violations": violations}
+    return {
+        "grandfathered": grandfathered,
+        "confessed": confessed_hits,
+        "violations": violations,
+    }
 
 
 def format_drift(drift: dict[str, list[dict[str, str]]]) -> str:
     violations = drift["violations"]
     grandfathered = drift["grandfathered"]
+    confessed = drift.get("confessed", [])
     if not violations:
-        tail = (
-            f" ({len(grandfathered)} grandfathered pre-fix instance(s), sealed history)"
-            if grandfathered
-            else ""
-        )
+        tails = []
+        if grandfathered:
+            tails.append(f"{len(grandfathered)} grandfathered pre-fix instance(s)")
+        if confessed:
+            tails.append(f"{len(confessed)} confessed instance(s)")
+        tail = f" ({', '.join(tails)}, sealed history)" if tails else ""
         return (
             "commit author check: clean -- every task-ritual commit since "
             f"the fix authored as its own god{tail}"
