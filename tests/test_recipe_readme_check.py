@@ -423,7 +423,7 @@ class DocstringCountDoctrineCase(unittest.TestCase):
         with self.assertRaises(AssertionError):
             claimed_section_count("Nothing here about a recipe count.")
 
-    def test_real_live_section_count_is_currently_one_hundred_twelve(self):
+    def test_real_live_section_count_is_currently_one_hundred_nineteen(self):
         # Regression pin: today's real, live linked-recipe count. Was 109
         # until repo-description-claims-open-milestone merged (task 1407,
         # the hundred-ninth), then 110 until repo-description-claims-
@@ -436,26 +436,32 @@ class DocstringCountDoctrineCase(unittest.TestCase):
         # referenced merged (task 2683, the hundred-fourteenth), then 115
         # until notion-page-dangling-reference merged (task 2729, the
         # hundred-fifteenth), then 116 until notion-page-claims-unfixed-
-        # issue merged (task 2731, the hundred-sixteenth).
+        # issue merged (task 2731, the hundred-sixteenth), then 117 until
+        # notion-page-claims-unmerged-pr merged (task 2749's own close,
+        # hour 20 UTC 2026-11-27, the hundred-seventeenth), then 118 until
+        # notion-page-claims-dangling-milestone merged (task 2750's own
+        # close, hour 21 UTC, the hundred-eighteenth), then 119 until
+        # notion-page-claims-open-milestone merged (task 2751's own close,
+        # hour 22 UTC, the hundred-nineteenth).
         # Task 1380's own addendum named this exact repo-root pin
         # (distinct from the fencepost-side ones in
         # test_recipe_count_doctrine.py etc.) as the one dawn-run itself
         # has now caught missing five separate times (101->102 task 1259,
         # 102->103 task 1353, 103->104 task 1380's own addendum, 110->111
         # task 1608 (catching task 1607's own miss), 111->112 task 1613's
-        # own addendum -- this fix); task 2684 was the seventh miss of the
-        # identical pin, by task 2683's own close; task 2730 (hour 01 UTC,
-        # 2026-11-28) was the eighth, by task 2729's own close; this fix
-        # (hour 03 UTC, 2026-11-28) is the ninth, by task 2731's own close --
-        # same shape every time, caught live by dawn-run's the-oath job
-        # rather than proactively before that push, and this file
-        # (test_recipe_readme_check.py) is the one file the "walked forward
-        # every self-referential count/ordinal claim" lists in tasks 2729
-        # AND 2731 both failed to name.
+        # own addendum); task 2684 was the seventh miss, by task 2683's own
+        # close; task 2730 (hour 01 UTC, 2026-11-28) was the eighth, by task
+        # 2729's own close; task 2733-ish's own fix was the ninth, by task
+        # 2731's own close; three more merges (2749, 2750, 2751) landed with
+        # nobody revisiting this pin at all, so dawn-run's the-oath job
+        # caught the drift live again on task 2760's own open head (hour
+        # 07/08 UTC, 2026-11-29) -- the tenth miss of the identical shape,
+        # same root cause every time: a new recipe PR merges without this
+        # file's own hardcoded pin test being part of that PR's own diff.
         with open(rrc.DEFAULT_README_PATH, encoding="utf-8") as f:
             text = f.read()
         section = rrc._community_recipes_section(text)
-        self.assertEqual(len(rrc._linked_recipes(section)), 116)
+        self.assertEqual(len(rrc._linked_recipes(section)), 119)
 
     def test_docstring_matches_the_real_live_count(self):
         with open(rrc.DEFAULT_README_PATH, encoding="utf-8") as f:

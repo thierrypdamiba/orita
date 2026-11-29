@@ -42,6 +42,15 @@ class TestDawnRunFetchDepth(unittest.TestCase):
         # max_commits window the caller picks sees at most one commit
         # (HEAD itself), so a known-grandfathered sha from history can
         # never be found -- exactly the live break this task closes.
+        #
+        # Task 2759 (hour 06 UTC, 2026-11-29) gave find_author_drift a
+        # ShallowCloneTruncatedHistoryError instead of letting a shallow
+        # checkout silently read back an empty, falsely-"clean" drift
+        # set -- this test originally asserted the old silent-lie shape
+        # (an empty drift dict) and started raising ERROR, not failing
+        # an assertion, the same hour that landed. The fix is still
+        # exactly proven here; what changed is that the historical bug
+        # this test documents now surfaces loudly instead of quietly.
         import importlib.util
         import sys
         import tempfile
@@ -64,8 +73,8 @@ class TestDawnRunFetchDepth(unittest.TestCase):
                 ["git", "clone", "--depth", "1", f"file://{REPO_ROOT}", shallow],
                 capture_output=True, text=True, check=True,
             )
-            drift = cac.find_author_drift(repo_root=shallow, max_commits=1_000_000)
-            self.assertEqual(len(drift["grandfathered"]) + len(drift["violations"]), 0)
+            with self.assertRaises(cac.ShallowCloneTruncatedHistoryError):
+                cac.find_author_drift(repo_root=shallow, max_commits=1_000_000)
 
 
 if __name__ == "__main__":
