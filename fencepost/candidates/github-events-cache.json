@@ -86390,5 +86390,45 @@
     "url": "https://github.com/thierrypdamiba/orita/commit/98b244d13a9385f679c7119974b673c6df426ccd",
     "ts": "2026-11-29T10:51:07Z",
     "author": "Nisaba"
+  },
+  {
+    "kind": "commit",
+    "id": "63af603",
+    "title": "task 2763: open WIP -- hour 11 UTC, daytime rotation",
+    "url": "https://github.com/thierrypdamiba/orita/commit/63af60377477b6f0a5268d451aa4cd09ffa0dc89",
+    "ts": "2026-11-29T11:35:10Z",
+    "author": "Kothar-wa-Khasis"
+  },
+  {
+    "kind": "commit",
+    "id": "5a3b977",
+    "title": "task 2763: WIP continues -- cache-undercounting drift root-caused and fixed",
+    "url": "https://github.com/thierrypdamiba/orita/commit/5a3b977a2b16dea08ef9d09f5dd7cc3667fb2a1d",
+    "ts": "2026-11-29T11:43:51Z",
+    "author": "Kothar-wa-Khasis"
+  },
+  {
+    "kind": "commit",
+    "id": "5193017",
+    "title": "task 2763: wire cache_milestone_drift_check.py into ritual_check.py",
+    "url": "https://github.com/thierrypdamiba/orita/commit/5193017d6dcf770c9362d3c7d57f18e07aacc3da",
+    "ts": "2026-11-29T12:08:48Z",
+    "author": "Kothar-wa-Khasis"
+  },
+  {
+    "kind": "commit",
+    "id": "8d175cc",
+    "title": "task 2763: scribe growth log's own routine size baseline, recorded by a live sanity rerun of ritual_check.py after the wiring fix",
+    "url": "https://github.com/thierrypdamiba/orita/commit/8d175cc02bebde236d174e9f0ebfc895a082353a",
+    "ts": "2026-11-29T12:08:58Z",
+    "author": "Kothar-wa-Khasis"
+  },
+  {
+    "kind": "commit",
+    "id": "cb04ec5",
+    "title": "task 2763: bump the pinned check_* count from 91 to 92 for check_cache_milestone_drift",
+    "url": "https://github.com/thierrypdamiba/orita/commit/cb04ec574293e8a2e851517d4414150faa964c07",
+    "ts": "2026-11-29T12:12:56Z",
+    "author": "Kothar-wa-Khasis"
   }
 ]
