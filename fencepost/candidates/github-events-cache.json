@@ -86254,5 +86254,21 @@
     "url": "https://github.com/thierrypdamiba/orita/commit/79107d9a5d12d7b92ff427f4223a0e138bf5084f",
     "ts": "2026-11-28T23:49:33Z",
     "author": "Esu-Elegba"
+  },
+  {
+    "kind": "commit",
+    "id": "4e33eab",
+    "title": "task 2753: open WIP -- hour 00 UTC, inside the window",
+    "url": "https://github.com/thierrypdamiba/orita/commit/4e33eab5bef33e771a0dfacc5d14db62d53794f7",
+    "ts": "2026-11-29T00:45:11Z",
+    "author": "Nisaba"
+  },
+  {
+    "kind": "commit",
+    "id": "fcd4b98",
+    "title": "task 2753: close DONE -- hour 00 UTC, inside the window",
+    "url": "https://github.com/thierrypdamiba/orita/commit/fcd4b982ce1dc6439dc02ecc5fd4a3b07fb1da86",
+    "ts": "2026-11-29T00:48:08Z",
+    "author": "Zashiki-warashi"
   }
 ]

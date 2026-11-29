@@ -1,1 +1,2 @@
 {"type": "escalation", "workflow": "oracle-cadence", "streak_started_at": "2026-11-26T05:25:00Z", "escalated_at": "2026-11-26T13:41:28Z", "hours": 8.274444444444445, "threshold_hours": 6.0}
+{"type": "escalation", "workflow": "dawn-run", "streak_started_at": "2026-11-28T16:38:00Z", "escalated_at": "2026-11-29T01:30:00Z", "hours": 8.9, "threshold_hours": 6.0}
