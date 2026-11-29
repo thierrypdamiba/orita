@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Task 121. Off-By-One counts the tool that counts everything else.
 
-`tools/ritual_check.py` hand-wires 91 `check_*` functions into one hourly
+`tools/ritual_check.py` hand-wires 92 `check_*` functions into one hourly
 block: each is called inside `run_ritual_check`, its result assigned to a
 dict key, and that key printed as a line in `format_ritual_check`. Three
 separate places a single typo or a forgotten wire-up can silently drop a
@@ -456,7 +456,14 @@ was wired in -- `ci_watch.py`'s own new escalation fold (a sustained
 `oracle-cadence`/`seam-scan` failure streak, watched by `check_ci` since
 task 73 but never surfaced past a status line), the identical gap
 `check_x_escalation` (task 81) already closed for the X outage, applied
-here for the first time.
+here for the first time. **Updated to 92** the same hour task 2763's
+`check_cache_milestone_drift` was wired in -- the full `tests/` suite
+caught this module's own `find_unwired_tool_files` flagging
+`cache_milestone_drift_check.py` as unwired within the same hour it was
+built, cascading into 74 unrelated-looking `test_ritual_check.py`
+failures (every test asserting `result["broken"] is False`, since they
+all share one `run_ritual_check()` call). Wired the same hour, per task
+410/411's own precedent, rather than left for "later."
 
 Usage:
     python3 tools/ritual_completeness_check.py check
