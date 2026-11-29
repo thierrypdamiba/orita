@@ -846,6 +846,18 @@ def test_no_cleared_blocker_headline_falls_through_to_default():
 # again -- read this test's own failure message, decide (as every prior
 # sweep did) whether the close is genuine or needs a `_MOVE_RULES` needle,
 # and only then add the slug to the frozen set below.
+#
+# Task 2759 (retrya) re-ran the same sweep live: `discover_recipes` now
+# returns 119 real, discoverable recipes -- grown well past the 110 this
+# note last named, through the intervening additions `report.py`'s own
+# comment history already records by name (manifest-version-never-tagged,
+# task 1607; merged-pr-changes-requested-not-addressed, task 1613;
+# readme-star-count-stale, task 1647) plus further growth this file's own
+# history never individually cited. Still exactly the same 17 slugs below
+# fall to `_DEFAULT_MOVE` -- none added, none removed. Nothing to fix in
+# `_MOVE_RULES` this hour; the drift was only ever in this comment's own
+# stale count, corrected here the same way task 1519 corrected it the
+# first time, so the next sweep starts from an honest number again.
 _KNOWN_GENUINE_DEFAULT_CLOSES = frozenset(
     {
         "commit-closes-keyword-issue-still-open",
