@@ -418,6 +418,12 @@ def _roadmap_row_shape_check() -> ModuleType:
     return _load("_ritual_roadmap_row_shape_check", os.path.join(ROOT, "tools", "roadmap_row_shape_check.py"))
 
 
+def _cache_milestone_drift_check() -> ModuleType:
+    return _load(
+        "_ritual_cache_milestone_drift_check", os.path.join(ROOT, "tools", "cache_milestone_drift_check.py")
+    )
+
+
 def _scopes_completeness_check() -> ModuleType:
     return _load("_ritual_scopes_completeness_check", os.path.join(ROOT, "tools", "scopes_completeness_check.py"))
 
@@ -1742,6 +1748,34 @@ def check_roadmap_row_shape(
     return cast(dict[str, object], mod.check_shape(**kwargs))
 
 
+def check_cache_milestone_drift(
+    cache_path: str | None = None,
+    repo_root: str | None = None,
+) -> dict[str, object]:
+    """Task 2763: fold `cache_milestone_drift_check.py`'s own diff of
+    `fencepost/candidates/github-events-cache.json`'s live
+    milestone-matching commit id set against this checkout's own `git
+    log` (no network call, no pagination risk of its own). Wired in the
+    same hour it was built -- `ritual_completeness_check.py`'s own
+    `find_unwired_tool_files` would otherwise flag it the very next run,
+    the exact "sat unwired for months" shape its own docstring already
+    names for `network_boundary_check.py`/`strategy_targets_check.py`.
+    Unlike `check_roadmap_row_shape`'s grandfathered legacy debt, a
+    non-clean result here is never informational: the cache is supposed
+    to exactly mirror live history, and task 2763 found it falling short
+    by a real, fixable two commits the same hour this check was built --
+    so `run_ritual_check` folds a DRIFT result into `broken`, the same
+    treatment `check_report_regression` already gives a milestone-count
+    drop that isn't already seeded as a known, explained exception."""
+    mod = _cache_milestone_drift_check()
+    kwargs: dict[str, object] = {}
+    if cache_path is not None:
+        kwargs["cache_path"] = cache_path
+    if repo_root is not None:
+        kwargs["repo_root"] = repo_root
+    return cast(dict[str, object], mod.check_drift(**kwargs))
+
+
 def check_scopes_completeness(scopes_path: str | None = None, app_log_path: str | None = None) -> dict[str, object]:
     """Task 135: fold `scopes_completeness_check.py`'s own cross-check of
     `fencepost/SCOPES.md`'s `## Every connected app, accounted for`
@@ -2955,6 +2989,8 @@ def run_ritual_check(
     roadmap_buildlog_sync_archive_dir: str | None = None,
     roadmap_row_shape_roadmap_path: str | None = None,
     roadmap_row_shape_archive_dir: str | None = None,
+    cache_milestone_drift_cache_path: str | None = None,
+    cache_milestone_drift_repo_root: str | None = None,
     arcade_apps_state: dict[str, object] | None = None,
     gateway_toolset_state: dict[str, object] | None = None,
     good_first_issues_state: list[dict[str, object]] | None = None,
@@ -3130,6 +3166,10 @@ def run_ritual_check(
         roadmap_path=roadmap_row_shape_roadmap_path,
         archive_dir=roadmap_row_shape_archive_dir,
     )
+    cache_milestone_drift = check_cache_milestone_drift(
+        cache_path=cache_milestone_drift_cache_path,
+        repo_root=cache_milestone_drift_repo_root,
+    )
     scopes_completeness = check_scopes_completeness(scopes_path=scopes_path, app_log_path=app_log_path)
     toolkits_in_use = check_toolkits_in_use(
         metrics_path=toolkits_metrics_path, consent_log_path=toolkits_consent_log_path
@@ -3284,6 +3324,7 @@ def run_ritual_check(
         or (not one_action["clean"])
         or (not one_action_draft["clean"])
         or (not one_action_render["clean"])
+        or (not cache_milestone_drift["clean"])
     )
     return {
         "now": now_iso,
@@ -3339,6 +3380,7 @@ def run_ritual_check(
         "roadmap_row_order": roadmap_row_order,
         "roadmap_buildlog_sync": roadmap_buildlog_sync,
         "roadmap_row_shape": roadmap_row_shape,
+        "cache_milestone_drift": cache_milestone_drift,
         "scopes_completeness": scopes_completeness,
         "toolkits_in_use": toolkits_in_use,
         "connected_users": connected_users,
@@ -3693,6 +3735,24 @@ def format_ritual_check(result: dict[str, Any]) -> str:
             "-- informational, tracked legacy debt (task 1305), not a live break unless this count "
             "grows past its pinned ceiling"
         )
+    cmd_ = result["cache_milestone_drift"]
+    if cmd_["clean"]:
+        lines.append(
+            f"  cache milestone drift: clean ({cmd_['cache_count']} cache == "
+            f"{cmd_['ground_truth_count']} ground-truth milestone commit id(s), local git log)"
+        )
+    else:
+        missing = cmd_["missing_from_cache"]
+        extra = cmd_["extra_in_cache"]
+        lines.append(
+            f"  cache milestone drift: DRIFT -- cache holds {cmd_['cache_count']}, "
+            f"ground truth holds {cmd_['ground_truth_count']} (task 2763's shape: a title "
+            "truncated short of its keyword, or a commit no hour's delta ingest ever captured)"
+        )
+        if missing:
+            lines.append(f"    missing from cache: {', '.join(missing)}")
+        if extra:
+            lines.append(f"    extra in cache: {', '.join(extra)}")
     sc = result["scopes_completeness"]
     if sc["stale_google_claim"]:
         lines.append(
