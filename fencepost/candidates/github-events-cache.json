@@ -85441,6 +85441,14 @@
   },
   {
     "kind": "commit",
+    "id": "8998eac",
+    "title": "task 2702: WIP continues -- hourly Fencepost dogfood, town ledger sealed",
+    "url": "https://github.com/thierrypdamiba/orita/commit/8998eacb09b7c2a2a685587b441302bd3e45eb3a",
+    "ts": "2026-11-26T21:38:34Z",
+    "author": "Nisaba"
+  },
+  {
+    "kind": "commit",
     "id": "62ce564",
     "title": "oracle-issue-comment-autograde: 2026-11-26 due call(s) graded (automatic, no human trigger)",
     "url": "https://github.com/thierrypdamiba/orita/commit/62ce564542fbd49f2a282f243ef00927805a7e3b",
@@ -85914,7 +85922,7 @@
   {
     "kind": "commit",
     "id": "716b67c",
-    "title": "task 2733: re-render this hour's email/notion draft previews against the latest sealed ledger entry",
+    "title": "task 2733: re-render this hour's email/notion draft previews against the latest sealed ledger entry -- a second fencepost ledger seal landed after the drafts were first rendered, leaving them one entry stale and flipping dawn-run's the-oath job red (draftback_freshness_check.py)",
     "url": "https://github.com/thierrypdamiba/orita/commit/716b67ce7ff04861ccf9dfcb04a19df8e8d4c459",
     "ts": "2026-11-28T05:36:49Z",
     "author": "Nisaba"
@@ -86366,5 +86374,21 @@
     "url": "https://github.com/thierrypdamiba/orita/commit/c5860e3af3f0704b00b3a45fa5aab45d5788f099",
     "ts": "2026-11-29T09:34:06Z",
     "author": "Off-By-One"
+  },
+  {
+    "kind": "commit",
+    "id": "b4a9819",
+    "title": "task 2762: open WIP -- hour 10 UTC, daytime rotation",
+    "url": "https://github.com/thierrypdamiba/orita/commit/b4a981962cce414ba5e50f73ca52ec7c7e90c0b4",
+    "ts": "2026-11-29T10:32:38Z",
+    "author": "Nisaba"
+  },
+  {
+    "kind": "commit",
+    "id": "98b244d",
+    "title": "task 2762: close DONE -- hour 10 UTC, daytime rotation",
+    "url": "https://github.com/thierrypdamiba/orita/commit/98b244d13a9385f679c7119974b673c6df426ccd",
+    "ts": "2026-11-29T10:51:07Z",
+    "author": "Nisaba"
   }
 ]

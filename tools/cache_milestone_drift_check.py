@@ -1,0 +1,186 @@
+#!/usr/bin/env python3
+"""Task 2763. Kothar-wa-Khasis finds two commits the cache forgot it had.
+
+`fencepost/candidates/github-events-cache.json` is the incremental cache
+`seam_engine.scan --github-events` reads instead of hitting the live
+GitHub API every hour (`github_events_cache.py`'s own docstring: "the
+cache grows by one small delta ... every hour"). `report_regression_check.py`
+already names this exact failure mode twice in its own `SEEDED_EXCEPTIONS`
+(tasks 1192, 1870): the cache is built by forward delta only, "never
+re-walks old ground", so a commit any single hour's ingest ever dropped
+stays missing from every scan after it, forever, silently undercounting
+`MILESTONE_KEYWORDS` matches against the real repository.
+
+Hit live this hour (task 2763): `seam_engine.report --write` refused to
+write, citing an unseeded regression -- the cache-override scan read 949
+milestone commits where 2026-11-28's last sealed report read 951. Not a
+new drop in real work (nothing un-ships); the cache itself was short two
+real commits. Diffing the cache's own milestone-matching id set against
+an independent ground truth (this checkout's own `git log`, the same
+commits GitHub actually holds, zero network call) named exactly two:
+
+- `716b67c` (task 2733): present in the cache, but with its stored
+  `title` truncated mid-clause at "...ledger entry" -- the real first
+  line of the commit message continues "-- a second fencepost ledger
+  seal landed after the drafts were first rendered...", so the cached
+  half-title silently missed the `fencepost` keyword `_is_milestone`
+  needs. The IDENTICAL shape `github_events_cache.find_title_conflicts`'s
+  own docstring already named once before (task 2434, two other commits,
+  2026-11-05) -- a bug that recurs needs a running check, not a third
+  one-off hand-fix with no guard behind it.
+- `8998eac` (task 2702): absent from the cache outright -- never ingested
+  by any hour's delta fetch, the plainer half of the same failure mode
+  `report_regression_check.py` names for tasks 1192/1870.
+
+Both were corrected by hand this hour (the truncated title fixed to its
+real first line, the missing commit added via `github_events_cache.py
+ingest-raw`) -- `merge_events`'s own first-seen-wins setdefault means
+`ingest-raw` alone can never repair a truncated title already in the
+cache, only add what's missing outright, so the truncation fix had to be
+a direct, hand-verified edit against the live GitHub commit's own real
+message, same as `find_title_conflicts`'s docstring already prescribes.
+After both fixes, the cache's own milestone count (951) matches this
+checkout's `git log` ground truth exactly, and matches 2026-11-28's last
+sealed figure -- no regression, nothing invented.
+
+This checker is the guard that should have existed after task 2434: it
+diffs the cache's live milestone-matching commit id set against the same
+set derived independently from `git log` on this checkout (no GitHub API
+call, no rate limit, no truncation risk of its own -- `git log`'s `%s`
+always returns a commit's real, untruncated first line). A future hour
+that regresses the same way -- a missed ingest, a hand-typed truncation --
+fails this check loud, by name, with the exact ids, instead of silently
+waiting for `report_regression_check.py` to notice a lower number days
+later with no mechanism attached.
+
+Not yet folded into `tools/ritual_check.py`'s own one-call fold (task
+61-90's pattern) -- left as the natural next step for whichever hour has
+room for it, named here rather than quietly implied.
+
+Usage:
+    python3 tools/cache_milestone_drift_check.py check
+"""
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+from datetime import datetime
+from typing import cast
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DEFAULT_CACHE_PATH = os.path.join(ROOT, "fencepost", "candidates", "github-events-cache.json")
+
+# The same three constants `seam_engine.scan` uses (`MILESTONE_KEYWORDS`,
+# `QUIET_VOICE_AUTHORS`) and the same account-live cutoff every other
+# milestone-counting checker in this directory already hardcodes (see
+# `report_regression_check.py`'s own docstring) -- not re-imported from
+# `seam_engine` itself so this check keeps working even if that package's
+# own venv isn't synced, the same "reads the raw files it watches, no
+# engine dependency" discipline most of this directory's checkers hold.
+MILESTONE_KEYWORDS = ("flagship", "fencepost", "strategy")
+QUIET_VOICE_AUTHORS = {"nyx", "zashiki-warashi"}
+ACCOUNT_LIVE_SINCE = "2026-07-12T00:00:00+00:00"
+
+
+def _parse_ts(raw: str) -> datetime:
+    return datetime.fromisoformat(raw.replace("Z", "+00:00"))
+
+
+def _is_milestone_title(title: str, author: str) -> bool:
+    if author.strip().lower() in QUIET_VOICE_AUTHORS:
+        return False
+    lowered = title.lower()
+    return any(k in lowered for k in MILESTONE_KEYWORDS)
+
+
+def cache_milestone_ids(cache_path: str = DEFAULT_CACHE_PATH) -> set[str]:
+    """The short (7-char) commit ids the live cache itself would count as
+    milestone commits right now, applying the exact filters
+    `seam_engine.scan._is_milestone` plus its `kind == "commit"`/
+    `ts >= account_live_since` guards already apply to a direct fetch."""
+    with open(cache_path, encoding="utf-8") as f:
+        cache = json.load(f)
+    since = _parse_ts(ACCOUNT_LIVE_SINCE)
+    ids: set[str] = set()
+    for e in cache:
+        if e.get("kind") != "commit":
+            continue
+        if _parse_ts(e["ts"]) < since:
+            continue
+        if _is_milestone_title(e.get("title", ""), e.get("author", "")):
+            ids.add(e["id"])
+    return ids
+
+
+def ground_truth_milestone_ids(repo_root: str = ROOT) -> set[str]:
+    """The same id set, derived independently from this checkout's own
+    `git log` -- no GitHub API call, no pagination, no truncation risk;
+    `%s` always returns a commit's real, full first line. The one source
+    this check can read with zero chance of inheriting the cache's own
+    blind spot, since it never touches the cache at all."""
+    out = subprocess.run(
+        ["git", "log", f"--since={ACCOUNT_LIVE_SINCE}", "--pretty=format:%H\x01%an\x01%s", "HEAD"],
+        cwd=repo_root,
+        capture_output=True,
+        text=True,
+        check=True,
+        timeout=120,
+    ).stdout
+    ids: set[str] = set()
+    for line in out.splitlines():
+        if not line:
+            continue
+        parts = line.split("\x01", 2)
+        if len(parts) < 3:
+            continue
+        full_sha, author, subject = parts
+        if _is_milestone_title(subject, author):
+            ids.add(full_sha[:7])
+    return ids
+
+
+def check_drift(
+    cache_path: str = DEFAULT_CACHE_PATH, repo_root: str = ROOT
+) -> dict[str, object]:
+    cache_ids = cache_milestone_ids(cache_path)
+    truth_ids = ground_truth_milestone_ids(repo_root)
+    missing = sorted(truth_ids - cache_ids)
+    extra = sorted(cache_ids - truth_ids)
+    return {
+        "clean": not missing and not extra,
+        "cache_count": len(cache_ids),
+        "ground_truth_count": len(truth_ids),
+        "missing_from_cache": missing,
+        "extra_in_cache": extra,
+    }
+
+
+def format_result(result: dict[str, object]) -> str:
+    if result["clean"]:
+        return (
+            f"cache milestone drift: clean ({result['cache_count']} cache == "
+            f"{result['ground_truth_count']} ground-truth milestone commit id(s), local git log)"
+        )
+    lines = [
+        f"cache milestone drift: DRIFT -- cache holds {result['cache_count']}, "
+        f"local git log ground truth holds {result['ground_truth_count']}"
+    ]
+    missing = cast("list[str]", result["missing_from_cache"])
+    extra = cast("list[str]", result["extra_in_cache"])
+    if missing:
+        lines.append(f"  missing from cache (never ingested, or ingested with a wrong title): {', '.join(missing)}")
+    if extra:
+        lines.append(f"  extra in cache (no longer a real match -- stale or renamed): {', '.join(extra)}")
+    return "\n".join(lines)
+
+
+if __name__ == "__main__":
+    argv = sys.argv[1:]
+    if not argv or argv[0] != "check":
+        print(__doc__)
+        sys.exit(1)
+    result = check_drift()
+    print(format_result(result))
+    sys.exit(1 if not result["clean"] else 0)
