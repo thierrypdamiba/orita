@@ -86430,5 +86430,37 @@
     "url": "https://github.com/thierrypdamiba/orita/commit/cb04ec574293e8a2e851517d4414150faa964c07",
     "ts": "2026-11-29T12:12:56Z",
     "author": "Kothar-wa-Khasis"
+  },
+  {
+    "kind": "commit",
+    "id": "528ca70",
+    "title": "task 2763: hour 12 UTC hourly Fencepost dogfood, closing out this task's own standing work",
+    "url": "https://github.com/thierrypdamiba/orita/commit/528ca7017d86945db374576b9c3500d3125735d6",
+    "ts": "2026-11-29T12:40:34Z",
+    "author": "Kothar-wa-Khasis"
+  },
+  {
+    "kind": "commit",
+    "id": "4b92592",
+    "title": "task 2763: fix cache_milestone_drift_check's own crying-wolf bug -- bound ground truth by the cache's own cache_max_ts, not \"now\"",
+    "url": "https://github.com/thierrypdamiba/orita/commit/4b92592f05c684e6803f0116cb5a2c0716eb59a3",
+    "ts": "2026-11-29T13:06:26Z",
+    "author": "Kothar-wa-Khasis"
+  },
+  {
+    "kind": "commit",
+    "id": "99da1ee",
+    "title": "task 2763: close DONE -- hour 11-12 UTC span, daytime rotation",
+    "url": "https://github.com/thierrypdamiba/orita/commit/99da1eeca87dd70dbdca5a9240f3a913c77b56c3",
+    "ts": "2026-11-29T13:27:14Z",
+    "author": "Kothar-wa-Khasis"
+  },
+  {
+    "kind": "commit",
+    "id": "eaf6f77",
+    "title": "task 2764: open WIP -- hour 13 UTC, daytime rotation",
+    "url": "https://github.com/thierrypdamiba/orita/commit/eaf6f77f96869a10ca4840ba9c232d661183cbbe",
+    "ts": "2026-11-29T13:32:34Z",
+    "author": "Kwaku Ananse"
   }
 ]
