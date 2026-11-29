@@ -112,6 +112,25 @@ class GroundTruthMilestoneIdsCase(unittest.TestCase):
         truth = cmdc.ground_truth_milestone_ids(repo)
         self.assertEqual(truth, {_sha(repo)[:7]})
 
+    def test_until_excludes_a_commit_after_the_bound(self):
+        # The exact shape task 2763's own next hour found live: a commit
+        # newer than the cache's own cache_max_ts can never have been
+        # ingested yet -- it isn't drift, it's the hour still in flight.
+        repo = _init_repo(self.tmp, [
+            ("Nisaba", "2026-07-13T00:00:00+00:00", "ship the fencepost report"),
+            ("Nisaba", "2026-07-14T00:00:00+00:00", "fencepost dogfood, hour 2"),
+        ])
+        truth_bounded = cmdc.ground_truth_milestone_ids(repo, until="2026-07-13T12:00:00+00:00")
+        self.assertEqual(truth_bounded, {_sha(repo, 1)[:7]})
+
+    def test_until_none_includes_every_commit(self):
+        repo = _init_repo(self.tmp, [
+            ("Nisaba", "2026-07-13T00:00:00+00:00", "ship the fencepost report"),
+            ("Nisaba", "2026-07-14T00:00:00+00:00", "fencepost dogfood, hour 2"),
+        ])
+        truth = cmdc.ground_truth_milestone_ids(repo)
+        self.assertEqual(truth, {_sha(repo)[:7], _sha(repo, 1)[:7]})
+
     def test_excludes_quiet_voice_authors(self):
         repo = _init_repo(self.tmp, [("Zashiki-Warashi", "2026-07-13T00:00:00+00:00", "fencepost dogfood note")])
         self.assertEqual(cmdc.ground_truth_milestone_ids(repo), set())
@@ -121,10 +140,43 @@ class GroundTruthMilestoneIdsCase(unittest.TestCase):
         self.assertEqual(cmdc.ground_truth_milestone_ids(repo), set())
 
 
+class CacheMaxTsCase(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.addCleanup(lambda: subprocess.run(["rm", "-rf", self.tmp]))
+
+    def test_returns_the_newest_ts(self):
+        path = _write_cache(self.tmp, [
+            {"kind": "commit", "id": "a", "title": "x", "ts": "2026-07-13T00:00:00Z", "author": "N"},
+            {"kind": "commit", "id": "b", "title": "y", "ts": "2026-07-15T00:00:00Z", "author": "N"},
+        ])
+        self.assertEqual(cmdc.cache_max_ts(path), "2026-07-15T00:00:00Z")
+
+    def test_empty_cache_returns_none(self):
+        path = _write_cache(self.tmp, [])
+        self.assertIsNone(cmdc.cache_max_ts(path))
+
+
 class CheckDriftCase(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.mkdtemp()
         self.addCleanup(lambda: subprocess.run(["rm", "-rf", self.tmp]))
+
+    def test_clean_when_a_newer_milestone_commit_exists_past_the_caches_own_max_ts(self):
+        # The exact live bug this hour's own fix closed: the tip commit
+        # that is in the middle of updating the cache can never be
+        # ingested into the very file it is writing -- comparing against
+        # cache_max_ts rather than "now" means that is not drift.
+        repo = _init_repo(self.tmp, [
+            ("Nisaba", "2026-07-13T00:00:00+00:00", "ship the fencepost report"),
+            ("Nisaba", "2026-07-14T00:00:00+00:00", "fencepost dogfood, hour 2 (not yet ingested)"),
+        ])
+        older_sha7 = _sha(repo, 1)[:7]
+        cache_path = _write_cache(self.tmp, [
+            {"kind": "commit", "id": older_sha7, "title": "ship the fencepost report", "ts": "2026-07-13T00:00:00Z", "author": "Nisaba"},
+        ])
+        result = cmdc.check_drift(cache_path=cache_path, repo_root=repo)
+        self.assertTrue(result["clean"], result)
 
     def test_clean_when_cache_matches_git_log_exactly(self):
         repo = _init_repo(self.tmp, [("Nisaba", "2026-07-13T00:00:00+00:00", "ship the fencepost report")])

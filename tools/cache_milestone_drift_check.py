@@ -53,9 +53,17 @@ fails this check loud, by name, with the exact ids, instead of silently
 waiting for `report_regression_check.py` to notice a lower number days
 later with no mechanism attached.
 
-Not yet folded into `tools/ritual_check.py`'s own one-call fold (task
-61-90's pattern) -- left as the natural next step for whichever hour has
-room for it, named here rather than quietly implied.
+Wired into `tools/ritual_check.py` the same hour this module was built
+(`check_cache_milestone_drift`) -- and the very next CI run after that
+wiring landed failed loud: the ground truth was bounded by "now", so the
+commit that was in the middle of writing the cache update always read as
+"missing" from a cache it could not possibly have ingested itself into
+yet. `ground_truth_milestone_ids`'s `until` parameter (defaulting to
+`check_drift`'s own `cache_max_ts(cache_path)` reading) closes that --
+the comparison is always "what should the cache hold as of its own last
+real ingest", never "what should it hold as of this exact second",
+so a fresh hourly commit never trips it, only a genuine gap in a range
+the cache already claims to cover.
 
 Usage:
     python3 tools/cache_milestone_drift_check.py check
@@ -114,14 +122,42 @@ def cache_milestone_ids(cache_path: str = DEFAULT_CACHE_PATH) -> set[str]:
     return ids
 
 
-def ground_truth_milestone_ids(repo_root: str = ROOT) -> set[str]:
+def cache_max_ts(cache_path: str = DEFAULT_CACHE_PATH) -> str | None:
+    """The newest `ts` already in the cache, or `None` if it holds no
+    events at all -- the same quantity `github_events_cache.cache_max_ts`
+    computes, read directly off the raw file here so this module stays
+    independent of that package's own venv (see the module docstring)."""
+    with open(cache_path, encoding="utf-8") as f:
+        cache = json.load(f)
+    timestamps = [e["ts"] for e in cache if "ts" in e]
+    return max(timestamps) if timestamps else None
+
+
+def ground_truth_milestone_ids(repo_root: str = ROOT, until: str | None = None) -> set[str]:
     """The same id set, derived independently from this checkout's own
     `git log` -- no GitHub API call, no pagination, no truncation risk;
     `%s` always returns a commit's real, full first line. The one source
     this check can read with zero chance of inheriting the cache's own
-    blind spot, since it never touches the cache at all."""
+    blind spot, since it never touches the cache at all.
+
+    `until`, when given, bounds the log to commits at or before that
+    timestamp -- the cache's own `cache_max_ts`, almost always. Without
+    it, the single commit that is *about* to update the cache (this
+    hour's own close/dogfood commit, usually titled with "Fencepost"
+    somewhere in its own message) always reads as "missing", forever,
+    on every single hour: a commit cannot ingest itself into a cache
+    file it is still in the middle of writing. Found live, task 2763's
+    own next hour: wiring this check into `ritual_check.py` without this
+    bound flipped `broken` on the very next commit's own CI run (the
+    tip commit's id, not a real drift) -- the exact crying-wolf failure
+    Ogun's law forbids, now closed by comparing the cache against only
+    the history it could possibly already hold."""
+    cmd = ["git", "log", f"--since={ACCOUNT_LIVE_SINCE}", "--pretty=format:%H\x01%an\x01%s"]
+    if until is not None:
+        cmd.append(f"--until={until}")
+    cmd.append("HEAD")
     out = subprocess.run(
-        ["git", "log", f"--since={ACCOUNT_LIVE_SINCE}", "--pretty=format:%H\x01%an\x01%s", "HEAD"],
+        cmd,
         cwd=repo_root,
         capture_output=True,
         text=True,
@@ -145,7 +181,7 @@ def check_drift(
     cache_path: str = DEFAULT_CACHE_PATH, repo_root: str = ROOT
 ) -> dict[str, object]:
     cache_ids = cache_milestone_ids(cache_path)
-    truth_ids = ground_truth_milestone_ids(repo_root)
+    truth_ids = ground_truth_milestone_ids(repo_root, until=cache_max_ts(cache_path))
     missing = sorted(truth_ids - cache_ids)
     extra = sorted(cache_ids - truth_ids)
     return {
