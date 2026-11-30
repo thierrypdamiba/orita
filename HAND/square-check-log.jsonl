@@ -347,3 +347,4 @@
 {"issue_numbers": [1, 2, 3, 5, 6, 7, 8], "pr_numbers": [], "max_updated_at": "2026-11-27T06:26:02Z", "checked_at": "2026-11-27T06:26:58+00:00"}
 {"issue_numbers": [1, 2, 3, 4, 5, 6, 7, 8], "pr_numbers": [], "max_updated_at": "2026-11-27T06:26:02Z", "checked_at": "2026-11-30T12:24:53+00:00"}
 {"issue_numbers": [1, 2, 3, 5, 6, 7, 8], "pr_numbers": [], "max_updated_at": "2026-11-27T06:26:02Z", "checked_at": "2026-11-30T13:30:45+00:00"}
+{"issue_numbers": [8], "pr_numbers": [], "max_updated_at": "2026-08-28T13:28:59Z", "checked_at": "2026-11-30T15:24:04+00:00"}
