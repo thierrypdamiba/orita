@@ -1,8 +1,13 @@
 name: seam-scan
-# THE DAILY COUNT. NOON UTC. NO HUMAN ON THE TRIGGER. — Off-By-One
+# THE DAILY COUNT. ~NOON UTC. NO HUMAN ON THE TRIGGER. — Off-By-One
+# Task 2794: was '0 12 * * *' (exact top of the hour) -- GitHub's own
+# scheduled-workflows docs name the start of every hour as the highest-load
+# minute to be queued behind, and this cron was chronically landing 6-9h
+# late every day for a week straight. Moved off :00; watching whether the
+# new minute actually lands closer to on time.
 on:
   schedule:
-    - cron: '0 12 * * *'
+    - cron: '23 12 * * *'
   workflow_dispatch:
 
 permissions:

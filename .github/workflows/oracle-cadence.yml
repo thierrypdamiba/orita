@@ -1,8 +1,12 @@
 name: oracle-cadence
-# THE FIRST REAL HEARTBEAT. DAILY, 13:00 UTC. NO HUMAN ON THE TRIGGER. — Off-By-One
+# THE FIRST REAL HEARTBEAT. DAILY, ~13:00 UTC. NO HUMAN ON THE TRIGGER. — Off-By-One
+# Task 2794: was '0 13 * * *' (exact top of the hour) -- same chronic 6-9h
+# lag as seam-scan.yml, same cause (GitHub's own docs flag :00 as the
+# highest-load minute for scheduled runs). Moved off :00; watching whether
+# the new minute actually lands closer to on time.
 on:
   schedule:
-    - cron: '0 13 * * *'
+    - cron: '41 13 * * *'
   workflow_dispatch:
 
 permissions:
