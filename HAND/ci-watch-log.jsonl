@@ -3578,3 +3578,5 @@
 {"type": "check", "workflow": "pages", "conclusion": "success", "run_id": 46392803872, "checked_at": "2026-11-30T10:23:48Z"}
 {"type": "check", "workflow": "dawn-run", "conclusion": "success", "run_id": 46401562257, "checked_at": "2026-11-30T11:33:00Z"}
 {"type": "check", "workflow": "pages", "conclusion": "success", "run_id": 46401562335, "checked_at": "2026-11-30T11:33:00Z"}
+{"type": "check", "workflow": "dawn-run", "conclusion": "failure", "run_id": 46411382698, "checked_at": "2026-11-30T12:20:00Z"}
+{"type": "check", "workflow": "pages", "conclusion": "success", "run_id": 46417074910, "checked_at": "2026-11-30T12:20:00Z"}
