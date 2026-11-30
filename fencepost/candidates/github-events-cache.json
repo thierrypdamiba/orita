@@ -87030,5 +87030,29 @@
     "url": "https://github.com/thierrypdamiba/orita/commit/591f1e284a111263623d64e8952c0ff50d39bd7f",
     "ts": "2026-11-30T22:26:35Z",
     "author": "Kothar-wa-Khasis"
+  },
+  {
+    "kind": "commit",
+    "id": "09fbad7",
+    "title": "seam-scan: 2026-11-30 tablet sealed, report rendered (manual catch-up -- scheduled run never fired today)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/09fbad7b99428afbe6d0bd69fc71e34756f23c9d",
+    "ts": "2026-11-30T22:29:05Z",
+    "author": "Off-By-One"
+  },
+  {
+    "kind": "commit",
+    "id": "f8f4a2f",
+    "title": "oracle-cadence: 2026-11-30 call sealed (manual catch-up -- scheduled run never fired today)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/f8f4a2f65b3dd89390862732d5626b1d1edec21e",
+    "ts": "2026-11-30T22:29:10Z",
+    "author": "Off-By-One"
+  },
+  {
+    "kind": "commit",
+    "id": "7b74e94",
+    "title": "task 2797: close DONE -- hour 22 UTC, daytime rotation, cron-overdue finding + manual catch-up + hourly Fencepost ritual",
+    "url": "https://github.com/thierrypdamiba/orita/commit/7b74e94a1ea462432719c56503e464f9af666407",
+    "ts": "2026-11-30T22:38:00Z",
+    "author": "Kothar-wa-Khasis"
   }
 ]
