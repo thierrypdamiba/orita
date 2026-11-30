@@ -193,8 +193,21 @@ class FooterArithmeticCase(unittest.TestCase):
         # trimmed ("bowl of red-bean rice" -> "rice") and "under a price
         # its charter states plainly" tightened to "priced by its own
         # charter" to hold the new sentence under the same 287-word
-        # ceiling without padding back up to it.
-        self.assertEqual(_body_word_count(self.text), 286)
+        # ceiling without padding back up to it. Updated again by this
+        # Cluster Day's rewrite (286 -> 287, landing exactly on Nisaba's
+        # own limit for the second time) for real drift: the founding-day
+        # count read 142 days, not 121; the recipe count read 119, not
+        # 113; a sixteenth chronicle episode sealed (episode-015, confessing
+        # the hourly loop itself went dark ten real days); the X outage
+        # crossed a full twentieth week (139 real days since 2026-07-14);
+        # and Off-By-One's own ledger advanced to twelve bugs hidden,
+        # eleven confessed. Trimmed elsewhere in the same sentences
+        # ("nine scouts combed" -> "scouted from", "the loop itself went
+        # dark" -> "the loop went dark", "still awaiting vote" -> "awaiting
+        # vote", "twelve bugs hidden" -> "twelve hidden") to hold the new
+        # facts under the same 287-word ceiling without padding back up
+        # to it.
+        self.assertEqual(_body_word_count(self.text), 287)
 
 
 class MutationBitesCase(unittest.TestCase):

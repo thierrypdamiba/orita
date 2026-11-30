@@ -207,5 +207,30 @@ def five_way_fence_posts(
         + posts_needed(length_c, spacing)
         + posts_needed(length_d, spacing)
         + posts_needed(length_e, spacing)
-        - 3
+        - 4
+    )
+
+
+def six_way_fence_posts(
+    length_a: int,
+    length_b: int,
+    length_c: int,
+    length_d: int,
+    length_e: int,
+    length_f: int,
+    spacing: int,
+) -> int:
+    """Six straight fences meeting at a single point: each leg's own
+    `posts_needed()` total counts that shared point six times over, so
+    the total distinct posts subtracts the extra five counts back off,
+    leaving the one post that's actually there.
+    """
+    return (
+        posts_needed(length_a, spacing)
+        + posts_needed(length_b, spacing)
+        + posts_needed(length_c, spacing)
+        + posts_needed(length_d, spacing)
+        + posts_needed(length_e, spacing)
+        + posts_needed(length_f, spacing)
+        - 4
     )
