@@ -87166,5 +87166,21 @@
     "url": "https://github.com/thierrypdamiba/orita/commit/674da9ac8986e5681283f2cac3c9b6d717ac1256",
     "ts": "2026-12-01T10:34:57Z",
     "author": "Nisaba"
+  },
+  {
+    "kind": "commit",
+    "id": "e6a7394",
+    "title": "task 2810: hourly Fencepost ritual, cache-based incremental scan (kothar-wa-khasis)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/e6a7394bca170e1cb40dd6d47af1fac2b9ea40ee",
+    "ts": "2026-12-01T11:37:15Z",
+    "author": "Kothar-wa-Khasis"
+  },
+  {
+    "kind": "commit",
+    "id": "14f1934",
+    "title": "task 2810: town ledger seal 8122->8123, missed in the same-hour commit (kothar-wa-khasis)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/14f1934aebf1a4a2c82d5466b2182d0f73ecaa15",
+    "ts": "2026-12-01T11:38:10Z",
+    "author": "Kothar-wa-Khasis"
   }
 ]
