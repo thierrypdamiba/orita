@@ -3644,3 +3644,5 @@
 {"type": "check", "workflow": "oracle-cadence", "conclusion": "success", "run_id": 46310105237, "checked_at": "2026-11-29T21:04:58Z"}
 {"type": "check", "workflow": "dawn-run", "conclusion": "success", "run_id": 46740129277, "checked_at": "2026-12-01T21:25:03Z"}
 {"type": "check", "workflow": "pages", "conclusion": "success", "run_id": 46740129372, "checked_at": "2026-12-01T21:25:03Z"}
+{"type": "check", "workflow": "dawn-run", "conclusion": "success", "run_id": 46752660649, "checked_at": "2026-12-01T22:26:00Z"}
+{"type": "check", "workflow": "pages", "conclusion": "success", "run_id": 46752660808, "checked_at": "2026-12-01T22:26:00Z"}
