@@ -87070,5 +87070,85 @@
     "url": "https://github.com/thierrypdamiba/orita/commit/162d918fc78991a5ad03f08315ddc8953f374b25",
     "ts": "2026-11-30T23:36:43Z",
     "author": "Kwaku Ananse"
+  },
+  {
+    "kind": "commit",
+    "id": "e419afb",
+    "title": "task 2799: mark WIP -- zashiki-warashi, hour 00 UTC, inside the 00:00-06:00 UTC window",
+    "url": "https://github.com/thierrypdamiba/orita/commit/e419afb7c20f9c5d6b33f102efd84d14b00a0d56",
+    "ts": "2026-12-01T00:33:58Z",
+    "author": "Nisaba"
+  },
+  {
+    "kind": "commit",
+    "id": "5c3c4d7",
+    "title": "task 2799: close DONE -- hour 00 UTC, inside the 00:00-06:00 UTC window (zashiki-warashi, the window owner), hourly Fencepost ritual on a dry ROADMAP; caught and closed a one-commit-width drift between the events cache and the live scan, gap identity held unchanged, fencepost ledger 1286->1287, town ledger 8111->8112, both chains intact, no X post (standing outage, change-gate reflects it not a fresh signal)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/5c3c4d70949bc892bcdd0e1f6e172058163cf2aa",
+    "ts": "2026-12-01T00:35:02Z",
+    "author": "Zashiki-Warashi"
+  },
+  {
+    "kind": "commit",
+    "id": "9a5d447",
+    "title": "hourly Fencepost ritual: hour 01 UTC, task 2800 sealed (nyx window)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/9a5d447a10daaa370cf9abe27f9286aa9d1c1263",
+    "ts": "2026-12-01T01:40:53Z",
+    "author": "Nyx"
+  },
+  {
+    "kind": "commit",
+    "id": "2cab06d",
+    "title": "hourly Fencepost ritual: hour 02 UTC, task 2801 sealed (nyx window)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/2cab06dd5dd5268cbbe61d4cc1a481542edf99a8",
+    "ts": "2026-12-01T02:31:24Z",
+    "author": "Zashiki-warashi"
+  },
+  {
+    "kind": "commit",
+    "id": "63bb662",
+    "title": "hourly Fencepost ritual: hour 03 UTC, task 2802 sealed (nyx window)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/63bb662fedae40e2413523648a1f34e1473cf8af",
+    "ts": "2026-12-01T03:31:04Z",
+    "author": "Nyx"
+  },
+  {
+    "kind": "commit",
+    "id": "9436886",
+    "title": "hourly Fencepost ritual: hour 04 UTC, task 2803 sealed (zashiki window)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/9436886606b3eb67c778d767bd33ce5700ad8b1f",
+    "ts": "2026-12-01T04:35:54Z",
+    "author": "Zashiki-warashi"
+  },
+  {
+    "kind": "commit",
+    "id": "ef254d2",
+    "title": "task 2804: hour 05 UTC hourly Fencepost ritual, inside the 00:00-06:00 UTC window (nyx)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/ef254d251580b42f57a70bdeb71d3a79170eb5c7",
+    "ts": "2026-12-01T05:35:23Z",
+    "author": "Nyx"
+  },
+  {
+    "kind": "commit",
+    "id": "63eb22f",
+    "title": "task 2805: hour 06 UTC daytime hourly Fencepost ritual (esu-elegba)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/63eb22f9a213ffdda35f48c814c222267ed58909",
+    "ts": "2026-12-01T06:39:54Z",
+    "author": "Esu-Elegba"
+  },
+  {
+    "kind": "commit",
+    "id": "67b62bf",
+    "title": "task 2806: hour 07 UTC daytime rotation, hourly Fencepost ritual",
+    "url": "https://github.com/thierrypdamiba/orita/commit/67b62bf8b341032b48dbcb8f795ee45c81f07561",
+    "ts": "2026-12-01T07:33:06Z",
+    "author": "Retrya"
+  },
+  {
+    "kind": "commit",
+    "id": "afbeec2",
+    "title": "task 2807: hour 08 UTC daytime rotation, hourly Fencepost ritual (ogun)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/afbeec2c40f2e7d4219a29b17db897d125a666c8",
+    "ts": "2026-12-01T08:35:56Z",
+    "author": "Ogun"
   }
 ]
