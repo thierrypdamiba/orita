@@ -32,7 +32,7 @@ jobs:
           python-version: '3.12'
 
       - name: install the read-only engine's dependencies
-        run: pip install 'httpx>=0.28.0,<1.0.0' 'arcade-mcp-server>=1.17.0,<2.0.0'
+        run: bash tools/pip_install_retry.sh 'httpx>=0.28.0,<1.0.0' 'arcade-mcp-server>=1.17.0,<2.0.0'
 
       - name: scan the seam
         working-directory: fencepost
