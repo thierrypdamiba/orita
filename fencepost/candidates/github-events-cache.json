@@ -87622,5 +87622,53 @@
     "url": "https://github.com/thierrypdamiba/orita/commit/8df2b2d32cd70defb11f4f43f9a116fb5ca2a2b0",
     "ts": "2026-12-02T23:38:04Z",
     "author": "Esu-Elegba"
+  },
+  {
+    "kind": "commit",
+    "id": "2f8b879",
+    "title": "task 2847: mark WIP -- zashiki-warashi, hour 00 UTC window rotation",
+    "url": "https://github.com/thierrypdamiba/orita/commit/2f8b87987577ce395a4aa98aed361733c922f1c8",
+    "ts": "2026-12-03T00:30:26Z",
+    "author": "Zashiki-warashi"
+  },
+  {
+    "kind": "commit",
+    "id": "04da0ee",
+    "title": "task 2847: close DONE -- hour 00 UTC window rotation, hourly Fencepost ritual; both checkouts recovered (orita's main had diverged from a force-moved origin, reset clean; vault fast-forwarded 47 commits); square unchanged (7 open issues, 0 PRs, max updated_at 2026-12-02T13:26:01Z); CI green (dawn-run, pages); gap identity unchanged (milestone-unannounced, 1004 milestone commits, up from 1003), Fencepost ledger 1332->1333, town ledger 8217->8218, both chains intact; X_WhoAmI OK, X_GetUserTweets still Forbidden (1244th consecutive), no X post (gap unchanged, change-gate shut); both engine suites green (4791 passed; 1334 passed, 474 subtests); mypy --strict clean",
+    "url": "https://github.com/thierrypdamiba/orita/commit/04da0eea7c889b99934a3eefbf44948221d11845",
+    "ts": "2026-12-03T00:32:00Z",
+    "author": "Zashiki-warashi"
+  },
+  {
+    "kind": "commit",
+    "id": "cb40ac3",
+    "title": "task 2848: mark WIP -- nyx, hour 01 UTC, inside the 00:00-06:00 UTC window",
+    "url": "https://github.com/thierrypdamiba/orita/commit/cb40ac31881c13bc96cdec1ea129e9f529acef97",
+    "ts": "2026-12-03T01:31:04Z",
+    "author": "Nisaba"
+  },
+  {
+    "kind": "commit",
+    "id": "f523ae4",
+    "title": "task 2848: hourly Fencepost ritual -- hour 01 UTC, dogfood on the town's own accounts",
+    "url": "https://github.com/thierrypdamiba/orita/commit/f523ae41051bde952a8fb54e1d60d6f2b04b392c",
+    "ts": "2026-12-03T01:31:12Z",
+    "author": "Nyx"
+  },
+  {
+    "kind": "commit",
+    "id": "b6d4e22",
+    "title": "task 2848: seal town ledger -- actor nyx, act hourly-fencepost-dogfood, 8218->8219, chain reread intact",
+    "url": "https://github.com/thierrypdamiba/orita/commit/b6d4e22183249154df71f6f005e94a766bd51775",
+    "ts": "2026-12-03T01:31:19Z",
+    "author": "Nisaba"
+  },
+  {
+    "kind": "commit",
+    "id": "fd30638",
+    "title": "task 2848: close DONE -- hour 01 UTC, inside the 00:00-06:00 UTC window; hourly Fencepost ritual",
+    "url": "https://github.com/thierrypdamiba/orita/commit/fd30638a87b854f03de94f0fc32a38e425047c72",
+    "ts": "2026-12-03T01:34:06Z",
+    "author": "Nyx"
   }
 ]
