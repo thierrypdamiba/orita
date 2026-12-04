@@ -675,7 +675,7 @@ _CARDINAL_WORDS = {
     "one hundred thirteen": 113, "one hundred fourteen": 114,
     "one hundred fifteen": 115, "one hundred sixteen": 116,
     "one hundred seventeen": 117, "one hundred eighteen": 118,
-    "one hundred nineteen": 119,
+    "one hundred nineteen": 119, "one hundred twenty": 120,
 }
 
 # The total-count word may be a single hyphenated token ("ninety-nine") or
@@ -778,13 +778,18 @@ def test_real_plus_joined_counts_are_currently_thirty_eight_of_one_hundred_eleve
     # milestone merged (ROADMAP.md #2751, the hundred-nineteenth real
     # recipe, toolkit "notion+github" -- the fifth recipe to name Notion
     # -- plus-joined, so both counts climb together again this time: 43
-    # of 119.
+    # of 119. Then milestone-closed-not-slacked merged (ROADMAP.md #2880,
+    # the hundred-twentieth real recipe, toolkit "github+slack" -- the
+    # first recipe to pair a GitHub milestone's own silence against
+    # Slack's channel history, the reverse direction of the five
+    # existing "slack+github" recipes -- plus-joined, so both counts
+    # climb together again this time: 44 of 120.
     # `real_plus_joined_counts` counts every recipe whose OWN toolkit
     # string contains "+" -- not distinct toolkit-pair strings. Verified
     # against the live tree, not assumed from a prior task's own note:
     # every one of today's plus-joined recipes was grepped by hand before
     # pinning this number.
-    assert real_plus_joined_counts(FENCEPOST_ROOT) == (43, 119)
+    assert real_plus_joined_counts(FENCEPOST_ROOT) == (44, 120)
 
 
 def test_oath_scopes_for_toolkit_docstring_matches_the_real_live_counts():

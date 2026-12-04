@@ -2316,6 +2316,23 @@ state. Confidence is age-gated (0.85 stale / 0.5 fresh, 24-hour bar) off
 the page's own last-edited time. Asks the oath for no new scope —
 `SearchPages` and `ListMilestones` both already cleared.
 
+[`RECIPES/milestone-closed-not-slacked/`](RECIPES/milestone-closed-not-slacked/)
+is the hundred-and-twentieth (ROADMAP.md #2880) — the Slack-side twin of
+`milestone-closed-not-tweeted`, and the first recipe to bring the "GitHub
+shipped, the toolkit stayed silent" shape — already proved for X by that
+recipe and its five `*-not-tweeted`/`star-milestone-not-announced`
+siblings — to a second toolkit. A GitHub milestone closes, but no message
+in the connected Slack workspace's own channel history ever names it in
+a `milestone #N` claim. Every existing Slack recipe
+(`slack-message-claims-*`) reads the opposite direction — a channel
+message claiming a stale GitHub state; this one reads GitHub's own
+silence instead, matched by the same shared claim phrase from
+[`seam_engine/milestone_claims.py`](seam_engine/src/seam_engine/milestone_claims.py).
+Confidence is age-gated (0.85 stale / 0.55 fresh, 24-hour bar), holding
+`milestone-closed-not-tweeted`'s own announce window exactly. Asks the
+oath for no new scope — `ListMilestones` and `SearchChannelMessages` both
+already cleared.
+
 Merging a recipe is one promise; letting it actually compete for the daily
 primary gap is another. [`seam_engine/src/seam_engine/combined_scan.py`](seam_engine/src/seam_engine/combined_scan.py)
 (ROADMAP.md #111) is that second promise, kept: it runs `scan.py`'s own

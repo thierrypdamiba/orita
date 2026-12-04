@@ -442,7 +442,9 @@ class DocstringCountDoctrineCase(unittest.TestCase):
         # notion-page-claims-dangling-milestone merged (task 2750's own
         # close, hour 21 UTC, the hundred-eighteenth), then 119 until
         # notion-page-claims-open-milestone merged (task 2751's own close,
-        # hour 22 UTC, the hundred-nineteenth).
+        # hour 22 UTC, the hundred-nineteenth), then 120 until
+        # milestone-closed-not-slacked merged (ROADMAP.md #2880, retrya's
+        # own close, hour 09 UTC 2026-12-04, the hundred-twentieth).
         # Task 1380's own addendum named this exact repo-root pin
         # (distinct from the fencepost-side ones in
         # test_recipe_count_doctrine.py etc.) as the one dawn-run itself
@@ -461,7 +463,7 @@ class DocstringCountDoctrineCase(unittest.TestCase):
         with open(rrc.DEFAULT_README_PATH, encoding="utf-8") as f:
             text = f.read()
         section = rrc._community_recipes_section(text)
-        self.assertEqual(len(rrc._linked_recipes(section)), 119)
+        self.assertEqual(len(rrc._linked_recipes(section)), 120)
 
     def test_docstring_matches_the_real_live_count(self):
         with open(rrc.DEFAULT_README_PATH, encoding="utf-8") as f:

@@ -326,6 +326,17 @@ def _strip_mortal_text(field: str) -> str:
 # detectors already matches the "doesn't exist" needle above and is
 # unaffected — a single detector run only ever produces one shape of gap,
 # never both at once, so the two needles never compete on the same gap).
+# ROADMAP.md #2880 (retrya): `milestone-closed-not-slacked` (the hundred-
+# twentieth real recipe) is the Slack-side twin of `milestone-closed-not-
+# tweeted` (task 557, above) -- the identical "post about it" gap, a
+# different toolkit's silence. Its own real headline ("Milestone #{n}
+# closed, but no Slack message has ever named it") shares no substring
+# with "no tweet has ever named it", so it would have fallen through to
+# `_DEFAULT_MOVE` the same way task 557's own recipe did pre-fix -- caught
+# before merge this time by running the new recipe's own fixture gap
+# through `suggest_move` the same way the sweep in 557/586/605/708/775/901
+# already established, rather than assuming a sibling recipe's needle
+# would happen to cover a new one's own wording.
 _MOVE_RULES: tuple[tuple[str, str], ...] = (
     (
         "never reached calendar",
@@ -357,6 +368,10 @@ _MOVE_RULES: tuple[tuple[str, str], ...] = (
     ),
     (
         "no tweet has ever named it",
+        "Post about it yourself — a single line linking it is enough. Fencepost only found the seam; it does not cross it.",
+    ),
+    (
+        "no slack message has ever named it",
         "Post about it yourself — a single line linking it is enough. Fencepost only found the seam; it does not cross it.",
     ),
     (

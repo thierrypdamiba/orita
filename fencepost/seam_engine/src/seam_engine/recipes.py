@@ -420,9 +420,13 @@ def _check_scope_is_read_only(scope: str, *, where: str) -> None:
 def _oath_scopes_for_toolkit(toolkit: str) -> frozenset[str]:
     """The union of `consent.REQUIRED_SCOPES` for one recipe's `toolkit`
     field. A recipe's toolkit is usually a single Arcade toolkit ("github"),
-    but forty-three of the one hundred nineteen real recipes today name a plus-joined pair
+    but forty-four of the one hundred twenty real recipes today name a plus-joined pair
     spanning two ("github+x", "x+github" -- both directions appear, cosmetic
-    either way -- plus "slack+github" (five recipes), "linear+github" (five
+    either way -- plus "slack+github"/"github+slack" (six recipes, both
+    directions, cosmetic either way, the first five pairing a Slack
+    message's own claim against GitHub, the sixth the first to pair a
+    GitHub milestone's own silence against Slack's channel history),
+    "linear+github" (five
     recipes), "github+google_calendar"/"google_calendar+github" (six
     recipes, both directions, cosmetic either way, the first, second,
     third, fourth, fifth, and sixth to pair GitHub with Google Calendar), "gmail+github" (five recipes, the

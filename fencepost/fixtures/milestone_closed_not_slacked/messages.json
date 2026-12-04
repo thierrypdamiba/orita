@@ -1,0 +1,18 @@
+[
+  {
+    "id": "SLK-9001",
+    "channel": "#dev-updates",
+    "author": "town-crier",
+    "text": "milestone #4203 wrapped up today, badge polish shipped",
+    "ts": "2026-11-20T10:00:00Z",
+    "url": "https://orita-town.slack.com/archives/C05DEVUPD/p1763632800000100"
+  },
+  {
+    "id": "SLK-9002",
+    "channel": "#random",
+    "author": "quiet-watcher",
+    "text": "another quiet week for the town -- see #9002 for background, nothing shipped to claim here",
+    "ts": "2026-11-21T08:00:00Z",
+    "url": "https://orita-town.slack.com/archives/C08GENERL0/p1763712000000200"
+  }
+]
