@@ -64,18 +64,18 @@ check.py`'s own `_CLOSES_RE`/closing-keyword-grammar exception already
 set.
 
 For every top-level and class-level `def`/`async def` in a scanned file,
-hashes (sha256 hex digest, task 674 -- the raw `ast.dump` text of a real
+hashes (sha256 hex digest, task 674 -- the raw dump text of a real
 function easily runs past a thousand characters, unreadable as an
-`_ALLOWED_DUPLICATES` dict key) `ast.dump(node.body, annotate_fields=
-False)` of the BODY only (the statements after the signature; a leading
+`_ALLOWED_DUPLICATES` dict key) a canonical dump (`_stable_dump`, below)
+of the BODY only (the statements after the signature; a leading
 bare-string docstring `Expr` is stripped first) -- never the function's
 own name, since task 513's own
 real finding (`arcade_hero_check.py`'s `_iter_scan_files` vs. five
 siblings' `_iter_public_files`) was invisible to a name-sensitive hash by
-construction. `ast.dump` with `annotate_fields=False` drops line numbers
-and column offsets on its own (they are `attributes`, never `fields`), so
-two functions at different lines in different files with byte-identical
-control flow hash identically without any manual stripping. A minimum
+construction. The dump drops line numbers and column offsets on its own
+(they are `attributes`, never `fields`), so two functions at different
+lines in different files with byte-identical control flow hash
+identically without any manual stripping. A minimum
 body size (`_MIN_BODY_NODES`, counts every AST node in the body via `ast.
 walk`, not just top-level statements) excludes trivial shapes -- a bare
 `return None`, a two-line `if __name__ == "__main__":` dispatch, a single
@@ -102,6 +102,32 @@ full reasoning. Any body at or above `_MIN_BODY_NODES` that survives both
 exclusions and hashes identically across two or more distinct files,
 under any name(s), is exactly the shape those four tasks kept finding by
 hand.
+
+Task 2870: this hour's live `ritual_check.py` run (root `python3` on this
+container resolves to 3.13) reported the seeded `_dynamic_import_target`
+pair as a NEW, unseeded violation under a hash that did not match
+`_ALLOWED_DUPLICATES`'s one entry -- even though the two files' bodies
+are still byte-identical to each other and to the commit (task 536) that
+last touched either of them. Live-diffed the raw `ast.dump(...,
+annotate_fields=False)` text for the same unchanged source under
+`/usr/bin/python3.12` (what `.github/workflows/dawn-run.yml`'s `the-oath`
+job actually pins, and what was running when task 674 seeded the
+original hash) against this container's `python3.13`: identical AST,
+different dump text -- 3.13 omits an empty trailing field (e.g. a
+`Call`'s empty keyword-args list, an `If`'s empty `orelse`) that 3.12
+still prints explicitly, so the same code hashes two different ways
+depending solely on which interpreter minor version happens to run the
+checker. That is a real brittleness in the checker itself, not a new
+duplicate: any container whose root `python3` drifts to a new minor
+version would re-flag this same seeded, intentional pair as a fresh
+"fix now" and risk a god editing working, tested code to chase a hash
+that was never wrong. Fixed by hashing a hand-rolled `_stable_dump`
+(every `AST` node's `_fields` walked and rendered explicitly, no
+reliance on `ast.dump`'s own, version-dependent omission rules) instead
+of `ast.dump` directly -- confirmed byte-identical output for this exact
+function body under both 3.12 and 3.13 before trusting it, then
+recomputed and reseeded `_ALLOWED_DUPLICATES`'s one entry against the
+new, version-stable scheme.
 
 Usage:
     python3 tools/duplicate_function_check.py check
@@ -159,12 +185,38 @@ _MIN_BODY_NODES = 12
 # real dependency kept lean on purpose; reading `seam_engine`'s source by
 # AST off the filesystem (as both files already do, extensively) crosses
 # no such boundary.
+# Task 2870: reseeded against `_stable_dump` (below), which replaced the
+# version-dependent `ast.dump(..., annotate_fields=False)` text as this
+# checker's hash input -- the underlying pair is unchanged (same two
+# files, same reason, same code since task 536), only the hash scheme is
+# new. See the module docstring for the full incident.
 _ALLOWED_DUPLICATES: dict[str, frozenset[str]] = {
-    "3182e07480f334cffbe8b59c2ce16265b134f21f15db8dbfd172d849697c2217": frozenset({
+    "87a97a23cdb173be69d1b1882d389202b934245f21ff33aae6e727f33986941a": frozenset({
         os.path.join("tools", "network_boundary_check.py"),
         os.path.join("fencepost", "seam_engine", "src", "seam_engine", "recipes.py"),
     }),
 }
+
+
+def _stable_dump(node: ast.AST | list[ast.AST] | object) -> str:
+    """Task 2870: a version-stable stand-in for `ast.dump(node,
+    annotate_fields=False)`. Python 3.13 changed `ast.dump`'s own
+    behavior to omit an empty trailing field (e.g. a `Call`'s empty
+    keyword-args list, an `If`'s empty `orelse`) that 3.12 still prints
+    explicitly -- so the exact same AST hashes two different ways purely
+    depending on which interpreter minor version happens to run the
+    checker (confirmed live, see module docstring). This walks every
+    `AST` node's own `_fields` tuple and renders each one explicitly, by
+    hand, so the output never depends on `ast.dump`'s own, version-
+    dependent formatting choices -- only on `_fields` itself, which is
+    part of the grammar for the node shapes this checker ever walks, not
+    a rendering convenience that forwards-compatibility can't rely on."""
+    if isinstance(node, ast.AST):
+        fields = ",".join(_stable_dump(getattr(node, f, None)) for f in node._fields)
+        return f"{type(node).__name__}({fields})"
+    if isinstance(node, list):
+        return "[" + ",".join(_stable_dump(n) for n in node) + "]"
+    return repr(node)
 
 
 def _iter_scanned_files(orita_dir: str) -> Iterator[str]:
@@ -230,11 +282,12 @@ def _function_bodies(path: str) -> list[tuple[str, str, int]]:
     """Every `(name, body_hash, lineno)` this file defines for a top-level
     or class-level `def`/`async def` whose body (docstring stripped) has
     at least `_MIN_BODY_NODES` AST nodes. `body_hash` is a sha256 hex
-    digest of the body's `ast.dump`, not the raw dump text itself (task
-    674: the raw dump of a real function easily runs past a thousand
-    characters, unreadable and unwieldy as a `_ALLOWED_DUPLICATES` dict
-    key -- a real hash is exactly what this checker's own name and
-    docstring already claimed it computes)."""
+    digest of the body's `_stable_dump` (task 2870; a version-stable
+    stand-in for `ast.dump`, see its own docstring), not the raw dump
+    text itself (task 674: the raw dump of a real function easily runs
+    past a thousand characters, unreadable and unwieldy as an
+    `_ALLOWED_DUPLICATES` dict key -- a real hash is exactly what this
+    checker's own name and docstring already claimed it computes)."""
     try:
         with open(path, encoding="utf-8") as f:
             source = f.read()
@@ -254,7 +307,7 @@ def _function_bodies(path: str) -> list[tuple[str, str, int]]:
                 if not _is_thin_delegator(body):
                     node_count = sum(1 for _ in ast.walk(ast.Module(body=body, type_ignores=[])))
                     if node_count >= _MIN_BODY_NODES:
-                        dumped = ast.dump(ast.Module(body=body, type_ignores=[]), annotate_fields=False)
+                        dumped = _stable_dump(ast.Module(body=body, type_ignores=[]))
                         body_hash = hashlib.sha256(dumped.encode("utf-8")).hexdigest()
                         found.append((child.name, body_hash, child.lineno))
                 # Nested functions (closures) count too -- task 513's own
