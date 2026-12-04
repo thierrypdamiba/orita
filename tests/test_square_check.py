@@ -67,6 +67,28 @@ class TestComputeSquareState(unittest.TestCase):
         state = sc.compute_square_state(shuffled, PRS_NONE)
         self.assertEqual(state["issue_numbers"], [1, 2, 3, 5])
 
+    def test_rejects_a_closed_issue_slipped_in_from_an_unfiltered_api_dump(self):
+        # Task 2890: a raw `gh api .../issues?state=all` response handed
+        # straight through, instead of pre-filtered to open-only, must fail
+        # loudly here rather than silently count a closed issue as open.
+        tainted = ISSUES_BASE + [
+            {"number": 4, "updated_at": "2026-07-12T05:58:03Z", "state": "closed"}
+        ]
+        with self.assertRaises(ValueError):
+            sc.compute_square_state(tainted, PRS_NONE)
+
+    def test_rejects_a_closed_pr_slipped_in_from_an_unfiltered_api_dump(self):
+        tainted = [{"number": 9, "updated_at": "2026-07-12T05:58:03Z", "state": "closed"}]
+        with self.assertRaises(ValueError):
+            sc.compute_square_state(ISSUES_BASE, tainted)
+
+    def test_an_explicit_open_state_on_the_input_is_still_accepted(self):
+        # Callers are not required to strip `state` first -- only a non-open
+        # value is a problem.
+        openish = [dict(ISSUES_BASE[0], state="open")]
+        state = sc.compute_square_state(openish, PRS_NONE)
+        self.assertEqual(state["issue_numbers"], [1])
+
 
 class TestRecordSquareCheck(_TempLogCase):
     def test_records_a_line(self):

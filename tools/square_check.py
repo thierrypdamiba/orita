@@ -67,7 +67,30 @@ def compute_square_state(
     `issues`/`prs` are lists of dicts, each carrying at least `number` and
     `updated_at` (ISO-8601 string) -- the same fields every GitHub list-issue
     /list-PR read already returns. Never makes a network call itself.
+
+    Task 2890: guards against the mistake that hour's own `ritual_check.py`
+    call made live (after an identical slip task 2883's hour-12 run had
+    already made and journaled the same day) -- dumping a raw, unfiltered
+    `gh api .../issues?state=all` response straight through instead of
+    pre-filtering to open-only first. A closed issue's number then lands in
+    `issue_numbers` as if it were still open, and `square_delta` reports a
+    phantom "square changed" an hour later, exactly as happened live before
+    being caught and corrected in the same hour. Every real call site's
+    contract is open-only with `state` already stripped, so any dict here
+    that still carries a `state` other than "open" means that filter was
+    skipped -- fail loudly now, before the wrong baseline is written to the
+    durable log, instead of relying on whoever is on duty to notice by eye.
     """
+    for _kind, _items in (("issue", issues), ("pr", prs)):
+        for _item in _items:
+            _state = _item.get("state")
+            if _state is not None and _state != "open":
+                raise ValueError(
+                    f"compute_square_state got a non-open {_kind} "
+                    f"(number={_item.get('number')!r}, state={_state!r}) -- "
+                    "filter to open-only before calling this; don't hand it "
+                    "a raw state=all API dump (task 2890)"
+                )
     issue_numbers = sorted(cast(int, i["number"]) for i in issues)
     pr_numbers = sorted(cast(int, p["number"]) for p in prs)
     updated_ats = [cast(str, i["updated_at"]) for i in issues] + [
