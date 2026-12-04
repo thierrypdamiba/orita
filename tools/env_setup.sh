@@ -23,6 +23,24 @@
 # future hour's root-level `python3 -m pytest tests/...` or
 # `uvx mypy --strict` invocation this script was never meant to judge).
 #
+# arcade-mcp-server/arcade-serve ARE pinned, unlike the other four
+# (task 2888): an unpinned `pip install arcade-mcp-server` floats to
+# whatever arcade-serve release PyPI has today, and arcade-serve's own
+# otel-exporter dependency range can race ahead of arcade-serve's own
+# code -- task 2888 hit this live: arcade-mcp-server 1.34.3 pulled
+# arcade-serve 3.8.0, whose `arcade_serve.fastapi.telemetry` still
+# imports `LoggingHandler` from `opentelemetry.sdk._logs`, a symbol
+# opentelemetry-sdk removed outright in the 1.46.0 release arcade-serve
+# 3.8.0's own otlp-exporter deps require -- any root-level import of
+# `arcade_mcp_server` (badge.py's live tool-catalog audit, server.py)
+# crashed on a cold container from this hour on, silently (CI's badge
+# step is `|| true`), leaving BADGE.json stale with no visible failure.
+# Both engine .venvs below resolve `arcade-mcp-server==1.25.0` /
+# `arcade-serve==3.4.0` independently via their own uv.lock and do NOT
+# hit this -- pinning root installs to that same already-proven pair
+# (rather than inventing a third, untested version) fixes the root
+# cause instead of catching the crash after the fact.
+#
 # Usage: tools/env_setup.sh [repo-root]
 #   repo-root: the orita checkout to operate on. Defaults to this
 #     script's own repo (resolved from its own path, so it works the same
@@ -40,9 +58,9 @@ fi
 
 echo "== tools/env_setup.sh: ${ROOT} =="
 
-echo "-- root python3 deps (httpx, PyYAML, pytest, PyJWT, mypy, arcade-mcp-server) --"
+echo "-- root python3 deps (httpx, PyYAML, pytest, PyJWT, mypy, arcade-mcp-server==1.25.0, arcade-serve==3.4.0) --"
 python3 -m pip install --quiet --ignore-installed --break-system-packages \
-  httpx PyYAML pytest PyJWT mypy arcade-mcp-server
+  httpx PyYAML pytest PyJWT mypy "arcade-mcp-server==1.25.0" "arcade-serve==3.4.0"
 
 for engine_dir in "fencepost/seam_engine" "oracle/oracle_engine"; do
   if [ -d "${ROOT}/${engine_dir}" ]; then

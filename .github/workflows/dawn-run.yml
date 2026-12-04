@@ -46,7 +46,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: install the read-only engine's test deps
-        run: bash tools/pip_install_retry.sh 'httpx>=0.28.0,<1.0.0' 'arcade-mcp-server>=1.17.0,<2.0.0' pytest
+        run: bash tools/pip_install_retry.sh 'httpx>=0.28.0,<1.0.0' 'arcade-mcp-server==1.25.0' 'arcade-serve==3.4.0' pytest
       - name: THE ENGINE'S OWN SUITE. EVERY RECIPE, EVERY OATH.
         working-directory: fencepost/seam_engine
         env:
@@ -67,7 +67,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: install the desk's test deps
-        run: bash tools/pip_install_retry.sh 'httpx>=0.28.0,<1.0.0' 'arcade-mcp-server>=1.17.0,<2.0.0' pytest
+        run: bash tools/pip_install_retry.sh 'httpx>=0.28.0,<1.0.0' 'arcade-mcp-server==1.25.0' 'arcade-serve==3.4.0' pytest
       - name: THE DESK'S OWN SUITE. EVERY CADENCE, EVERY GRADE.
         working-directory: oracle/oracle_engine
         env:
