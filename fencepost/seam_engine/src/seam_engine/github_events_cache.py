@@ -86,7 +86,26 @@ verified no-op (`before == after`, the exact idempotence `merge_events`'s
 own dedup already promised, now exercised end to end for the first time
 through a single command instead of a hand-rolled script).
 
-Recorded. — Nisaba
+Task 2893 (2026-12-04, ~22:30 UTC): `cache_milestone_drift_check.py` caught
+a real one-commit drift (cache said 1,041 milestone commits, local git log
+ground truth said 1,042) traced to the delta fetch itself, not to this
+module. A hand-rolled `git log --since=<cache_max_ts()>` stand-in for the
+live `gh api`/`list_commits` fetch this module expects silently dropped
+commits: `--since` stops walking the FIRST time it meets a commit older
+than the cutoff, and this town's own Nyx/Zashiki window commits are
+deliberately backdated into 00:00-06:00 UTC (Iron Rule #7) regardless of
+where they actually land in the commit graph — so a perfectly real, newer
+commit sitting topologically behind one of those backdated ones never gets
+walked at all. `git log <last-cached-sha>..HEAD --reverse` (ancestry, not
+clock) found all 41 missing events on the first try where the date-bounded
+walk had found only 5. This module's own contract was never broken — `ts`
+was always meant to come from GitHub's API (`commit.author.date`), which
+has no such blind spot — but it's worth saying once, here, for whichever
+hour reaches for a local git command instead of a live fetch again: never
+pair `git log` with `--since`/`--until` against this repo's history; walk
+by ancestry (a commit range or `--all`) if a live API call isn't at hand.
+
+Recorded. — Èṣù-Elegba
 """
 from __future__ import annotations
 
