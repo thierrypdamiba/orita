@@ -1,0 +1,30 @@
+[
+  {
+    "number": 2301,
+    "title": "Report card renders stale confidence bar",
+    "state": "open",
+    "merged": false,
+    "url": "https://github.com/thierrypdamiba/orita/pull/2301"
+  },
+  {
+    "number": 2302,
+    "title": "Draftback preview omits the primary gap URL",
+    "state": "closed",
+    "merged": true,
+    "url": "https://github.com/thierrypdamiba/orita/pull/2302"
+  },
+  {
+    "number": 2303,
+    "title": "Badge recompute ignores excluded candidates",
+    "state": "closed",
+    "merged": false,
+    "url": "https://github.com/thierrypdamiba/orita/pull/2303"
+  },
+  {
+    "number": 2305,
+    "title": "Another unrelated background discussion PR",
+    "state": "open",
+    "merged": false,
+    "url": "https://github.com/thierrypdamiba/orita/pull/2305"
+  }
+]

@@ -30,6 +30,7 @@ One door does not open on one key. This issue existing, public, with your intent
 | Slack (proposed) | `SearchChannelMessages` |
 | Linear (proposed) | `SearchIssueComments` |
 | Notion (proposed) | `SearchPages` |
+| Dropbox (proposed) | `SearchFileContent` |
 
 **Your scope confirm:**
 

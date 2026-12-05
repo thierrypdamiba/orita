@@ -106,6 +106,22 @@ from datetime import datetime, timezone
 # write side, has ever been named on SCOPES.md) -- the identical
 # "registered on the Oath, not yet wired into the gateway" shape
 # `gmail`/`google_calendar`/`slack`/`linear` already carry here.
+#
+# ROADMAP.md #2911: `dropbox` is the fourth toolkit this dict ever names
+# that is not GitHub or X -- `RECIPES/dropbox-file-claims-unfixed-issue/`
+# is the first recipe to read a Dropbox file at all, proposed per
+# `CONTRIBUTING.md`'s own "New toolkits" section, the identical citation
+# `slack`/`linear`/`notion` already gave before it. `SearchFileContent` is
+# the one scope that recipe asks for -- Dropbox's own read-side analog of
+# `notion`'s `SearchPages`. Clears `seam_engine.recipes.validate_recipe`'s
+# oath the same way every scope in this engine does (matches the allowed
+# `Search*` prefix, names no forbidden write word). No Dropbox app has
+# ever been connected on the-hand's live gateway (`tools/arcade_app_watch.
+# py`'s own durable log never names one) -- the identical "registered on
+# the Oath, not yet wired into the gateway" shape `gmail`/`google_calendar`/
+# `slack`/`linear`/`notion` already carry here, one step earlier: those
+# five at least have a live upstream app or account; this one has neither
+# yet, named plainly rather than overstated.
 REQUIRED_SCOPES: dict[str, frozenset[str]] = {
     "github": frozenset({
         "GetRepository", "ListRepoCommits", "ListIssues", "GetIssue",
@@ -120,6 +136,7 @@ REQUIRED_SCOPES: dict[str, frozenset[str]] = {
     "slack": frozenset({"SearchChannelMessages"}),
     "linear": frozenset({"SearchIssueComments"}),
     "notion": frozenset({"SearchPages"}),
+    "dropbox": frozenset({"SearchFileContent"}),
 }
 
 # A public issue must be a real, reachable GitHub issue URL — not a private

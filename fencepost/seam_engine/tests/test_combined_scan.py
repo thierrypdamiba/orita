@@ -355,6 +355,10 @@ def test_runs_all_real_recipes_in_the_actual_repo_without_error(monkeypatch):
         "notion-page-claims-dangling-milestone",
         "notion-page-claims-open-milestone",
         "milestone-closed-not-slacked",
+        "dropbox-file-claims-unfixed-issue",
+        "dropbox-file-claims-unmerged-pr",
+        "dropbox-file-claims-dangling-milestone",
+        "dropbox-file-claims-open-milestone",
     }
 
 

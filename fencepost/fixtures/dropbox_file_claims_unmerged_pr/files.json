@@ -1,0 +1,37 @@
+[
+  {
+    "path": "/Fencepost Launch/release-plan.md",
+    "owner": "town-crier",
+    "text": "ships #2301 -- confidence bar rework landed, verified against last night's run.",
+    "last_modified_at": "2026-12-02T10:00:00Z",
+    "url": "https://www.dropbox.com/scl/fi/example/release-plan.md"
+  },
+  {
+    "path": "/Fencepost Launch/sprint-notes-week-10.md",
+    "owner": "quiet-shipper",
+    "text": "includes #2303, the badge recompute fix -- will retest after today's deploy.",
+    "last_modified_at": "2026-12-05T14:00:00Z",
+    "url": "https://www.dropbox.com/scl/fi/example/sprint-notes-week-10.md"
+  },
+  {
+    "path": "/Fencepost Launch/known-issues-2.md",
+    "owner": "helpful-mod",
+    "text": "merges #2302, the draftback URL omission -- shipped last week.",
+    "last_modified_at": "2026-12-01T09:00:00Z",
+    "url": "https://www.dropbox.com/scl/fi/example/known-issues-2.md"
+  },
+  {
+    "path": "/Fencepost Launch/changelog-draft-2.md",
+    "owner": "quiet-watcher",
+    "text": "via #2999 today, small one.",
+    "last_modified_at": "2026-12-01T09:00:00Z",
+    "url": "https://www.dropbox.com/scl/fi/example/changelog-draft-2.md"
+  },
+  {
+    "path": "/Fencepost Launch/onboarding-checklist-2.md",
+    "owner": "confused-newcomer",
+    "text": "see #2305 for background, nothing shipped to claim here.",
+    "last_modified_at": "2026-12-01T09:00:00Z",
+    "url": "https://www.dropbox.com/scl/fi/example/onboarding-checklist-2.md"
+  }
+]

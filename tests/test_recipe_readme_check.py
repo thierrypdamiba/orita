@@ -423,7 +423,7 @@ class DocstringCountDoctrineCase(unittest.TestCase):
         with self.assertRaises(AssertionError):
             claimed_section_count("Nothing here about a recipe count.")
 
-    def test_real_live_section_count_is_currently_one_hundred_nineteen(self):
+    def test_real_live_section_count_is_currently_one_hundred_twenty_four(self):
         # Regression pin: today's real, live linked-recipe count. Was 109
         # until repo-description-claims-open-milestone merged (task 1407,
         # the hundred-ninth), then 110 until repo-description-claims-
@@ -444,7 +444,19 @@ class DocstringCountDoctrineCase(unittest.TestCase):
         # notion-page-claims-open-milestone merged (task 2751's own close,
         # hour 22 UTC, the hundred-nineteenth), then 120 until
         # milestone-closed-not-slacked merged (ROADMAP.md #2880, retrya's
-        # own close, hour 09 UTC 2026-12-04, the hundred-twentieth).
+        # own close, hour 09 UTC 2026-12-04, the hundred-twentieth), then
+        # 121 until dropbox-file-claims-unfixed-issue merged (ROADMAP.md
+        # #2911, kothar-wa-khasis's own close, hour 16 UTC 2026-12-05, the
+        # hundred-twenty-first -- the first recipe whose own cardinal word
+        # needed a fourth word-component, "one hundred twenty-one",
+        # catching `_SECTION_COUNT_CLAIM_RE`'s own {0,2}-widened-to-{0,3}
+        # ceiling live the same hour it first bound, named and fixed in
+        # the same commit this row lands in), then 122 until dropbox-file-
+        # claims-unmerged-pr merged, then 123 until dropbox-file-claims-
+        # dangling-milestone merged, then 124 until dropbox-file-claims-
+        # open-milestone merged (all three the same hour, same ROADMAP.md
+        # #2911, completing the Dropbox toolkit's own claims-* grid row
+        # in one sitting rather than leaving it half-filled).
         # Task 1380's own addendum named this exact repo-root pin
         # (distinct from the fencepost-side ones in
         # test_recipe_count_doctrine.py etc.) as the one dawn-run itself
@@ -463,7 +475,7 @@ class DocstringCountDoctrineCase(unittest.TestCase):
         with open(rrc.DEFAULT_README_PATH, encoding="utf-8") as f:
             text = f.read()
         section = rrc._community_recipes_section(text)
-        self.assertEqual(len(rrc._linked_recipes(section)), 120)
+        self.assertEqual(len(rrc._linked_recipes(section)), 124)
 
     def test_docstring_matches_the_real_live_count(self):
         with open(rrc.DEFAULT_README_PATH, encoding="utf-8") as f:

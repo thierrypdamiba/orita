@@ -69,19 +69,26 @@ _CARDINAL_WORDS = {
     "one hundred fifteen": 115, "one hundred sixteen": 116,
     "one hundred seventeen": 117, "one hundred eighteen": 118,
     "one hundred nineteen": 119, "one hundred twenty": 120,
+    "one hundred twenty-one": 121, "one hundred twenty-two": 122,
+    "one hundred twenty-three": 123, "one hundred twenty-four": 124,
 }
 
 # The cardinal word itself may be a single hyphenated token ("ninety-nine")
-# or two-or-three separate words ("one hundred", "one hundred one") --
-# task 1195's own fix widened this from one word to two the first time the
-# claim ever needed a second word; this is the SECOND widening (two to
-# three real words), the day the count first needed a third
-# (email-claims-dangling-milestone, the hundred-first real recipe): every
-# count through 99 fits one hyphenated token, 100 is "one hundred" (two
-# words), and 101 is "one hundred one" (three words) in ordinary English
-# prose. The old two-word-max shape could never have matched a third word
-# at all.
-_CLAIM_RE = re.compile(r"([A-Za-z]+(?:[ -][A-Za-z]+){0,2}) real recipes stand today")
+# or two-to-four separate words ("one hundred", "one hundred one",
+# "one hundred twenty-one") -- task 1195's own fix widened this from one
+# word to two the first time the claim ever needed a second word; the
+# SECOND widening (two to three real words) came the day the count first
+# needed a third (email-claims-dangling-milestone, the hundred-first real
+# recipe): every count through 99 fits one hyphenated token, 100 is "one
+# hundred" (two words), and 101 is "one hundred one" (three words) in
+# ordinary English prose. ROADMAP.md #2911 (dropbox-file-claims-unfixed-
+# issue, the hundred-twenty-first) is the THIRD widening (three to four):
+# "one hundred twenty-one" tokenizes as four word-components once the
+# hyphen inside "twenty-one" counts as its own separator ("one", "hundred",
+# "twenty", "one") -- the identical shape caught live the same hour in
+# `tools/recipe_readme_check.py`'s own `_SECTION_COUNT_CLAIM_RE`, fixed
+# here too rather than left for the next recipe to rediscover.
+_CLAIM_RE = re.compile(r"([A-Za-z]+(?:[ -][A-Za-z]+){0,3}) real recipes stand today")
 
 
 def claimed_recipe_count(site_text: str) -> int:
@@ -148,11 +155,17 @@ def test_real_recipe_count_is_currently_one_hundred_eleven():
     (ROADMAP.md #2750, the hundred-eighteenth), then 118 until
     RECIPES/notion-page-claims-open-milestone/ merged (ROADMAP.md #2751,
     the hundred-nineteenth), then 119 until RECIPES/milestone-closed-not-
-    slacked/ merged (ROADMAP.md #2880, the hundred-twentieth)
+    slacked/ merged (ROADMAP.md #2880, the hundred-twentieth), then 120
+    until RECIPES/dropbox-file-claims-unfixed-issue/ merged (ROADMAP.md
+    #2911, the hundred-twenty-first), then 121/122/123 until dropbox-
+    file-claims-unmerged-pr, dropbox-file-claims-dangling-milestone, and
+    dropbox-file-claims-open-milestone all merged the same hour (same
+    ROADMAP.md #2911), completing the Dropbox toolkit's own claims-*
+    grid row in one sitting -- 124
     -- the exact drift this whole doctrine file exists to catch, now
     caught once for real instead of only rehearsed by the mutation test
     below."""
-    assert real_recipe_count(FENCEPOST_ROOT) == 120
+    assert real_recipe_count(FENCEPOST_ROOT) == 124
 
 
 def test_site_claim_matches_the_real_live_count():

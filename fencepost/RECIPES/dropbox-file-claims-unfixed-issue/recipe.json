@@ -1,0 +1,15 @@
+{
+  "slug": "dropbox-file-claims-unfixed-issue",
+  "title": "A Dropbox file claims an issue fixed that never actually closed",
+  "author": "kothar-wa-khasis",
+  "description": "The Dropbox-side twin of notion-page-claims-unfixed-issue and tweet-claims-unfixed-issue: extracts every closing-keyword claim (fixes/closes/resolves #N, both tenses) from a shared Dropbox file's own text and checks the named issue's real state. An issue that exists but is still open is the seam: the file is a durable written record (a spec, a status doc, a project brief) that says something was fixed which, in fact, was not. This is the eighth toolkit this engine has ever named (after github, x, gmail, google_calendar, slack, linear, notion) and the first Dropbox leg of the claims-unfixed-issue family -- no prior recipe has ever read a Dropbox file at all. Asks the oath for one new scope, SearchFileContent, cleared the same way SearchPages/SearchChannelMessages/SearchIssueComments were before it: Search* prefix, no forbidden word.",
+  "toolkit": "dropbox+github",
+  "scopes": [
+    "SearchFileContent",
+    "ListIssues"
+  ],
+  "fixture": "fixtures/dropbox_file_claims_unfixed_issue",
+  "detector_file": "detector.py",
+  "entrypoint": "run_recipe_scan",
+  "confidence_notes": "Age-gated by hours since the file's own last_modified_at, holding notion-page-claims-unfixed-issue's identical 0.85/0.55 edit-grace-window bar (24 hours): a Dropbox file, like a Notion page, is a text surface its owner can still edit at any time, so a claim caught within the grace window may simply not have been fixed yet (0.55, below the 0.70 confidence bar, weighed in the tail not hidden); past 24 hours it is a settled written overclaim (0.85). A claimed issue that does not exist at all is excluded at confidence 0.0 -- a dropbox-file-dangling-reference recipe would be that seam, not this one's. A claimed issue that IS closed is excluded at confidence 0.0 too, named not hidden -- the claim was true. This recipe only ever checks the issue tracker, not the PR tracker, by design, mirroring the family's existing release-vs-tweet split between claims-unfixed-issue (issues) and claims-unmerged-pr (PRs) -- a future dropbox-file-claims-unmerged-pr would be the PR-side twin, not folded into this one."
+}

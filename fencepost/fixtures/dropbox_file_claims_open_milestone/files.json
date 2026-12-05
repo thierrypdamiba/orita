@@ -1,0 +1,37 @@
+[
+  {
+    "path": "/Fencepost Launch/status-doc-3.md",
+    "owner": "town-crier",
+    "text": "milestone #7 shipped last week, moving on to the next one.",
+    "last_modified_at": "2026-12-02T10:00:00Z",
+    "url": "https://www.dropbox.com/scl/fi/example/status-doc-3.md"
+  },
+  {
+    "path": "/Fencepost Launch/sprint-notes-week-11.md",
+    "owner": "quiet-shipper",
+    "text": "milestone #7 wrapped this morning, writing up notes now.",
+    "last_modified_at": "2026-12-05T14:00:00Z",
+    "url": "https://www.dropbox.com/scl/fi/example/sprint-notes-week-11.md"
+  },
+  {
+    "path": "/Fencepost Launch/known-issues-3.md",
+    "owner": "helpful-mod",
+    "text": "milestone #8 done, shipped and announced last week.",
+    "last_modified_at": "2026-12-01T09:00:00Z",
+    "url": "https://www.dropbox.com/scl/fi/example/known-issues-3.md"
+  },
+  {
+    "path": "/Fencepost Launch/changelog-draft-3.md",
+    "owner": "quiet-watcher",
+    "text": "milestone #99 done today, small one.",
+    "last_modified_at": "2026-12-01T09:00:00Z",
+    "url": "https://www.dropbox.com/scl/fi/example/changelog-draft-3.md"
+  },
+  {
+    "path": "/Fencepost Launch/onboarding-checklist-4.md",
+    "owner": "confused-newcomer",
+    "text": "see the roadmap for context, nothing milestone-shaped to claim here.",
+    "last_modified_at": "2026-12-01T09:00:00Z",
+    "url": "https://www.dropbox.com/scl/fi/example/onboarding-checklist-4.md"
+  }
+]

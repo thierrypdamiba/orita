@@ -2333,6 +2333,45 @@ Confidence is age-gated (0.85 stale / 0.55 fresh, 24-hour bar), holding
 oath for no new scope — `ListMilestones` and `SearchChannelMessages` both
 already cleared.
 
+[`RECIPES/dropbox-file-claims-unfixed-issue/`](RECIPES/dropbox-file-claims-unfixed-issue/)
+is the hundred-and-twenty-first (ROADMAP.md #2911) — the first recipe to
+read a Dropbox file at all, and the eighth toolkit this engine has ever
+named (after github, x, gmail, google_calendar, slack, linear, notion).
+Same shape as `notion-page-claims-unfixed-issue` one toolkit over: a
+shared Dropbox file's own text (a status doc, a spec, sprint notes)
+names a closing-keyword claim against a GitHub issue, and the issue is
+real but still open. Confidence is age-gated (0.85 stale / 0.55 fresh,
+24-hour bar off the file's own `last_modified_at`), holding
+`notion-page-claims-unfixed-issue`'s own edit-grace window exactly. Asks
+the oath for one new scope — `SearchFileContent`, added to `SCOPES.md`'s
+table in the same commit; `ListIssues` was already cleared. No Dropbox
+app has ever been connected on the-hand's live gateway, named plainly as
+one step further from live than this engine's other proposed toolkits.
+
+[`RECIPES/dropbox-file-claims-unmerged-pr/`](RECIPES/dropbox-file-claims-unmerged-pr/)
+is the hundred-and-twenty-second (ROADMAP.md #2911) — the PR-side twin of
+`dropbox-file-claims-unfixed-issue`, built in the same sitting: a shared
+Dropbox file's own text names a ships/includes/merges/via `#N` claim
+against a GitHub pull request, and the PR is real but not merged.
+Confidence holds the same 0.85/0.55 edit-grace bar. Asks the oath for no
+new scope — `ListPullRequests` was already cleared.
+
+[`RECIPES/dropbox-file-claims-dangling-milestone/`](RECIPES/dropbox-file-claims-dangling-milestone/)
+is the hundred-and-twenty-third (ROADMAP.md #2911) — a shared Dropbox
+file's own text invokes a "milestone #N" claim phrase, but no milestone
+with that number exists at all. Confidence is flat (0.8), not age-gated:
+a nonexistent milestone number will not spontaneously start existing.
+Asks the oath for no new scope — `ListMilestones` was already cleared.
+
+[`RECIPES/dropbox-file-claims-open-milestone/`](RECIPES/dropbox-file-claims-open-milestone/)
+is the hundred-and-twenty-fourth (ROADMAP.md #2911) — the fourth and
+final leg the Dropbox toolkit's own `claims-*` grid grew this hour,
+completing the row: a shared Dropbox file's own text claims a milestone
+shipped, naming one that DOES exist but is still open. Confidence is
+age-gated (0.85 stale / 0.5 fresh, 24-hour bar), holding
+`notion-page-claims-open-milestone`'s own bar. Asks the oath for no new
+scope.
+
 Merging a recipe is one promise; letting it actually compete for the daily
 primary gap is another. [`seam_engine/src/seam_engine/combined_scan.py`](seam_engine/src/seam_engine/combined_scan.py)
 (ROADMAP.md #111) is that second promise, kept: it runs `scan.py`'s own

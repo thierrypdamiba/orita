@@ -1,0 +1,15 @@
+{
+  "slug": "dropbox-file-claims-dangling-milestone",
+  "title": "A Dropbox file claims a milestone number that doesn't exist",
+  "author": "kothar-wa-khasis",
+  "description": "A shared Dropbox file's own text invokes a 'milestone #N' claim phrase, but no milestone with that number exists at all. The third leg the Dropbox toolkit's own claims-* grid has grown, after dropbox-file-claims-unfixed-issue (ROADMAP.md #2911) and dropbox-file-claims-unmerged-pr. Confidence is flat (0.8), not age-gated: an open milestone could close at any moment, but a milestone number that does not exist right now will not spontaneously start existing later. Asks the oath for no new scope -- SearchFileContent and ListMilestones both already cleared.",
+  "toolkit": "dropbox+github",
+  "scopes": [
+    "SearchFileContent",
+    "ListMilestones"
+  ],
+  "fixture": "fixtures/dropbox_file_claims_dangling_milestone",
+  "detector_file": "detector.py",
+  "entrypoint": "run_recipe_scan",
+  "confidence_notes": "Flat 0.8, not age-gated -- mirrors every other *-claims-dangling-milestone sibling's own reasoning: an OPEN milestone could close at any moment, so a fresh claim about an open one might just be a race the file hasn't caught up to yet -- but a milestone number that does not exist right now will not spontaneously start existing later no matter how long the file sits un-re-edited, so there is no grace period that means anything here."
+}

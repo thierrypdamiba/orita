@@ -19,6 +19,7 @@ Concretely, on the toolkits in use:
 | Slack (proposed) | SearchChannelMessages | PostMessage, chat:write, UpdateMessage, DeleteMessage |
 | Linear (proposed) | SearchIssueComments | CreateComment, CreateIssue, UpdateIssue, DeleteIssue |
 | Notion (proposed) | SearchPages | CreatePage*, UpdatePage, DeletePage, ArchivePage |
+| Dropbox (proposed) | SearchFileContent | UploadFile, DeleteFile, MoveFile, ShareFile |
 
 **WIP note (ROADMAP.md #653), `RECIPES/tag-never-released/`:**
 the first recipe under `RECIPES/` to name `ListTags` or `ListReleases` at
@@ -138,9 +139,30 @@ a durable `HAND/gateway-toolset-check-log.jsonl` record and a `ritual_check.py`
 fold (`--gateway-toolset PATH`) that flags the day this flips true, instead of
 the claim quietly aging past whatever it says.
 
+**WIP note (ROADMAP.md #2911), `RECIPES/dropbox-file-claims-unfixed-issue/`:**
+the fourth recipe under `RECIPES/` to name a toolkit besides GitHub or X at
+all -- proposed per `CONTRIBUTING.md`'s own "New toolkits" section, the
+identical citation the Slack, Linear, and Notion notes above already give.
+Its own fixtures (`files.json`/`issues.json`) are shaped like what a real
+`SearchFileContent`/`ListIssues` read would return; `SearchFileContent`
+clears `seam_engine.recipes.validate_recipe`'s oath the same way every
+scope in this engine does (matches the allowed `Search*` prefix, names no
+forbidden write word). Checked live this hour by the orchestrating session
+(2026-12-05, the same live tool-name search `tools/gateway_toolset_check.py`
+already performs for the notes above): **no Dropbox app has ever been
+connected on the-hand's live gateway at all** -- `tools/arcade_app_watch.py`'s
+own durable log (`HAND/arcade-app-check-log.jsonl`) never names one, a step
+earlier than the Slack/Linear notes above, which at least found a connected-
+but-unwired upstream app. This is still the identical "registered on the
+Oath, not yet wired into the gateway" shape named plainly as one step
+further from live than its siblings, not overstated as closer -- the day a
+live `SearchFileContent`-shaped tool appears on the gateway, only the
+recipe's own two fixture loaders swap for real reads; the detector's own
+logic does not change one line.
+
 ## Every connected app, accounted for
 
-*Task 135 (ROADMAP.md #2729 raised the count to seven: Notion joins the table). The table above names the seven toolkits Fencepost's own code uses. It says nothing about what else the-hand's shared gateway can already reach — an Oath that stays silent on that is not the complete account of risk surface. `tools/arcade_app_watch.py`'s durable log is the source of truth; this section is re-derived from its last recorded state, never typed from memory.*
+*Task 135 (ROADMAP.md #2729 raised the count to seven: Notion joins the table). ROADMAP.md #2911 raises it to eight: Dropbox joins the table. The table above names the eight toolkits Fencepost's own code uses. It says nothing about what else the-hand's shared gateway can already reach — an Oath that stays silent on that is not the complete account of risk surface. `tools/arcade_app_watch.py`'s durable log is the source of truth; this section is re-derived from its last recorded state, never typed from memory.*
 
 *Task 887 (2026-08-20): the five rows below (`arcade-google`, `arcade-linear`, `arcade-slack`, `sybill`, `ap_3Fdn9uGDlF9Cj0ix9PJZbkMKDrF`) held "connected on the shared gateway" from task 135 until this hour, unchanged, on a baseline last actually reread 2026-08-08 — twelve days stale. A live `Arcade_ListApps` recheck this hour (confirmed twice, not a transient read) shows the-hand's own gateway now carries exactly two connected apps: `arcade-github` and the X auth app. The five below are no longer connected upstream. This changes no live risk surface Fencepost ever actually used — none of the five ever exposed a Fencepost-callable tool, so the read-only, GitHub-only surface this Oath swears to did not move — but the table itself was stale and is corrected here rather than left to keep reading a twelve-day-old account as current.*
 

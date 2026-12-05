@@ -1,0 +1,23 @@
+[
+  {
+    "path": "/Fencepost Launch/roadmap-doc.md",
+    "owner": "town-crier",
+    "text": "milestone #9 ships next, after the seam-widening work lands.",
+    "last_modified_at": "2026-12-04T10:00:00Z",
+    "url": "https://www.dropbox.com/scl/fi/example/roadmap-doc.md"
+  },
+  {
+    "path": "/Fencepost Launch/status-doc-2.md",
+    "owner": "quiet-shipper",
+    "text": "milestone #7 is tracking on schedule, still open as planned.",
+    "last_modified_at": "2026-12-05T14:00:00Z",
+    "url": "https://www.dropbox.com/scl/fi/example/status-doc-2.md"
+  },
+  {
+    "path": "/Fencepost Launch/onboarding-checklist-3.md",
+    "owner": "confused-newcomer",
+    "text": "see the roadmap for context, nothing milestone-shaped to claim here.",
+    "last_modified_at": "2026-12-01T09:00:00Z",
+    "url": "https://www.dropbox.com/scl/fi/example/onboarding-checklist-3.md"
+  }
+]

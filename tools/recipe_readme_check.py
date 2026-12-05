@@ -184,16 +184,28 @@ def cardinal_value(phrase: str) -> int:
 
 
 # The cardinal word itself may be a single hyphenated token ("ninety-nine")
-# or two-or-three separate words ("one hundred", "one hundred one") --
-# task 1195's own fix widened this from one word to two the first time
-# this doctrine claim ever needed a second word; task 2731's own addendum
-# widened it a second time (two to three real words) the day the count
-# first needed a third.
+# or two-to-four separate words ("one hundred", "one hundred one",
+# "one hundred twenty-one") -- task 1195's own fix widened this from one
+# word to two the first time this doctrine claim ever needed a second
+# word; task 2731's own addendum widened it a second time (two to three
+# real words) the day the count first needed a third. Task 2911's own fix
+# widens it a third time (three to four): `fix_docstring_count` had
+# already rewritten this module's own docstring to "one hundred
+# twenty-one" (121, this task's own new live recipe count) correctly --
+# `cardinal_word(121)` is right -- but `claimed_section_count` then
+# raised "docstring no longer contains a ... sentence" on the very next
+# `check` call, because the hyphen in "twenty-one" counts as its own
+# separator here, making "one"/"hundred"/"twenty"/"one" four word-
+# components where {0,2} (three total) was the most this pattern could
+# ever match. Caught live the hour it first happened, the identical
+# shape task 2731's own addendum names: every count below 121 that ever
+# shipped (including every one-hyphenated-word ones-digit below one
+# hundred ten) fit in three; 121 is the first live count that doesn't.
 _SECTION_COUNT_CLAIM_RE = re.compile(
-    r"never mistaken for one of the ([a-z]+(?:[ -][a-z]+){0,2}) community\n?\s*recipes this section actually enumerates"
+    r"never mistaken for one of the ([a-z]+(?:[ -][a-z]+){0,3}) community\n?\s*recipes this section actually enumerates"
 )
 _SECTION_COUNT_CLAIM_SOURCE_RE = re.compile(
-    r"(never mistaken for one of the )([a-z]+(?:[ -][a-z]+){0,2})(\s+community\s+recipes this section actually enumerates)"
+    r"(never mistaken for one of the )([a-z]+(?:[ -][a-z]+){0,3})(\s+community\s+recipes this section actually enumerates)"
 )
 
 
@@ -262,7 +274,7 @@ def _community_recipes_section(readme_text: str) -> str:
     """The text strictly between the "## Community recipes" header and the
     next `## ` header (or end of file), so a `RECIPES/<slug>/` link
     mentioned in some OTHER section (there are none today, but nothing
-    should assume that forever) is never mistaken for one of the one hundred twenty community
+    should assume that forever) is never mistaken for one of the one hundred twenty-four community
     recipes this section actually enumerates today. Empty string if the
     header itself is missing -- a real gap, not silently treated as
     vacuously documented. Delegates to `text_patterns.bounded_section`

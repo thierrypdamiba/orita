@@ -676,17 +676,24 @@ _CARDINAL_WORDS = {
     "one hundred fifteen": 115, "one hundred sixteen": 116,
     "one hundred seventeen": 117, "one hundred eighteen": 118,
     "one hundred nineteen": 119, "one hundred twenty": 120,
+    "one hundred twenty-one": 121, "one hundred twenty-two": 122,
+    "one hundred twenty-three": 123, "one hundred twenty-four": 124,
 }
 
 # The total-count word may be a single hyphenated token ("ninety-nine") or
-# two-or-three separate words ("one hundred", "one hundred one") -- task
-# 1195's own fix widened this from one word to two the first time either
-# half of this claim ever needed a second word; this is the SECOND
-# widening (two to three real words), the day the total count first
-# needed a third (email-claims-dangling-milestone, the hundred-first real
-# recipe).
+# two-to-four separate words ("one hundred", "one hundred one", "one
+# hundred twenty-one") -- task 1195's own fix widened this from one word
+# to two the first time either half of this claim ever needed a second
+# word; the SECOND widening (two to three real words) came the day the
+# total count first needed a third (email-claims-dangling-milestone, the
+# hundred-first real recipe). ROADMAP.md #2911 (dropbox-file-claims-
+# unfixed-issue, the hundred-twenty-first real recipe) is the THIRD
+# widening (three to four), the identical "twenty-one" hyphen-as-
+# separator shape `test_recipe_count_doctrine.py`'s own `_CLAIM_RE` and
+# `tools/recipe_readme_check.py`'s own `_SECTION_COUNT_CLAIM_RE` both
+# needed in the same commit.
 _PLUS_JOINED_CLAIM_RE = re.compile(
-    r"but ([a-z-]+) of the ([a-z]+(?:[ -][a-z]+){0,2}) real recipes today name a plus-joined pair"
+    r"but ([a-z-]+) of the ([a-z]+(?:[ -][a-z]+){0,3}) real recipes today name a plus-joined pair"
 )
 
 
@@ -783,13 +790,23 @@ def test_real_plus_joined_counts_are_currently_thirty_eight_of_one_hundred_eleve
     # first recipe to pair a GitHub milestone's own silence against
     # Slack's channel history, the reverse direction of the five
     # existing "slack+github" recipes -- plus-joined, so both counts
-    # climb together again this time: 44 of 120.
+    # climb together again this time: 44 of 120. Then
+    # dropbox-file-claims-unfixed-issue merged (ROADMAP.md #2911, the
+    # hundred-twenty-first real recipe, toolkit "dropbox+github" -- the
+    # first recipe to pair GitHub with Dropbox, the eighth toolkit this
+    # engine has ever named -- plus-joined, so both counts climb together
+    # again this time: 45 of 121. Then dropbox-file-claims-unmerged-pr,
+    # dropbox-file-claims-dangling-milestone, and dropbox-file-claims-
+    # open-milestone all merged the same hour (same ROADMAP.md #2911,
+    # each toolkit "dropbox+github" -- all three plus-joined), completing
+    # the Dropbox row in one sitting: both counts climb together three
+    # more times this time: 48 of 124.
     # `real_plus_joined_counts` counts every recipe whose OWN toolkit
     # string contains "+" -- not distinct toolkit-pair strings. Verified
     # against the live tree, not assumed from a prior task's own note:
     # every one of today's plus-joined recipes was grepped by hand before
     # pinning this number.
-    assert real_plus_joined_counts(FENCEPOST_ROOT) == (44, 120)
+    assert real_plus_joined_counts(FENCEPOST_ROOT) == (48, 124)
 
 
 def test_oath_scopes_for_toolkit_docstring_matches_the_real_live_counts():

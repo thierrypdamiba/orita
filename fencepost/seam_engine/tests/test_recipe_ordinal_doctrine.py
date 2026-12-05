@@ -90,7 +90,9 @@ _ORDINAL_WORDS = {
     "hundred-fourteenth": 114, "hundred-fifteenth": 115,
     "hundred-sixteenth": 116, "hundred-seventeenth": 117,
     "hundred-eighteenth": 118, "hundred-nineteenth": 119,
-    "hundred-twentieth": 120,
+    "hundred-twentieth": 120, "hundred-twenty-first": 121,
+    "hundred-twenty-second": 122, "hundred-twenty-third": 123,
+    "hundred-twenty-fourth": 124,
 }
 
 # Matches right at the top of the docstring only (``re.match``, not
@@ -98,8 +100,19 @@ _ORDINAL_WORDS = {
 # the same file (every sibling recipe's docstring names several others by
 # ordinal, in prose, while explaining its own place in a family) can
 # never be mistaken for THIS recipe's own claim.
+#
+# ROADMAP.md #2911: widened from one optional hyphenated suffix to up to
+# two (`{0,2}`, not a bare `?`) the day the ordinal word itself first
+# needed two hyphens -- "hundred-twenty-first" (121) is "hundred" plus
+# "-twenty" plus "-first", where every ordinal word through 120
+# ("hundred-twentieth") fit in at most one hyphen. The identical widening
+# shape `test_recipe_count_doctrine.py`'s own `_CLAIM_RE` and
+# `tools/recipe_readme_check.py`'s own `_SECTION_COUNT_CLAIM_RE` both
+# needed in the same commit, for the same reason, one word-counting
+# convention over (hyphen-joined ordinal words here; space-or-hyphen-
+# joined cardinal words there).
 _ORDINAL_CLAIM_RE = re.compile(
-    r'"""(?:The )?([A-Za-z]+(?:-[a-z]+)?) real seam recipe\b', re.IGNORECASE
+    r'"""(?:The )?([A-Za-z]+(?:-[a-z]+){0,2}) real seam recipe\b', re.IGNORECASE
 )
 
 
@@ -217,11 +230,19 @@ def test_the_real_ordinal_claims_are_currently_clean():
     notion-page-claims-open-milestone merged (ROADMAP.md #2751, the
     hundred-nineteenth real recipe), then 119/2..119 until
     milestone-closed-not-slacked merged (ROADMAP.md #2880, the
-    hundred-twentieth real recipe)."""
+    hundred-twentieth real recipe), then 120/2..120 until
+    dropbox-file-claims-unfixed-issue merged (ROADMAP.md #2911, the
+    hundred-twenty-first real recipe), then 121/2..121 until
+    dropbox-file-claims-unmerged-pr merged (the hundred-twenty-second),
+    then 122/2..122 until dropbox-file-claims-dangling-milestone merged
+    (the hundred-twenty-third), then 123/2..123 until dropbox-file-
+    claims-open-milestone merged (the hundred-twenty-fourth) -- all four
+    Dropbox legs the same hour, same ROADMAP.md #2911, completing the
+    row in one sitting."""
     claims = live_ordinal_claims(FENCEPOST_ROOT)
     numbered = sorted(n for n in claims.values() if n is not None)
-    assert len(claims) == 120
-    assert numbered == list(range(2, 121))
+    assert len(claims) == 124
+    assert numbered == list(range(2, 125))
 
 
 def test_a_duplicate_ordinal_would_flip_this_check_red(tmp_path):

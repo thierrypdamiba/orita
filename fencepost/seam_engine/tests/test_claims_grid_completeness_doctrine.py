@@ -128,14 +128,23 @@ def test_grid_is_complete_except_the_one_documented_exception():
     )
 
 
-def test_live_grid_cell_count_is_fifty_nine():
+def test_live_grid_cell_count_is_sixty_three():
     """Regression pin, the same shape `test_recipe_count_doctrine.py`'s own
-    cardinal pin takes: today's real count of filled grid cells. 15 real
-    sources x 4 real targets = 60 possible cells, minus the one documented
-    exception = 59 real, live claims-grid recipes."""
+    cardinal pin takes: today's real count of filled grid cells. Was 15
+    real sources x 4 real targets = 60 possible cells, minus the one
+    documented exception = 59 real, live claims-grid recipes, until
+    `dropbox-file` joined as the sixteenth source (ROADMAP.md #2911,
+    kothar-wa-khasis's own close, hour 16 UTC 2026-12-05) and shipped all
+    four of its own legs in the same sitting -- `dropbox-file-claims-
+    unfixed-issue`, `dropbox-file-claims-unmerged-pr`, `dropbox-file-
+    claims-dangling-milestone`, and `dropbox-file-claims-open-milestone`
+    -- rather than leave the row half-filled the way no other source in
+    this grid ever has. 16 real sources x 4 real targets = 64 possible
+    cells, minus the one documented exception = 63 real, live claims-grid
+    recipes."""
     cells = _live_grid_cells(_live_slugs())
-    assert len(cells) == 59
-    assert len({source for source, _ in cells}) == 15
+    assert len(cells) == 63
+    assert len({source for source, _ in cells}) == 16
 
 
 def test_one_real_cell_going_missing_would_flip_this_check_red(tmp_path):
