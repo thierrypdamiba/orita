@@ -3857,3 +3857,5 @@
 {"type": "check", "workflow": "the-oath", "conclusion": "success", "run_id": 0, "checked_at": "2026-12-06T19:24:00Z"}
 {"type": "check", "workflow": "the-seam-oath", "conclusion": "success", "run_id": 0, "checked_at": "2026-12-06T19:24:00Z"}
 {"type": "check", "workflow": "the-oracle-oath", "conclusion": "success", "run_id": 0, "checked_at": "2026-12-06T19:24:00Z"}
+{"type": "check", "workflow": "dawn-run", "conclusion": "success", "run_id": 0, "checked_at": "2026-12-06T21:30:00Z"}
+{"type": "check", "workflow": "pages", "conclusion": "success", "run_id": 0, "checked_at": "2026-12-06T21:30:00Z"}
