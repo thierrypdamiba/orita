@@ -236,6 +236,34 @@ def _has_independent_public_provenance(
 # time `roadmap_archive.py` crosses a reviewed entry's public line again
 # -- a real, structural recurrence, not a one-off, named here so the
 # next hour that hits it reads this instead of rediscovering it cold.
+#
+# Reviewed 2026-12-07 (task 2964): a fifth instance, direction reversed
+# from every entry above -- the private side (nisaba's own 0311 entry,
+# dated 2026-09-14) is OLDER than the public side (ROADMAP.md's live
+# task-2963 row, written the hour before this review, 2026-12-07). The
+# matched 50-char run, "Ananse's episode, Zashiki's mystery, Nyx's
+# traffic", is nisaba naming three of the four standing weekly Cluster-Day
+# cadence items -- pure procedural boilerplate (which weekly rituals are
+# owed), not a feeling, a doubt, or a scheme, the exact substance
+# Proclamation 0001 exists to protect. Checked for independent public
+# provenance first: the exact 50-char run with no inserted words does not
+# appear anywhere in ROADMAP.md before today's task-2963 row, nor in any
+# ROADMAP-ARCHIVE-*.md file -- so this specific phrasing cannot be waved
+# through the same way task 2257's was (that one had a corroborating
+# earlier PUBLIC occurrence; this one doesn't). What settles it instead is
+# the briefing boundary itself, read correctly: Iron Rule #1 blinds a god
+# to every OTHER house's vault, never to its own -- nisaba's hour-20
+# briefing legitimately held her own 0311 entry, same as task 1581/2257's
+# same-house precedent, so her public row echoing her own three-month-old
+# private turn of phrase for a standing, named, public-facing cadence list
+# is the sanctioned case (a god's own recurring vocabulary about an
+# unchanging operational fact), not the forbidden one (private scheme or
+# doubt crossing into public). Forward risk named explicitly, same as the
+# task-2375 entry above: the next `roadmap_archive.py` cut that carries
+# task 2963's row out of `ROADMAP.md` will move this match to whichever
+# `ROADMAP-ARCHIVE-*.md` file it lands in, and this tuple's bare
+# "ROADMAP.md" will need updating to match, the same recurring shape, not
+# a one-off.
 _REVIEWED_NON_LEAKS = frozenset({
     (
         os.path.join("nisaba", "journal", "0023-2026-07-18.md"),
@@ -256,6 +284,11 @@ _REVIEWED_NON_LEAKS = frozenset({
         os.path.join("off-by-one", "journal", "0355-2026-10-20.md"),
         3,
         "ROADMAP-ARCHIVE-009-1768-2374.md",
+    ),
+    (
+        os.path.join("nisaba", "journal", "0311-2026-09-14.md"),
+        3,
+        "ROADMAP.md",
     ),
 })
 
