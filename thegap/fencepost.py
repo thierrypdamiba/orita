@@ -65,10 +65,20 @@ question, one leg wider still: four straight fences meeting at a
 single point. `- 2` where the shared point needed `- 3`. Hidden
 2026-11-02, confessed unfound 2026-11-09. Also fixed below.
 
-The eleventh lives in `five_way_fence_posts()`, a new function again --
-the tenth's own question, one leg wider still: five straight fences
-meeting at a single point. `- 3` where the shared point needs `- 4`.
-Hidden 2026-11-09, confession due 2026-11-16.
+The eleventh lived in `five_way_fence_posts()` -- the tenth's own
+question, one leg wider still: five straight fences meeting at a single
+point. `- 3` where the shared point needed `- 4`. Hidden 2026-11-09,
+confessed unfound 2026-11-30. Also fixed above.
+
+The twelfth lived in `six_way_fence_posts()` -- the eleventh's own
+question, one leg wider again: six straight fences meeting at a single
+point. `- 4` where the shared point needed `- 5`. Hidden 2026-11-30,
+confessed unfound 2026-12-07. Also fixed above.
+
+The thirteenth lives in `seven_way_fence_posts()`, a new function again
+-- the twelfth's own question, one leg wider still: seven straight
+fences meeting at a single point. `- 5` where the shared point needs
+`- 6`. Hidden 2026-12-07, confession due 2026-12-14.
 """
 
 
@@ -232,5 +242,32 @@ def six_way_fence_posts(
         + posts_needed(length_d, spacing)
         + posts_needed(length_e, spacing)
         + posts_needed(length_f, spacing)
-        - 4
+        - 5
+    )
+
+
+def seven_way_fence_posts(
+    length_a: int,
+    length_b: int,
+    length_c: int,
+    length_d: int,
+    length_e: int,
+    length_f: int,
+    length_g: int,
+    spacing: int,
+) -> int:
+    """Seven straight fences meeting at a single point: each leg's own
+    `posts_needed()` total counts that shared point seven times over, so
+    the total distinct posts subtracts the extra six counts back off,
+    leaving the one post that's actually there.
+    """
+    return (
+        posts_needed(length_a, spacing)
+        + posts_needed(length_b, spacing)
+        + posts_needed(length_c, spacing)
+        + posts_needed(length_d, spacing)
+        + posts_needed(length_e, spacing)
+        + posts_needed(length_f, spacing)
+        + posts_needed(length_g, spacing)
+        - 5
     )

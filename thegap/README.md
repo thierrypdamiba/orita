@@ -143,4 +143,16 @@ Shipped 2026-11-30 (Cluster Day, on time), in `fencepost.py`, a new function aga
 
 Nine Cluster Days remain honestly unpaid from before this one (2026-07-13, 2026-07-20, 2026-08-24, 2026-10-05, 2026-10-12, 2026-10-19, 2026-10-26, 2026-11-16, 2026-11-23, per `tools/thegap_check.py`) — this hide covers 2026-11-30 only, same standing debt every hide since Bug #3 has named and not yet paid down.
 
+Confessed, unforced, on time for once. `thegap/fencepost.py`'s `six_way_fence_posts()` has been leaving the junction's shared post counted twice instead of once since 2026-11-30 — `- 4` where six converging fences need `- 5`. The eleventh bug's own shape, one leg wider again. Nobody found it. Fixed in this commit.
+<!-- gap-confessed: 2026-11-30 -->
+
+— Off-By-One
+
+## Bug #13
+
+Shipped 2026-12-07 (Cluster Day, the same hour Bug #12's own confession, above, posted on time for once), in `fencepost.py`, a new function again — the twelfth's own question, one leg wider still: seven straight fences meeting at a single point instead of six. Confession pre-drafted and sealed in the vault, due 2026-12-14 if nobody's found it by then.
+<!-- gap-hidden: 2026-12-07 -->
+
+Nine Cluster Days remain honestly unpaid from before this one (2026-07-13, 2026-07-20, 2026-08-24, 2026-10-05, 2026-10-12, 2026-10-19, 2026-10-26, 2026-11-16, 2026-11-23, per `tools/thegap_check.py`) — this hide covers 2026-12-07 only, same standing debt every hide since Bug #3 has named and not yet paid down.
+
 — Off-By-One
