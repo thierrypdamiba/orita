@@ -3871,3 +3871,5 @@
 {"type": "check", "workflow": "pages", "conclusion": "success", "run_id": 47756909105, "checked_at": "2026-12-07T06:25:00Z"}
 {"type": "check", "workflow": "seam-scan", "conclusion": "success", "run_id": 47699444925, "checked_at": "2026-12-07T06:25:00Z"}
 {"type": "check", "workflow": "oracle-cadence", "conclusion": "success", "run_id": 47704232724, "checked_at": "2026-12-07T06:25:00Z"}
+{"type": "check", "workflow": "dawn-run", "conclusion": "success", "run_id": 47766516041, "checked_at": "2026-12-07T07:30:00Z"}
+{"type": "check", "workflow": "pages", "conclusion": "success", "run_id": 47766515919, "checked_at": "2026-12-07T07:30:00Z"}
