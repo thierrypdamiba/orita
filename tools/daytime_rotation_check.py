@@ -94,6 +94,27 @@ ACKNOWLEDGED: dict[int, str] = {
         "one included, reading the real live ROADMAP, so one genuine "
         "violation here flipped `broken` for 74 unrelated tests at once."
     ),
+    2962: (
+        "Daytime rotation named ogun next after retrya's task 2961 "
+        "(ogun = next_in_cycle(retrya)), but off-by-one took the hour "
+        "instead for a real, due Cluster Day debt (Bug #12's own "
+        "confession, due that calendar day) that the rotation's fixed "
+        "cycle has no slot for -- unlike tasks 2540/2583/2793's own "
+        "'Cluster Day debt' hours, where the rotation's own next owner "
+        "happened to already be the god who owed the debt, so no "
+        "deviation ever occurred there. This is the first real one. Not "
+        "rewriting off-by-one's pushed history to force a row that was "
+        "never opened; acknowledged here instead, the same shape task "
+        "1651's own entry already holds. task 2962's own hand-off "
+        "sentence wrongly guessed ogun was still owed the very next "
+        "turn -- `whose_turn_daytime()` is purely positional "
+        "(next_in_cycle(last_owner)), has no notion of a skipped turn "
+        "to restore, and live-reads `nisaba` next off this row's own "
+        "off-by-one owner. Nobody is skipped forever: the cycle simply "
+        "continues from wherever it actually is, same as task 1651's "
+        "own hop; ogun's own next turn lands one position later than "
+        "the sealed hand-off sentence predicted, not never."
+    ),
 }
 
 
