@@ -339,9 +339,14 @@ class RealChronicleCase(unittest.TestCase):
         # with its own `cluster-day-covers: 2026-11-30` marker, paying
         # down that week's own Monday -- 16->17 and 14->15, bumped before
         # push.
+        #
+        # Task 2965 (kwaku-ananse): recurred a sixteenth time, the moment
+        # episode-017 ("The Leak That Was Her Own") shipped with its own
+        # `cluster-day-covers: 2026-12-07` marker, paying down that week's
+        # own Monday -- 17->18 and 15->16, bumped before push.
         result = cdc.compute_cadence(today=date(2026, 7, 29))
-        self.assertEqual(result["total_episodes_on_record"], 17)
-        self.assertEqual(result["cluster_day_episodes_shipped"], 15)
+        self.assertEqual(result["total_episodes_on_record"], 18)
+        self.assertEqual(result["cluster_day_episodes_shipped"], 16)
         self.assertEqual(result["missed_mondays"], [])
 
     def test_real_chronicle_dir_matches_todays_hand_counted_gap(self):
@@ -394,9 +399,13 @@ class RealChronicleCase(unittest.TestCase):
         # Task 2793 (retrya): same 16->17 / 14->15 bump as the snapshot
         # test above, for the same reason (episode-016 landed on disk
         # this task).
+        #
+        # Task 2965 (kwaku-ananse): same 17->18 / 15->16 bump as the
+        # snapshot test above, for the same reason (episode-017 landed on
+        # disk this task).
         result = cdc.compute_cadence(today=date(2026, 8, 17))
-        self.assertEqual(result["total_episodes_on_record"], 17)
-        self.assertEqual(result["cluster_day_episodes_shipped"], 15)
+        self.assertEqual(result["total_episodes_on_record"], 18)
+        self.assertEqual(result["cluster_day_episodes_shipped"], 16)
         self.assertEqual(result["missed_mondays"], [])
 
 
