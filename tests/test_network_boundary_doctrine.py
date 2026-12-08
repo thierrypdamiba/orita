@@ -260,6 +260,7 @@ class RealToolsDirCase(unittest.TestCase):
         "book_of_the_gate_check.py",
         "daytime_rotation_check.py",
         "onboarding_doctrine_check.py",
+        "connect_capabilities_sync_check.py",
     }
 
     def test_live_discovery_matches_todays_real_set(self):
@@ -641,7 +642,7 @@ _CARDINAL_WORDS = {
     "twenty-five": 25, "twenty-six": 26, "twenty-seven": 27, "twenty-eight": 28,
     "twenty-nine": 29, "thirty": 30, "thirty-one": 31, "thirty-two": 32,
     "thirty-three": 33, "thirty-four": 34, "thirty-five": 35, "thirty-six": 36,
-    "thirty-seven": 37, "thirty-eight": 38, "thirty-nine": 39,
+    "thirty-seven": 37, "thirty-eight": 38, "thirty-nine": 39, "forty": 40,
 }
 
 _TODAY_COUNT_CLAIM_RE = re.compile(r"([a-z-]+) carry it today")
@@ -727,8 +728,15 @@ class DocstringCountDoctrineCase(unittest.TestCase):
         # breaking dawn-run live a seventh time the same way, discovered
         # alongside a second, unrelated break from the same commit
         # (ritual_completeness_check.py's own stale 89-vs-90 count) --
-        # closed the same hour, task 2525.
-        self.assertEqual(len(nbc.find_claiming_files()), 39)
+        # closed the same hour, task 2525. Task 2984's
+        # connect_capabilities_sync_check.py ("Read-only,
+        # local-filesystem-only, no network call of its own") moved this
+        # from 39 to 40 -- that commit's own verification ran the engine
+        # suites, mypy --strict, and a targeted doctrine subset
+        # (test_recipe_readme_check.py) but never this file's own
+        # hand-typed pins, breaking dawn-run live an eighth time the same
+        # way -- closed this hour, task 2986.
+        self.assertEqual(len(nbc.find_claiming_files()), 40)
 
     def test_docstring_matches_the_real_live_count(self):
         real_count = len(nbc.find_claiming_files())
@@ -747,7 +755,7 @@ class DocstringCountDoctrineCase(unittest.TestCase):
         not just that it happens to pass today."""
         real_count = len(nbc.find_claiming_files())
         wrong_word = _word_for(real_count - 1)
-        wrong_doc = nbc.__doc__.replace("thirty-nine carry it today", f"{wrong_word} carry it today")
+        wrong_doc = nbc.__doc__.replace("forty carry it today", f"{wrong_word} carry it today")
         claimed = claimed_today_count(wrong_doc)
         self.assertNotEqual(claimed, real_count)
 
