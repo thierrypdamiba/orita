@@ -2372,6 +2372,22 @@ age-gated (0.85 stale / 0.5 fresh, 24-hour bar), holding
 `notion-page-claims-open-milestone`'s own bar. Asks the oath for no new
 scope.
 
+[`RECIPES/dropbox-file-dangling-reference/`](RECIPES/dropbox-file-dangling-reference/)
+is the hundred-and-twenty-fifth (ROADMAP.md #2987), the twelfth leg of
+the dangling-reference family and the first recipe to read a Dropbox
+file for a bare `#N` with no claim phrase attached — the exact seam
+`dropbox-file-claims-unfixed-issue`'s own docstring already named as "a
+future `dropbox-file-dangling-reference`'s own seam, not this one's."
+Closes the one structural gap left standing: every other non-GitHub
+toolkit this engine reads (gmail, google_calendar, slack, linear, notion)
+already carried both a `claims-*` family and a plain `dangling-reference`
+sibling; Dropbox had grown all four `claims-*` legs but never this one.
+A shared Dropbox file's own path+text names a `#N` that matches neither
+the live issue list nor the live PR list — checked against both, since
+GitHub shares one number sequence between them. Asks the oath for no new
+scope — `SearchFileContent`, `ListIssues`, and `ListPullRequests` were
+all already cleared by this toolkit's own `claims-*` family.
+
 Merging a recipe is one promise; letting it actually compete for the daily
 primary gap is another. [`seam_engine/src/seam_engine/combined_scan.py`](seam_engine/src/seam_engine/combined_scan.py)
 (ROADMAP.md #111) is that second promise, kept: it runs `scan.py`'s own

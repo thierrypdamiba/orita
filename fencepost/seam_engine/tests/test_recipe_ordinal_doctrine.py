@@ -92,7 +92,7 @@ _ORDINAL_WORDS = {
     "hundred-eighteenth": 118, "hundred-nineteenth": 119,
     "hundred-twentieth": 120, "hundred-twenty-first": 121,
     "hundred-twenty-second": 122, "hundred-twenty-third": 123,
-    "hundred-twenty-fourth": 124,
+    "hundred-twenty-fourth": 124, "hundred-twenty-fifth": 125,
 }
 
 # Matches right at the top of the docstring only (``re.match``, not
@@ -238,11 +238,15 @@ def test_the_real_ordinal_claims_are_currently_clean():
     (the hundred-twenty-third), then 123/2..123 until dropbox-file-
     claims-open-milestone merged (the hundred-twenty-fourth) -- all four
     Dropbox legs the same hour, same ROADMAP.md #2911, completing the
-    row in one sitting."""
+    row in one sitting, then 124/2..124 until dropbox-file-dangling-
+    reference merged (ROADMAP.md #2987, the hundred-twenty-fifth real
+    recipe, the twelfth leg of the dangling-reference family and the
+    first toolkit to close that family's gap for a non-GitHub/X
+    toolkit)."""
     claims = live_ordinal_claims(FENCEPOST_ROOT)
     numbered = sorted(n for n in claims.values() if n is not None)
-    assert len(claims) == 124
-    assert numbered == list(range(2, 125))
+    assert len(claims) == 125
+    assert numbered == list(range(2, 126))
 
 
 def test_a_duplicate_ordinal_would_flip_this_check_red(tmp_path):

@@ -1,0 +1,51 @@
+[
+  {
+    "path": "/Fencepost Launch/postmortem-draft.md",
+    "owner": "town-crier",
+    "text": "root cause write-up pending, same shape as #2901 from last sprint",
+    "last_modified_at": "2026-12-01T10:00:00Z",
+    "url": "https://www.dropbox.com/scl/fi/example/postmortem-draft.md"
+  },
+  {
+    "path": "/Fencepost Launch/sprint-notes-week-50.md",
+    "owner": "quiet-shipper",
+    "text": "ship is blocked on #2902 landing first, will retest after",
+    "last_modified_at": "2026-12-08T06:00:00Z",
+    "url": "https://www.dropbox.com/scl/fi/example/sprint-notes-week-50.md"
+  },
+  {
+    "path": "/Fencepost Launch/known-issues.md",
+    "owner": "helpful-mod",
+    "text": "already tracked in #2810, no need for a second entry",
+    "last_modified_at": "2026-12-01T11:00:00Z",
+    "url": "https://www.dropbox.com/scl/fi/example/known-issues.md"
+  },
+  {
+    "path": "/Fencepost Launch/changelog-draft.md",
+    "owner": "quiet-watcher",
+    "text": "the fix for this actually landed in #2820 last week",
+    "last_modified_at": "2026-12-01T12:00:00Z",
+    "url": "https://www.dropbox.com/scl/fi/example/changelog-draft.md"
+  },
+  {
+    "path": "/Fencepost Launch/onboarding-checklist.md",
+    "owner": "confused-newcomer",
+    "text": "thanks for the context, makes sense now",
+    "last_modified_at": "2026-12-01T13:00:00Z",
+    "url": "https://www.dropbox.com/scl/fi/example/onboarding-checklist.md"
+  },
+  {
+    "path": "/Fencepost Launch/cross-repo-note.md",
+    "owner": "careful-reader",
+    "text": "saw a similar pattern in some-other-org/some-other-repo#42, worth a look for inspiration only",
+    "last_modified_at": "2026-12-01T14:00:00Z",
+    "url": "https://www.dropbox.com/scl/fi/example/cross-repo-note.md"
+  },
+  {
+    "path": "/Fencepost Launch/empty-note.md",
+    "owner": "quiet-watcher",
+    "text": "",
+    "last_modified_at": "2026-12-01T15:00:00Z",
+    "url": "https://www.dropbox.com/scl/fi/example/empty-note.md"
+  }
+]

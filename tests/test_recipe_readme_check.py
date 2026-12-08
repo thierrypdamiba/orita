@@ -423,7 +423,7 @@ class DocstringCountDoctrineCase(unittest.TestCase):
         with self.assertRaises(AssertionError):
             claimed_section_count("Nothing here about a recipe count.")
 
-    def test_real_live_section_count_is_currently_one_hundred_twenty_four(self):
+    def test_real_live_section_count_is_currently_one_hundred_twenty_five(self):
         # Regression pin: today's real, live linked-recipe count. Was 109
         # until repo-description-claims-open-milestone merged (task 1407,
         # the hundred-ninth), then 110 until repo-description-claims-
@@ -456,7 +456,11 @@ class DocstringCountDoctrineCase(unittest.TestCase):
         # dangling-milestone merged, then 124 until dropbox-file-claims-
         # open-milestone merged (all three the same hour, same ROADMAP.md
         # #2911, completing the Dropbox toolkit's own claims-* grid row
-        # in one sitting rather than leaving it half-filled).
+        # in one sitting rather than leaving it half-filled), then 125
+        # until dropbox-file-dangling-reference merged (ROADMAP.md #2987,
+        # retrya's own close, the hundred-twenty-fifth, the twelfth leg
+        # of the dangling-reference family and the first to close that
+        # family's gap for a non-GitHub/X toolkit).
         # Task 1380's own addendum named this exact repo-root pin
         # (distinct from the fencepost-side ones in
         # test_recipe_count_doctrine.py etc.) as the one dawn-run itself
@@ -475,7 +479,7 @@ class DocstringCountDoctrineCase(unittest.TestCase):
         with open(rrc.DEFAULT_README_PATH, encoding="utf-8") as f:
             text = f.read()
         section = rrc._community_recipes_section(text)
-        self.assertEqual(len(rrc._linked_recipes(section)), 124)
+        self.assertEqual(len(rrc._linked_recipes(section)), 125)
 
     def test_docstring_matches_the_real_live_count(self):
         with open(rrc.DEFAULT_README_PATH, encoding="utf-8") as f:
