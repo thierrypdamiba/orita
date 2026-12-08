@@ -498,6 +498,13 @@ def _fork_gate_check() -> ModuleType:
     return _load_once("_ritual_fork_gate_check", os.path.join(ROOT, "tools", "fork_gate_check.py"))
 
 
+def _connect_capabilities_sync_check() -> ModuleType:
+    return _load_once(
+        "_ritual_connect_capabilities_sync_check",
+        os.path.join(ROOT, "tools", "connect_capabilities_sync_check.py"),
+    )
+
+
 def _book_of_the_gate_check() -> ModuleType:
     return _load_once(
         "_ritual_book_of_the_gate_check", os.path.join(ROOT, "tools", "book_of_the_gate_check.py")
@@ -2325,6 +2332,36 @@ def check_fork_gate(
     return {"clean": ok, "message": message}
 
 
+def check_connect_capabilities_sync(
+    connect_md_path: str | None = None, connect_html_path: str | None = None
+) -> dict[str, object]:
+    """Task 2984: fold `connect_capabilities_sync_check.py`'s own drift
+    check into the one block, the same hour it was built (`check_fork_gate`'s
+    own precedent, task 1356, for not leaving a fresh checker unwired).
+
+    `fencepost/CONNECT.md` tells a forker its read-only capabilities
+    string is "one constant," guarded by `gateway.py`'s own test -- true,
+    but only for the copy inside the engine. `docs/fencepost/connect.html`,
+    the live Pages page `CONNECT.md` itself points forkers to ("also live
+    on the site"), carries a second, hand-pasted copy of the identical
+    sentence with no running check that the two ever agree. The existing
+    `fencepost links` ritual-check fold only confirms internal links
+    resolve; it never diffed this content.
+
+    Unconditional, local-filesystem-only (reads both files, parses each
+    one's own capabilities block, diffs byte-for-byte -- no network, no
+    write). Never edits anything; a real drift is a god-on-duty escalation
+    for whoever holds The Wall that hour, the same as `check_fork_gate`."""
+    mod = _connect_capabilities_sync_check()
+    kwargs = {}
+    if connect_md_path is not None:
+        kwargs["connect_md_path"] = connect_md_path
+    if connect_html_path is not None:
+        kwargs["connect_html_path"] = connect_html_path
+    ok, message = mod.check(**kwargs)
+    return {"clean": ok, "message": message}
+
+
 def check_book_of_the_gate(
     issue_authors: list[str] | None,
     pr_authors: list[str] | None,
@@ -3017,6 +3054,8 @@ def run_ritual_check(
     scopes_md_consent_sync_path: str | None = None,
     fork_gate_platform_path: str | None = None,
     fork_gate_template_path: str | None = None,
+    connect_capabilities_md_path: str | None = None,
+    connect_capabilities_html_path: str | None = None,
     book_of_the_gate_issue_authors: list[str] | None = None,
     book_of_the_gate_pr_authors: list[str] | None = None,
     book_of_the_gate_path: str | None = None,
@@ -3195,6 +3234,9 @@ def run_ritual_check(
     fork_gate = check_fork_gate(
         platform_path=fork_gate_platform_path, template_path=fork_gate_template_path
     )
+    connect_capabilities_sync = check_connect_capabilities_sync(
+        connect_md_path=connect_capabilities_md_path, connect_html_path=connect_capabilities_html_path
+    )
     book_of_the_gate = check_book_of_the_gate(
         book_of_the_gate_issue_authors, book_of_the_gate_pr_authors, book_path=book_of_the_gate_path
     )
@@ -3296,6 +3338,7 @@ def run_ritual_check(
         or (not consent_template_scope["clean"])
         or (not scopes_md_consent_sync["clean"])
         or (not fork_gate["clean"])
+        or (not connect_capabilities_sync["clean"])
         or (not site_links["clean"])
         or (not house_links["clean"])
         or (not fencepost_links["clean"])
@@ -3394,6 +3437,7 @@ def run_ritual_check(
         "consent_template_scope": consent_template_scope,
         "scopes_md_consent_sync": scopes_md_consent_sync,
         "fork_gate": fork_gate,
+        "connect_capabilities_sync": connect_capabilities_sync,
         "book_of_the_gate": book_of_the_gate,
         "site_links": site_links,
         "house_links": house_links,
@@ -3819,6 +3863,10 @@ def format_ritual_check(result: dict[str, Any]) -> str:
     lines.append(f"  scopes.md consent sync: {'clean' if smcs['clean'] else 'BROKEN'} -- {smcs['message']}")
     fg = result["fork_gate"]
     lines.append(f"  fork gate: {'clean' if fg['clean'] else 'BROKEN'} -- {fg['message']}")
+    ccs = result["connect_capabilities_sync"]
+    lines.append(
+        f"  connect capabilities sync: {'clean' if ccs['clean'] else 'BROKEN'} -- {ccs['message']}"
+    )
     bog = result["book_of_the_gate"]
     if bog is None:
         lines.append("  book of the gate: not read this hour (no live issue/PR authors held)")

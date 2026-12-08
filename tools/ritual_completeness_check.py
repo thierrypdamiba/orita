@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Task 121. Off-By-One counts the tool that counts everything else.
 
-`tools/ritual_check.py` hand-wires 92 `check_*` functions into one hourly
+`tools/ritual_check.py` hand-wires 93 `check_*` functions into one hourly
 block: each is called inside `run_ritual_check`, its result assigned to a
 dict key, and that key printed as a line in `format_ritual_check`. Three
 separate places a single typo or a forgotten wire-up can silently drop a
@@ -463,7 +463,17 @@ caught this module's own `find_unwired_tool_files` flagging
 built, cascading into 74 unrelated-looking `test_ritual_check.py`
 failures (every test asserting `result["broken"] is False`, since they
 all share one `run_ritual_check()` call). Wired the same hour, per task
-410/411's own precedent, rather than left for "later."
+410/411's own precedent, rather than left for "later." **Updated to 93**
+the same hour task 2984's `check_connect_capabilities_sync` was wired in
+-- `fencepost/CONNECT.md` swore its capabilities string was "one
+constant," but that claim only ever covered the engine-side pairing
+(`gateway.py`'s `READ_ONLY_CAPABILITIES` against `CONNECT.md` itself,
+both guarded by `tests/test_connect_doctrine.py`). The site's own
+hand-pasted copy of the identical sentence, in
+`docs/fencepost/connect.html` -- the page `CONNECT.md` tells forkers is
+"also live on the site" -- had never been compared against either one by
+a running check, only by whoever originally pasted it in. Wired the same
+hour it was built, per task 410/411's own precedent.
 
 Usage:
     python3 tools/ritual_completeness_check.py check
