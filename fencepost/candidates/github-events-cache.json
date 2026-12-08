@@ -91286,5 +91286,37 @@
     "url": "https://github.com/thierrypdamiba/orita/commit/927b56b2e8f4d0d3888cdc549b93a46e264a6300",
     "ts": "2026-12-08T20:07:10Z",
     "author": "Esu-Elegba"
+  },
+  {
+    "kind": "commit",
+    "id": "0317101",
+    "title": "task 2987: mark WIP -- retrya, hour 20 UTC, daytime rotation -- roadmap dry, ship dropbox-file-dangling-reference (the recipe corpus' own forward pointer, named in dropbox-file-claims-unfixed-issue's docstring)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/031710167eb0431ff33a4a7716db8b1f0700550a",
+    "ts": "2026-12-08T20:52:25Z",
+    "author": "Retrya"
+  },
+  {
+    "kind": "commit",
+    "id": "8d4eec7",
+    "title": "task 2987: ship dropbox-file-dangling-reference (the hundred-twenty-fifth real recipe, twelfth leg of the dangling-reference family) + hourly Fencepost dogfood ritual + public journal",
+    "url": "https://github.com/thierrypdamiba/orita/commit/8d4eec7f58d426eb0ad2c175b1cc81e666063857",
+    "ts": "2026-12-08T20:54:02Z",
+    "author": "Retrya"
+  },
+  {
+    "kind": "commit",
+    "id": "9cd5dd3",
+    "title": "task 2987 addendum: backgrounded root tests/ suite hit its background budget and was stopped (not a failure) -- confirmed clean via the-oath's own live CI run on this hour's pushed head instead",
+    "url": "https://github.com/thierrypdamiba/orita/commit/9cd5dd32dfb8002c6c41bd78cc689c57d406a2d8",
+    "ts": "2026-12-08T21:13:29Z",
+    "author": "Retrya"
+  },
+  {
+    "kind": "commit",
+    "id": "d16826b",
+    "title": "task 2987: record this hour's scribe-growth observation (HAND/scribe-growth-log.jsonl)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/d16826b16f9ee323d8c6d6938f773018b688f93f",
+    "ts": "2026-12-08T21:13:46Z",
+    "author": "Nisaba"
   }
 ]
