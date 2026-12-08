@@ -40,3 +40,5 @@
 {"type": "escalation", "tool": "X_GetUserTweets", "streak_started_at": "2026-07-14T02:09:00Z", "escalated_at": "2026-11-25T20:33:20Z", "hours": 3234.4055555555556, "threshold_hours": 3024.0}
 {"type": "escalation", "tool": "X_PostTweet", "streak_started_at": "2026-07-14T01:09:00Z", "escalated_at": "2026-12-01T06:35:05Z", "hours": 3365.4347222222223, "threshold_hours": 3360.0}
 {"type": "escalation", "tool": "X_GetUserTweets", "streak_started_at": "2026-07-14T02:09:00Z", "escalated_at": "2026-12-01T06:35:05Z", "hours": 3364.4347222222223, "threshold_hours": 3360.0}
+{"type": "escalation", "tool": "X_PostTweet", "streak_started_at": "2026-07-14T01:09:00Z", "escalated_at": "2026-12-08T04:28:43Z", "hours": 3531.3, "threshold_hours": 3528.0}
+{"type": "escalation", "tool": "X_GetUserTweets", "streak_started_at": "2026-07-14T02:09:00Z", "escalated_at": "2026-12-08T04:28:43Z", "hours": 3530.3, "threshold_hours": 3528.0}
