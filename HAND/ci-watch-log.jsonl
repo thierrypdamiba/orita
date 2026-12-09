@@ -3980,3 +3980,5 @@
 {"type": "check", "workflow": "the-seam-oath", "conclusion": "success", "run_id": 48218168162, "checked_at": "2026-12-09T03:25:00Z"}
 {"type": "check", "workflow": "the-oracle-oath", "conclusion": "success", "run_id": 48218168162, "checked_at": "2026-12-09T03:25:00Z"}
 {"type": "check", "workflow": "deploy", "conclusion": "success", "run_id": 48218168114, "checked_at": "2026-12-09T03:25:00Z"}
+{"type": "check", "workflow": "dawn-run", "conclusion": "success", "run_id": 48225131469, "checked_at": "2026-12-09T04:00:23Z"}
+{"type": "check", "workflow": "pages", "conclusion": "success", "run_id": 48225131555, "checked_at": "2026-12-09T04:00:23Z"}
