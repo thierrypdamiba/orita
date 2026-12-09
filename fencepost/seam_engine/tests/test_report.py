@@ -858,6 +858,19 @@ def test_no_cleared_blocker_headline_falls_through_to_default():
 # `_MOVE_RULES` this hour; the drift was only ever in this comment's own
 # stale count, corrected here the same way task 1519 corrected it the
 # first time, so the next sweep starts from an honest number again.
+#
+# Task 3007 (retrya) re-ran the same sweep live: `discover_recipes` now
+# returns 125 real, discoverable recipes -- grown further past the 119
+# task 2759 last named, through growth this file's own history never
+# individually cited (the roadmap itself gives no per-recipe task trail
+# between 2759 and now). Still exactly the same 17 slugs below fall to
+# `_DEFAULT_MOVE` -- none added, none removed, confirmed live via
+# `discover_recipes`/`load_detector` against every one of the 125.
+# Nothing to fix in `_MOVE_RULES` this hour; the drift was only ever in
+# this comment's own stale count, corrected here the same way tasks
+# 1519/2759 corrected it before, so the next sweep starts from an honest
+# number again rather than re-discovering the same six-recipe drift by
+# hand.
 _KNOWN_GENUINE_DEFAULT_CLOSES = frozenset(
     {
         "commit-closes-keyword-issue-still-open",
