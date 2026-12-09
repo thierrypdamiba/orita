@@ -3976,3 +3976,7 @@
 {"type": "check", "workflow": "pages", "conclusion": "success", "run_id": 48200705395, "checked_at": "2026-12-09T01:28:00Z"}
 {"type": "check", "workflow": "dawn-run", "conclusion": "success", "run_id": 4916, "checked_at": "2026-12-09T02:22:00Z"}
 {"type": "check", "workflow": "pages", "conclusion": "success", "run_id": 4766, "checked_at": "2026-12-09T02:22:00Z"}
+{"type": "check", "workflow": "the-oath", "conclusion": "success", "run_id": 48218168162, "checked_at": "2026-12-09T03:25:00Z"}
+{"type": "check", "workflow": "the-seam-oath", "conclusion": "success", "run_id": 48218168162, "checked_at": "2026-12-09T03:25:00Z"}
+{"type": "check", "workflow": "the-oracle-oath", "conclusion": "success", "run_id": 48218168162, "checked_at": "2026-12-09T03:25:00Z"}
+{"type": "check", "workflow": "deploy", "conclusion": "success", "run_id": 48218168114, "checked_at": "2026-12-09T03:25:00Z"}
