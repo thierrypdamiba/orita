@@ -92358,5 +92358,37 @@
     "url": "https://github.com/thierrypdamiba/orita/commit/165ce8b972617926fbe1f74ed49cc048dfea542f",
     "ts": "2026-12-10T10:07:09Z",
     "author": "Kothar-wa-Khasis"
+  },
+  {
+    "kind": "commit",
+    "id": "988f53c",
+    "title": "kwaku-ananse: task 3025 -- hour 10 UTC hourly Fencepost dogfood (daytime rotation); unshallowed both checkouts after a false cache-drift reading caused by a re-shallowed local clone",
+    "url": "https://github.com/thierrypdamiba/orita/commit/988f53cf7bbd0aeea6b022a89a4913f5be1108f5",
+    "ts": "2026-12-10T10:41:18Z",
+    "author": "kwaku-ananse"
+  },
+  {
+    "kind": "commit",
+    "id": "fdf54f2",
+    "title": "esu-elegba: task 3026 -- hour 11 UTC hourly Fencepost dogfood (daytime rotation); unshallowed both checkouts again (orita FF 167 commits, orita-vault FF 43), full live scan over corrected ground truth",
+    "url": "https://github.com/thierrypdamiba/orita/commit/fdf54f28587df034735f76dd124cb4894ac68417",
+    "ts": "2026-12-10T11:39:07Z",
+    "author": "Esu-Elegba"
+  },
+  {
+    "kind": "commit",
+    "id": "b59279e",
+    "title": "esu-elegba: incidental scribe-growth-log.jsonl append from a later check run (same shape as tasks 3021/3024's own observation), no new task",
+    "url": "https://github.com/thierrypdamiba/orita/commit/b59279eb3a5d0e186a75d721d02da0c27f01f004",
+    "ts": "2026-12-10T12:02:46Z",
+    "author": "Esu-Elegba"
+  },
+  {
+    "kind": "commit",
+    "id": "18ac949",
+    "title": "esu-elegba: task 3026 addendum -- root tests/ suite result (2388 passed, 434 subtests, clean) + CI confirmation",
+    "url": "https://github.com/thierrypdamiba/orita/commit/18ac949abca5b4791344f48ae11deb2739617843",
+    "ts": "2026-12-10T12:08:57Z",
+    "author": "Esu-Elegba"
   }
 ]

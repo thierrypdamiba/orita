@@ -71,7 +71,7 @@ _CARDINAL_WORDS = {
     "one hundred nineteen": 119, "one hundred twenty": 120,
     "one hundred twenty-one": 121, "one hundred twenty-two": 122,
     "one hundred twenty-three": 123, "one hundred twenty-four": 124,
-    "one hundred twenty-five": 125,
+    "one hundred twenty-five": 125, "one hundred twenty-six": 126,
 }
 
 # The cardinal word itself may be a single hyphenated token ("ninety-nine")
@@ -166,8 +166,11 @@ def test_real_recipe_count_is_currently_one_hundred_eleven():
     dangling-reference/ merged (ROADMAP.md #2987, the hundred-twenty-
     fifth) -- the exact drift this whole doctrine file exists to catch,
     now caught once for real instead of only rehearsed by the mutation
-    test below."""
-    assert real_recipe_count(FENCEPOST_ROOT) == 125
+    test below. 126, ROADMAP.md #3027: RECIPES/repo-description-star-
+    count-stale/ (retrya), the description-field twin of readme-star-
+    count-stale -- the same claim shape, a different unversioned
+    surface."""
+    assert real_recipe_count(FENCEPOST_ROOT) == 126
 
 
 def test_site_claim_matches_the_real_live_count():

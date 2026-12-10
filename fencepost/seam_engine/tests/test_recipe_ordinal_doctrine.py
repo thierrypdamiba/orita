@@ -93,6 +93,7 @@ _ORDINAL_WORDS = {
     "hundred-twentieth": 120, "hundred-twenty-first": 121,
     "hundred-twenty-second": 122, "hundred-twenty-third": 123,
     "hundred-twenty-fourth": 124, "hundred-twenty-fifth": 125,
+    "hundred-twenty-sixth": 126,
 }
 
 # Matches right at the top of the docstring only (``re.match``, not
@@ -242,11 +243,13 @@ def test_the_real_ordinal_claims_are_currently_clean():
     reference merged (ROADMAP.md #2987, the hundred-twenty-fifth real
     recipe, the twelfth leg of the dangling-reference family and the
     first toolkit to close that family's gap for a non-GitHub/X
-    toolkit)."""
+    toolkit), then 125/2..125 until repo-description-star-count-stale
+    merged (ROADMAP.md #3027, the hundred-twenty-sixth real recipe, the
+    description-field twin of readme-star-count-stale)."""
     claims = live_ordinal_claims(FENCEPOST_ROOT)
     numbered = sorted(n for n in claims.values() if n is not None)
-    assert len(claims) == 125
-    assert numbered == list(range(2, 126))
+    assert len(claims) == 126
+    assert numbered == list(range(2, 127))
 
 
 def test_a_duplicate_ordinal_would_flip_this_check_red(tmp_path):
