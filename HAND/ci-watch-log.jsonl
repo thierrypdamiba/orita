@@ -4033,3 +4033,5 @@
 {"type": "check", "workflow": "dawn-run", "conclusion": "success", "run_id": 48466084240, "checked_at": "2026-12-10T04:23:00Z"}
 {"type": "check", "workflow": "dawn-run", "conclusion": "success", "run_id": 48474476802, "checked_at": "2026-12-10T05:27:30.587756Z"}
 {"type": "check", "workflow": "pages", "conclusion": "success", "run_id": 48474476776, "checked_at": "2026-12-10T05:27:30.587792Z"}
+{"type": "check", "workflow": "the-oath", "conclusion": "success", "run_id": 148938331498, "checked_at": "2026-12-10T06:25:00Z"}
+{"type": "check", "workflow": "deploy", "conclusion": "success", "run_id": 148938331653, "checked_at": "2026-12-10T06:25:00Z"}
