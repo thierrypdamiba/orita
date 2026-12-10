@@ -24,34 +24,30 @@ perfectly current while its own description field, edited on a different
 day in a different place, drifts independently -- two entirely separate
 gaps, on two entirely separate surfaces, neither implying the other.
 
-Detection logic (the regex, the at-least-claim ``+`` handling, the
-``max(25, 5%)`` staleness floor) is deliberately identical to
-``readme-star-count-stale``'s own ``compute_gaps`` -- the seam is the same
-shape, only the source surface differs, so there is no reason to invent a
-second, slightly-different threshold discipline for the same claim type.
+Detection logic (the at-least-claim ``+`` handling, the ``max(25, 5%)``
+staleness floor) deliberately mirrors ``readme-star-count-stale``'s own
+``compute_gaps`` -- the seam is the same shape, only the source surface
+differs, so there is no reason to invent a second, slightly-different
+threshold discipline for the same claim type. The claim regex itself is
+not merely mirrored but genuinely shared: both recipes import
+``seam_engine.star_claims.STAR_CLAIM_RE`` rather than each hand-typing
+their own copy (ROADMAP.md #3028, closing the gap this module's first
+push left open -- see ``star_claims.py`` for the full story).
 """
 from __future__ import annotations
 
 import json
-import re
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
 from seam_engine.scan import GapCandidate
+from seam_engine.star_claims import STAR_CLAIM_RE as _STAR_CLAIM_RE
 
 _HERE = Path(__file__).resolve().parent
 DEFAULT_REPO_FIXTURE = _HERE.parents[1] / "fixtures" / "repo_description_star_count_stale" / "repo.json"
 DEFAULT_STARGAZERS_FIXTURE = _HERE.parents[1] / "fixtures" / "repo_description_star_count_stale" / "stargazers.json"
-
-# Identical to readme-star-count-stale's own `_STAR_CLAIM_RE` -- the claim
-# shape a human types by hand ("900 stars", "900+ stars", "⭐ 900 GitHub
-# stars", "900 ⭐") does not change because the surface it's typed into did.
-_STAR_CLAIM_RE = re.compile(
-    r"(?:⭐️?\s*)?(\d[\d,]*)(\+?)\s*(?:⭐️?\s*)?(?:GitHub\s+)?stars?\b",
-    re.IGNORECASE,
-)
 
 
 def _parse_ts(s: str) -> datetime:

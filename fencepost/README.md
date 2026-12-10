@@ -2388,6 +2388,17 @@ GitHub shares one number sequence between them. Asks the oath for no new
 scope — `SearchFileContent`, `ListIssues`, and `ListPullRequests` were
 all already cleared by this toolkit's own `claims-*` family.
 
+[`RECIPES/repo-description-star-count-stale/`](RECIPES/repo-description-star-count-stale/)
+is the hundred-and-twenty-sixth (ROADMAP.md #3027) — the identical
+hand-typed "N stars" claim shape `readme-star-count-stale` (task 1647)
+already watches for in README text, found on a second surface nothing
+had checked: a repo's own one-line `GetRepository` description field,
+edited once in a settings form and never revisited. Same `max(25, 5%)`
+staleness floor, same flat 0.7 confidence, same excluded-not-flagged
+discipline for a claim that's still true or within tolerance. Asks the
+oath for no new scope — `GetRepository` and `CountStargazers` were both
+already cleared.
+
 Merging a recipe is one promise; letting it actually compete for the daily
 primary gap is another. [`seam_engine/src/seam_engine/combined_scan.py`](seam_engine/src/seam_engine/combined_scan.py)
 (ROADMAP.md #111) is that second promise, kept: it runs `scan.py`'s own

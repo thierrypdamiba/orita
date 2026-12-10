@@ -34,27 +34,17 @@ sitting under a live count of 910 is correctly left alone.
 from __future__ import annotations
 
 import json
-import re
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
 from seam_engine.scan import GapCandidate
+from seam_engine.star_claims import STAR_CLAIM_RE as _STAR_CLAIM_RE
 
 _HERE = Path(__file__).resolve().parent
 DEFAULT_README_FIXTURE = _HERE.parents[1] / "fixtures" / "readme_star_count_stale" / "readme.json"
 DEFAULT_STARGAZERS_FIXTURE = _HERE.parents[1] / "fixtures" / "readme_star_count_stale" / "stargazers.json"
-
-# Matches "900 stars", "900+ stars", "⭐ 900 GitHub stars", "900 ⭐" -- a
-# star emoji or the word "star(s)" sitting within a few characters of a
-# plain integer (commas allowed), captured with its own optional trailing
-# '+'. Two directions (number-then-word, word-then-number) because README
-# prose writes both ways in the wild.
-_STAR_CLAIM_RE = re.compile(
-    r"(?:⭐️?\s*)?(\d[\d,]*)(\+?)\s*(?:⭐️?\s*)?(?:GitHub\s+)?stars?\b",
-    re.IGNORECASE,
-)
 
 
 def _parse_ts(s: str) -> datetime:
