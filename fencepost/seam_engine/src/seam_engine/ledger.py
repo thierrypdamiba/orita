@@ -121,16 +121,25 @@ def read_records(base: Path | None = None) -> list[dict[str, Any]]:
     return records
 
 
-def verify(base: Path | None = None) -> list[str]:
+def verify(base: Path | None = None, records: list[dict[str, Any]] | None = None) -> list[str]:
     """Walk the chain and return a list of problems. Empty list == intact.
 
     Recomputes every seal from the sealed payload and every prev-link from the
     entry before it. Any mismatch means the tablet was edited after sealing —
     an append-only ledger that was not only appended to.
+
+    `records`, if given, is used in place of a fresh `read_records(base)` --
+    a caller that already holds the records (e.g. `main()`'s `verify`
+    command, which also prints the entry count and the tip seal) reuses that
+    one read instead of this function reading every tablet off disk again
+    itself. Every existing caller passes only `base`, so a fresh read on
+    `None` keeps this fully backward compatible.
     """
+    if records is None:
+        records = read_records(base)
     problems: list[str] = []
     prev = GENESIS
-    for i, rec in enumerate(read_records(base)):
+    for i, rec in enumerate(records):
         where = f"{rec.get('_tablet', '?')} entry seq={rec.get('seq')}"
         if rec.get("_malformed"):
             problems.append(
@@ -174,8 +183,12 @@ class LedgerTamperedError(RuntimeError):
     """
 
 
-def last_seal(base: Path | None = None) -> str:
-    records = read_records(base)
+def last_seal(base: Path | None = None, records: list[dict[str, Any]] | None = None) -> str:
+    """`records`, if given, is used in place of a fresh `read_records(base)`
+    -- see `verify()`'s own docstring for why. Every existing caller passes
+    only `base`, so a fresh read on `None` keeps this backward compatible."""
+    if records is None:
+        records = read_records(base)
     if not records:
         return GENESIS
     tip = records[-1]
@@ -616,10 +629,10 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Recorded. Tablet: {tablet}")
         return 0
     if cmd == "verify":
-        problems = verify(base)
+        recs = read_records(base)
+        problems = verify(base, records=recs)
         if not problems:
-            recs = read_records(base)
-            print(f"Chain intact. {len(recs)} entr{'y' if len(recs) == 1 else 'ies'} sealed, GENESIS → {last_seal(base)[:12]}….")
+            print(f"Chain intact. {len(recs)} entr{'y' if len(recs) == 1 else 'ies'} sealed, GENESIS → {last_seal(base, records=recs)[:12]}….")
             return 0
         print("Chain BROKEN:")
         for pr in problems:

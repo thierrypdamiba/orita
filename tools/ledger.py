@@ -80,7 +80,8 @@ def append(actor: str, act: str, detail: str, ts: str) -> dict[str, object]:
 
 def verify() -> bool:
     prev = GENESIS
-    for i, e in enumerate(_entries()):
+    entries = _entries()
+    for i, e in enumerate(entries):
         if e.get("_malformed") or "hash" not in e or "prev" not in e:
             print(f"CHAIN BROKEN at seq {i}. The record has been touched.")
             return False
@@ -89,7 +90,7 @@ def verify() -> bool:
             print(f"CHAIN BROKEN at seq {i}. The record has been touched.")
             return False
         prev = h
-    print(f"Chain intact. {len(_entries())} entries. Recorded.")
+    print(f"Chain intact. {len(entries)} entries. Recorded.")
     return True
 
 

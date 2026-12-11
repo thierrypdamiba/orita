@@ -500,6 +500,60 @@ def test_last_seal_is_genesis_on_empty_ledger(tmp_path: Path):
     assert ledger.last_seal(tmp_path) == ledger.GENESIS
 
 
+# --- verify()/last_seal() reuse an already-loaded `records` list -------------
+#
+# `main()`'s own `verify` command used to call `read_records(base)` -- a full
+# re-read of every tablet off disk -- three separate times for one CLI
+# invocation's success path: once inside `verify()`, once more just to count
+# the entries for the printed message, and a third time inside `last_seal()`
+# for the same message's tip seal. `verify()`/`last_seal()` now take an
+# optional `records` param so a caller that already holds the list (as
+# `main()` does) reuses it instead of reading the ledger again for a number
+# or a seal the first read already produced.
+
+
+def test_verify_accepts_a_preloaded_records_list_and_agrees_with_a_fresh_read(tmp_path: Path):
+    ledger.append_scan(_scan(primary=True, generated_at="t1"), now=_at(2026, 7, 12), base=tmp_path)
+    ledger.append_scan(_scan(primary=False, generated_at="t2"), now=_at(2026, 7, 13), base=tmp_path)
+    recs = ledger.read_records(tmp_path)
+    assert ledger.verify(tmp_path, records=recs) == ledger.verify(tmp_path) == []
+
+
+def test_verify_with_a_preloaded_tampered_records_list_still_catches_it(tmp_path: Path):
+    ledger.append_scan(_scan(primary=True, generated_at="t"), now=_at(2026, 7, 12), base=tmp_path)
+    path = ledger.gaps_dir(tmp_path) / "2026-07-12.md"
+    tampered = path.read_text().replace('"detail"', '"tampered"')
+    path.write_text(tampered)
+    recs = ledger.read_records(tmp_path)
+    assert ledger.verify(tmp_path, records=recs) != []
+
+
+def test_last_seal_accepts_a_preloaded_records_list_and_agrees_with_a_fresh_read(tmp_path: Path):
+    ledger.append_scan(_scan(primary=True, generated_at="t"), now=_at(2026, 7, 12), base=tmp_path)
+    recs = ledger.read_records(tmp_path)
+    assert ledger.last_seal(tmp_path, records=recs) == ledger.last_seal(tmp_path) == recs[-1]["seal"]
+
+
+def test_main_verify_reads_the_ledger_exactly_once(tmp_path: Path, monkeypatch, capsys):
+    """Pinned so a future edit can't quietly reintroduce the second or
+    third read `main()`'s `verify` command used to make."""
+    ledger.append_scan(_scan(primary=True, generated_at="t1"), now=_at(2026, 7, 12), base=tmp_path)
+    ledger.append_scan(_scan(primary=False, generated_at="t2"), now=_at(2026, 7, 13), base=tmp_path)
+
+    calls = []
+    real_read_records = ledger.read_records
+
+    def _counting_read_records(base=None):
+        calls.append(base)
+        return real_read_records(base)
+
+    monkeypatch.setattr(ledger, "read_records", _counting_read_records)
+    rc = ledger.main(["verify", "--base", str(tmp_path)])
+    assert rc == 0
+    assert len(calls) == 1
+    assert "Chain intact. 2 entries sealed" in capsys.readouterr().out
+
+
 # --- the CLI's --base flag names a missing value, never crashes opaquely ------
 
 

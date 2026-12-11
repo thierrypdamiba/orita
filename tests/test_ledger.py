@@ -68,6 +68,29 @@ class LedgerCoreCase(unittest.TestCase):
     def test_verify_true_on_empty_chain(self):
         self.assertTrue(self.mod.verify())
 
+    def test_verify_reads_the_ledger_file_exactly_once(self):
+        """verify() used to call _entries() twice -- once to walk the chain,
+        once more just to count it for the success message -- reading the
+        whole ledger file from disk a second time for a number the loop
+        already knew. Off-By-One's own remit: a count computed twice is two
+        chances for the two reads to disagree. Pinned here so a future edit
+        can't quietly reintroduce the second read."""
+        self.mod.append("nisaba", "test", "one", "2026-07-14T00:00:00+00:00")
+        self.mod.append("nisaba", "test", "two", "2026-07-14T00:01:00+00:00")
+        calls = []
+        real_entries = self.mod._entries
+
+        def _counting_entries():
+            calls.append(1)
+            return real_entries()
+
+        self.mod._entries = _counting_entries
+        try:
+            self.assertTrue(self.mod.verify())
+        finally:
+            self.mod._entries = real_entries
+        self.assertEqual(len(calls), 1)
+
     def test_verify_false_on_tampered_detail(self):
         self.mod.append("nisaba", "test", "one", "2026-07-14T00:00:00+00:00")
         self.mod.append("nisaba", "test", "two", "2026-07-14T00:01:00+00:00")
