@@ -137,6 +137,24 @@ ARCADE_MCP_URL_TEMPLATE = "https://api.arcade.dev/mcp/<YOUR-GATEWAY-SLUG>"
 # Verbs that, unnegated, would ask Arcade's tool matcher for write-capable
 # tools. Mirrors the FORBIDDEN_TOOLS spirit of test_onboarding_doctrine.py
 # but at the level of the capabilities *request*, not a tool name.
+#
+# Task 3048 (Ogun): this tuple was never checked against the actual deny
+# column it exists to mirror -- `fencepost/SCOPES.md`'s own "Fencepost may
+# NEVER use" list. A literal walk of every deny-listed tool name there
+# (`CreateFile`, `UpdateFileLines`, ... `ArchivePage`, `UploadFile`,
+# `MoveFile`, `ShareFile`, ...) found three verb stems named by real,
+# standing deny-listed tools with no entry here at all: `ArchivePage`
+# (Notion), `UploadFile` (Dropbox), `MoveFile` (Dropbox) -- "archive",
+# "upload", "move" were simply absent. Reproduced live pre-fix, no
+# negation cue anywhere in the sentence: `is_read_only_capabilities("It
+# will archive old pages automatically on the connected account.")`,
+# the "upload new files" sibling, and the "move files between folders"
+# sibling all returned `True` (judged read-only-safe) -- the exact
+# fail-open shape every prior fix in this module (tasks 690-1358) closed
+# for the other seventeen verbs, just three stems those earlier sweeps
+# never named. `test_every_scopes_md_deny_verb_is_covered_by_write_verbs`
+# (tests/test_gateway.py) is the structural guard that would have caught
+# this the day it was introduced -- it did not exist until this task.
 _WRITE_VERBS = (
     "create",
     "update",
@@ -155,6 +173,9 @@ _WRITE_VERBS = (
     "revoke",
     "publish",
     "share",
+    "archive",
+    "upload",
+    "move",
 )
 
 # A verb only counts as a live ask if it isn't itself being ruled out.
@@ -408,6 +429,14 @@ _NON_VERB_FORMS: dict[str, tuple[str, ...]] = {
     "invite": ("inviter", "inviters"),
     "revoke": ("revoker", "revokers"),
     "publish": ("publisher", "publishers"),
+    # Task 3048 (Ogun): checked live the same way task 1358 checked the
+    # other seventeen -- all three of the newly-added verbs above collide
+    # with a real, ordinary agent noun the identical way ("archiver" is a
+    # real word, e.g. a zip archiver tool; "uploader" and "mover" likewise)
+    # and none is a strained coinage, so all three need an entry, not zero.
+    "archive": ("archiver", "archivers"),
+    "upload": ("uploader", "uploaders"),
+    "move": ("mover", "movers"),
 }
 
 

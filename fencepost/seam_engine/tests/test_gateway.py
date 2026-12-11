@@ -394,6 +394,14 @@ _AGENT_NOUN_SENTENCES: dict[str, str] = {
     "invite": "Read the inviter listed on the calendar event.",
     "revoke": "Read the revoker named in the access log.",
     "publish": "Read the publisher of the latest release.",
+    # Task 3048 (Ogun): "archive"/"upload"/"move" added to `_WRITE_VERBS`
+    # this task (they were missing entirely -- see gateway.py's own
+    # comment above `_WRITE_VERBS`); checked for the identical agent-noun
+    # collision task 1358 checked the other seventeen for, before, not
+    # after, shipping the fix.
+    "archive": "Read the archiver tool listed in the toolkit catalog.",
+    "upload": "Read the uploader bundled with the release assets.",
+    "move": "Read the mover listed in the connected service directory.",
 }
 
 
@@ -623,3 +631,88 @@ def test_the_extended_capabilities_string_still_holds_the_read_only_law():
     # The fix that closed the coverage gap must not have reopened the
     # write-verb gap is_read_only_capabilities already guards.
     assert is_read_only_capabilities(READ_ONLY_CAPABILITIES)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        # Task 3048 (Ogun): "archive", "upload", "move" were entirely
+        # absent from `_WRITE_VERBS` -- not a negation-scope or
+        # agent-noun bug like every fix above, just three real deny-listed
+        # verb stems (Notion's `ArchivePage`, Dropbox's `UploadFile`/
+        # `MoveFile` in fencepost/SCOPES.md's own deny column) with no
+        # entry in this module at all. Reproduced live pre-fix, no
+        # negation cue anywhere in any of these sentences: all three
+        # returned `True` (judged read-only-safe).
+        "It will archive old pages automatically on the connected account.",
+        "It will upload new files to the connected account.",
+        "It will move files between folders on the connected account.",
+    ],
+)
+def test_archive_upload_move_write_asks_are_now_detected(text: str):
+    assert not is_read_only_capabilities(text)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "It will never archive anything on the connected account.",
+        "It doesn't upload anything to the connected account.",
+        "It will not move anything between folders on the connected account.",
+    ],
+)
+def test_archive_upload_move_negation_still_works(text: str):
+    assert is_read_only_capabilities(text)
+
+
+# Task 3048 (Ogun): the root cause behind the archive/upload/move gap was
+# not any one regex bug -- it is that nothing ever checked `_WRITE_VERBS`
+# against the actual document it exists to mirror, `fencepost/SCOPES.md`'s
+# own "Fencepost may NEVER use" column. This table names the verb stem
+# implied by every tool name in that column, hand-transcribed from
+# SCOPES.md as it reads today (the same hand-transcription discipline
+# `_SCOPE_KEYWORDS` above already uses for the allow side); a future tool
+# added to SCOPES.md's deny column with a verb stem nobody added here
+# would now be caught by `test_every_deny_listed_verb_stem_has_a_write_verbs_entry`
+# below instead of sitting silent the way archive/upload/move did.
+_SCOPES_MD_DENY_TOOL_VERB_STEMS: dict[str, str] = {
+    "CreateFile": "create",
+    "UpdateFileLines": "update",
+    "CreateIssue": "create",
+    "MergePullRequest": "merge",
+    "CreateRelease": "create",
+    "ManageLabels": "label",
+    "PostTweet": "post",
+    "ReplyToTweet": "reply",
+    "SendEmail": "send",
+    "CreateDraft": "create",
+    "Trash": "trash",
+    "Modify": "modify",
+    "CreateEvent": "create",
+    "UpdateEvent": "update",
+    "DeleteEvent": "delete",
+    "PostMessage": "post",
+    "chat:write": "write",
+    "UpdateMessage": "update",
+    "DeleteMessage": "delete",
+    "CreateComment": "create",
+    "UpdateIssue": "update",
+    "DeleteIssue": "delete",
+    "CreatePage": "create",
+    "UpdatePage": "update",
+    "DeletePage": "delete",
+    "ArchivePage": "archive",
+    "UploadFile": "upload",
+    "DeleteFile": "delete",
+    "MoveFile": "move",
+    "ShareFile": "share",
+}
+
+
+def test_every_deny_listed_verb_stem_has_a_write_verbs_entry():
+    for tool, stem in _SCOPES_MD_DENY_TOOL_VERB_STEMS.items():
+        assert stem in _WRITE_VERBS, (
+            f"SCOPES.md deny-lists {tool!r}, whose verb stem {stem!r} has "
+            "no entry in gateway._WRITE_VERBS -- the exact silent gap "
+            "archive/upload/move shipped with (task 3048)"
+        )
