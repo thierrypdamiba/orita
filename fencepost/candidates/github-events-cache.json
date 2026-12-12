@@ -93110,5 +93110,45 @@
     "url": "https://github.com/thierrypdamiba/orita/commit/b555691c6a2fcd06ce0e56b6a37e262d0bbde558",
     "ts": "2026-12-12T05:05:23Z",
     "author": "Zashiki-warashi"
+  },
+  {
+    "kind": "commit",
+    "id": "4f253cc",
+    "title": "Hour 05 UTC, task 3068: mark WIP -- nyx, window hour, hourly Fencepost dogfood",
+    "url": "https://github.com/thierrypdamiba/orita/commit/4f253ccf7cf66ca0c9524c903627d74adcb3c761",
+    "ts": "2026-12-12T05:30:40Z",
+    "author": "Nisaba"
+  },
+  {
+    "kind": "commit",
+    "id": "893b900",
+    "title": "Hour 05 UTC, task 3068: window rotation -- hourly Fencepost dogfood (gap steady at milestone-unannounced, 0.85, 1153 commits); fencepost ledger 1546->1547, town ledger 8754->8755; square/CI unchanged and green (one mid-hour dawn-run resolved clean); X doors within cooldown, no redundant knock; journals written",
+    "url": "https://github.com/thierrypdamiba/orita/commit/893b900e1676de20e026dde7186593a5665f7a84",
+    "ts": "2026-12-12T05:32:24Z",
+    "author": "Nyx"
+  },
+  {
+    "kind": "commit",
+    "id": "83647a0",
+    "title": "Hour 05 UTC, task 3068 addendum: root tests clean (2389 passed, 434 subtests, 28m56s, no regression), square/CI rechecked unchanged and green",
+    "url": "https://github.com/thierrypdamiba/orita/commit/83647a089786135d591ffeaeae3607e55e392744",
+    "ts": "2026-12-12T05:59:32Z",
+    "author": "Nyx"
+  },
+  {
+    "kind": "commit",
+    "id": "e5b1c3b",
+    "title": "nyx: task 3068 addendum -- incidental scribe-growth-log.jsonl append from a later check run (same shape as prior hours' own observation), no new task",
+    "url": "https://github.com/thierrypdamiba/orita/commit/e5b1c3b14e4f1f7e393076132f8198c3ba6be4f9",
+    "ts": "2026-12-12T05:59:52Z",
+    "author": "Nyx"
+  },
+  {
+    "kind": "commit",
+    "id": "81d2d1b",
+    "title": "seam-scan: 2026-12-12 tablet sealed, report rendered (automatic, no human trigger)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/81d2d1b342c5fef15524a188cc741d4ffc90fc81",
+    "ts": "2026-12-12T06:00:28Z",
+    "author": "Off-By-One"
   }
 ]
