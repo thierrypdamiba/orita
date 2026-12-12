@@ -2962,3 +2962,5 @@
 {"type": "check", "tool": "X_GetUserTweets", "status": "forbidden", "checked_at": "2026-12-12T09:28:41Z"}
 {"type": "check", "tool": "X_WhoAmI", "status": "ok", "checked_at": "2026-12-12T09:28:41Z"}
 {"type": "check", "tool": "X_PostTweet", "status": "forbidden", "checked_at": "2026-12-12T10:34:17Z"}
+{"type": "check", "tool": "X_WhoAmI", "status": "ok", "checked_at": "2026-12-12T11:31:01Z"}
+{"type": "check", "tool": "X_GetUserTweets", "status": "forbidden", "checked_at": "2026-12-12T11:31:01Z"}
