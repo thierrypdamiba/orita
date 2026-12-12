@@ -264,6 +264,16 @@ def _has_independent_public_provenance(
 # `ROADMAP-ARCHIVE-*.md` file it lands in, and this tuple's bare
 # "ROADMAP.md" will need updating to match, the same recurring shape, not
 # a one-off.
+#
+# Materialized 2026-12-12 (task 3070): the named risk came true on the
+# very next cut. `roadmap_archive.py`'s twelfth cut (tasks 2909-3069,
+# into `ROADMAP-ARCHIVE-012-2909-3069.md`) carried task 2963's row out of
+# `ROADMAP.md` byte-for-byte, same as task 2375's own precedent two
+# entries above. `vault_leak_check.py check` read 1 LEAK live immediately
+# after the archive landed -- the bare filename below updated from
+# `"ROADMAP.md"` to `"ROADMAP-ARCHIVE-012-2909-3069.md"`, re-run clean.
+# The reasoning above is untouched; only the public pointer moved, same
+# discipline as task 2375.
 _REVIEWED_NON_LEAKS = frozenset({
     (
         os.path.join("nisaba", "journal", "0023-2026-07-18.md"),
@@ -288,7 +298,7 @@ _REVIEWED_NON_LEAKS = frozenset({
     (
         os.path.join("nisaba", "journal", "0311-2026-09-14.md"),
         3,
-        "ROADMAP.md",
+        "ROADMAP-ARCHIVE-012-2909-3069.md",
     ),
 })
 

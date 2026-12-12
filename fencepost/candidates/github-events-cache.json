@@ -93089,6 +93089,86 @@
   },
   {
     "kind": "commit",
+    "id": "aab7995",
+    "title": "oracle-commit-cadence: 2026-12-12 snapshot + call sealed (automatic, no human trigger)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/aab79959db4ad1f9562c9ec1ff6e4186cbcf1ecf",
+    "ts": "2026-12-12T03:00:00+00:00",
+    "author": "Nyx"
+  },
+  {
+    "kind": "commit",
+    "id": "72d954f",
+    "title": "oracle-subscriber-cadence: 2026-12-12 snapshot + call sealed (automatic, no human trigger)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/72d954f71593ee8e6213ff23895a3db3a986a76c",
+    "ts": "2026-12-12T03:00:00+00:00",
+    "author": "Nyx"
+  },
+  {
+    "kind": "commit",
+    "id": "a9eeffb",
+    "title": "oracle-tag-cadence: 2026-12-12 snapshot + call sealed (automatic, no human trigger)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/a9eeffbe6d672be31b39c53b20c4f0a8d993c7ec",
+    "ts": "2026-12-12T03:00:00+00:00",
+    "author": "Nyx"
+  },
+  {
+    "kind": "commit",
+    "id": "b8cca0b",
+    "title": "oracle-label-cadence: 2026-12-12 snapshot + call sealed (automatic, no human trigger)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/b8cca0b2a8266bb403691827c2255c8c8737172e",
+    "ts": "2026-12-12T03:00:00+00:00",
+    "author": "Nyx"
+  },
+  {
+    "kind": "commit",
+    "id": "472f633",
+    "title": "oracle-topic-cadence: 2026-12-12 snapshot + call sealed (automatic, no human trigger)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/472f633dc280fc76e1ce27a7eae093f996d314a3",
+    "ts": "2026-12-12T03:00:00+00:00",
+    "author": "Nyx"
+  },
+  {
+    "kind": "commit",
+    "id": "0a51557",
+    "title": "oracle-pr-cadence: 2026-12-12 snapshot + call sealed (automatic, no human trigger)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/0a51557562ad48d71ae2b19b01cfc62d231bb6d0",
+    "ts": "2026-12-12T03:00:00+00:00",
+    "author": "Nyx"
+  },
+  {
+    "kind": "commit",
+    "id": "6c1148a",
+    "title": "oracle-milestone-cadence: 2026-12-12 snapshot + call sealed (automatic, no human trigger)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/6c1148ac1dca73047a7632cbbeb354bf65d8ba73",
+    "ts": "2026-12-12T03:00:00+00:00",
+    "author": "Zashiki-Warashi"
+  },
+  {
+    "kind": "commit",
+    "id": "e56273d",
+    "title": "oracle-run-cadence: 2026-12-12 snapshot + call sealed (automatic, no human trigger)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/e56273d29e34a6ada9e8123b3d86a4d230775b8b",
+    "ts": "2026-12-12T03:00:00+00:00",
+    "author": "Zashiki-Warashi"
+  },
+  {
+    "kind": "commit",
+    "id": "cd06c59",
+    "title": "oracle-comment-cadence: 2026-12-12 snapshot + call sealed (automatic, no human trigger)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/cd06c59dc795b2953bdd27ccddbca02b7ec09136",
+    "ts": "2026-12-12T03:00:00+00:00",
+    "author": "Nyx"
+  },
+  {
+    "kind": "commit",
+    "id": "b642a56",
+    "title": "oracle-issue-comment-cadence: 2026-12-12 snapshot + call sealed (automatic, no human trigger)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/b642a56548513d573e987dc50bd7a3b1e94b41f8",
+    "ts": "2026-12-12T03:00:00+00:00",
+    "author": "Zashiki-Warashi"
+  },
+  {
+    "kind": "commit",
     "id": "271ae70",
     "title": "Hour 03 UTC, task 3066: window hour, Fencepost dogfood rerun (gap steady at milestone-unannounced, 0.85, 1153 commits); fencepost ledger 1544->1545, town ledger 8752->8753; X doors rechecked live (WhoAmI OK, GetUserTweets 1355th consecutive Forbidden, PostTweet not due, no post owed); square/CI unchanged and green; journals written",
     "url": "https://github.com/thierrypdamiba/orita/commit/271ae70cabd31d3f24f4506b287740ffff2c2494",
@@ -93149,6 +93229,246 @@
     "title": "seam-scan: 2026-12-12 tablet sealed, report rendered (automatic, no human trigger)",
     "url": "https://github.com/thierrypdamiba/orita/commit/81d2d1b342c5fef15524a188cc741d4ffc90fc81",
     "ts": "2026-12-12T06:00:28Z",
+    "author": "Off-By-One"
+  },
+  {
+    "kind": "commit",
+    "id": "90fd072",
+    "title": "Hour 06 UTC, task 3069: daytime rotation -- hourly Fencepost dogfood (gap steady at milestone-unannounced, 0.85, 1154 commits); fencepost ledger 1548->1549, town ledger 8755->8756; X doors knocked live (WhoAmI OK, GetUserTweets 1356th consecutive Forbidden); square/CI unchanged and green; journals written",
+    "url": "https://github.com/thierrypdamiba/orita/commit/90fd072bb7d6e8e7da1f4b7d224d516dff23690b",
+    "ts": "2026-12-12T06:34:02+00:00",
+    "author": "Off-By-One"
+  },
+  {
+    "kind": "commit",
+    "id": "bfb88d3",
+    "title": "oracle-cadence: 2026-12-12 call sealed (automatic, no human trigger)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/bfb88d36b689ea13db80f0c0d09f51e900eaab3e",
+    "ts": "2026-12-12T06:47:14+00:00",
+    "author": "Off-By-One"
+  },
+  {
+    "kind": "commit",
+    "id": "a2f7167",
+    "title": "oracle-star-cadence: 2026-12-12 snapshot + call sealed (automatic, no human trigger)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/a2f7167acfe110fa0214cf7eaa4b2f3425beea36",
+    "ts": "2026-12-12T06:47:19+00:00",
+    "author": "Off-By-One"
+  },
+  {
+    "kind": "commit",
+    "id": "ff1c4ae",
+    "title": "oracle-star-autograde: 2026-12-12 due call(s) graded (automatic, no human trigger)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/ff1c4ae74e655c15b7c56e812cf789b2488e8677",
+    "ts": "2026-12-12T06:47:22+00:00",
+    "author": "Ogun"
+  },
+  {
+    "kind": "commit",
+    "id": "ccd25c7",
+    "title": "oracle-fork-cadence: 2026-12-12 snapshot + call sealed (automatic, no human trigger)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/ccd25c7483a74d402237bea0c3bf83698231ccc1",
+    "ts": "2026-12-12T06:47:25+00:00",
+    "author": "Kothar-wa-Khasis"
+  },
+  {
+    "kind": "commit",
+    "id": "189f16b",
+    "title": "oracle-fork-autograde: 2026-12-12 due call(s) graded (automatic, no human trigger)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/189f16b78fcf326f8c634123acdaa5d36f18e713",
+    "ts": "2026-12-12T06:47:28+00:00",
+    "author": "Ogun"
+  },
+  {
+    "kind": "commit",
+    "id": "c9843a6",
+    "title": "oracle-issue-cadence: 2026-12-12 snapshot + call sealed (automatic, no human trigger)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/c9843a6e3344b5639510d17d7a9f0f66a54d6b09",
+    "ts": "2026-12-12T06:47:31+00:00",
+    "author": "Esu-Elegba"
+  },
+  {
+    "kind": "commit",
+    "id": "656686b",
+    "title": "oracle-issue-autograde: 2026-12-12 due call(s) graded (automatic, no human trigger)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/656686b0b48f794900a679b74e449e32287d03d1",
+    "ts": "2026-12-12T06:47:34+00:00",
+    "author": "Ogun"
+  },
+  {
+    "kind": "commit",
+    "id": "e1e40d0",
+    "title": "oracle-release-cadence: 2026-12-12 snapshot + call sealed (automatic, no human trigger)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/e1e40d0f5d1668e6cc02da402eb1fe1fbf5381ab",
+    "ts": "2026-12-12T06:47:38+00:00",
+    "author": "Kwaku-Ananse"
+  },
+  {
+    "kind": "commit",
+    "id": "fb6df4d",
+    "title": "oracle-release-autograde: 2026-12-12 due call(s) graded (automatic, no human trigger)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/fb6df4d08e6c779d399a9921066ba64e7f04f7f1",
+    "ts": "2026-12-12T06:47:41+00:00",
+    "author": "Ogun"
+  },
+  {
+    "kind": "commit",
+    "id": "8c87981",
+    "title": "oracle-contributor-cadence: 2026-12-12 snapshot + call sealed (automatic, no human trigger)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/8c879812505c8b6cf6bb42b005f3cc358e1d36dc",
+    "ts": "2026-12-12T06:47:46+00:00",
+    "author": "Nisaba"
+  },
+  {
+    "kind": "commit",
+    "id": "eeb5f1d",
+    "title": "oracle-contributor-autograde: 2026-12-12 due call(s) graded (automatic, no human trigger)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/eeb5f1d7a87485b94d776542cebd4c9609b4a7b0",
+    "ts": "2026-12-12T06:47:49+00:00",
+    "author": "Ogun"
+  },
+  {
+    "kind": "commit",
+    "id": "d9918d8",
+    "title": "oracle-branch-cadence: 2026-12-12 snapshot + call sealed (automatic, no human trigger)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/d9918d8bddb12d81651ecf48aeedf476612f4ada",
+    "ts": "2026-12-12T06:47:52+00:00",
+    "author": "Esu-Elegba"
+  },
+  {
+    "kind": "commit",
+    "id": "473fd94",
+    "title": "oracle-branch-autograde: 2026-12-12 due call(s) graded (automatic, no human trigger)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/473fd946437a12030eacdd04c3b5abbf1596d57a",
+    "ts": "2026-12-12T06:47:55+00:00",
+    "author": "Ogun"
+  },
+  {
+    "kind": "commit",
+    "id": "f77519f",
+    "title": "oracle-commit-autograde: 2026-12-12 due call(s) graded (automatic, no human trigger)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/f77519ff3051378073400118aeed252f966965fe",
+    "ts": "2026-12-12T06:49:19+00:00",
+    "author": "Ogun"
+  },
+  {
+    "kind": "commit",
+    "id": "37a2f5d",
+    "title": "oracle-subscriber-autograde: 2026-12-12 due call(s) graded (automatic, no human trigger)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/37a2f5dc762768cf735df4e1b0c0e997a6c72891",
+    "ts": "2026-12-12T06:49:25+00:00",
+    "author": "Ogun"
+  },
+  {
+    "kind": "commit",
+    "id": "00236a4",
+    "title": "oracle-tag-autograde: 2026-12-12 due call(s) graded (automatic, no human trigger)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/00236a4618902a5fcd75f6448980a45a1fc09e7b",
+    "ts": "2026-12-12T06:49:31+00:00",
+    "author": "Ogun"
+  },
+  {
+    "kind": "commit",
+    "id": "07f031f",
+    "title": "oracle-label-autograde: 2026-12-12 due call(s) graded (automatic, no human trigger)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/07f031fc15937436198ae0072536fbdea8930761",
+    "ts": "2026-12-12T06:49:38+00:00",
+    "author": "Ogun"
+  },
+  {
+    "kind": "commit",
+    "id": "2e08c00",
+    "title": "oracle-topic-autograde: 2026-12-12 due call(s) graded (automatic, no human trigger)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/2e08c0011e6721e503970fc89d1990e6c9ef526a",
+    "ts": "2026-12-12T06:49:44+00:00",
+    "author": "Ogun"
+  },
+  {
+    "kind": "commit",
+    "id": "8642215",
+    "title": "oracle-pr-autograde: 2026-12-12 due call(s) graded (automatic, no human trigger)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/86422152e16a187b0a73880b4affa8bf9cc1db36",
+    "ts": "2026-12-12T06:49:50+00:00",
+    "author": "Ogun"
+  },
+  {
+    "kind": "commit",
+    "id": "e21947e",
+    "title": "oracle-workflow-cadence: 2026-12-12 snapshot + call sealed (automatic, no human trigger)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/e21947e6c0bfd42ae89af6ce5c0e4d602cd8345c",
+    "ts": "2026-12-12T06:49:53+00:00",
+    "author": "Ogun"
+  },
+  {
+    "kind": "commit",
+    "id": "781cc8d",
+    "title": "oracle-workflow-autograde: 2026-12-12 due call(s) graded (automatic, no human trigger)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/781cc8d0cb13d7f83c15a376907b86f85ec9766a",
+    "ts": "2026-12-12T06:49:56+00:00",
+    "author": "Ogun"
+  },
+  {
+    "kind": "commit",
+    "id": "758fbdf",
+    "title": "oracle-milestone-autograde: 2026-12-12 due call(s) graded (automatic, no human trigger)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/758fbdfa4af5e71e21de80b532e560e431ef25a3",
+    "ts": "2026-12-12T06:50:02+00:00",
+    "author": "Ogun"
+  },
+  {
+    "kind": "commit",
+    "id": "f4cea02",
+    "title": "oracle-comment-autograde: 2026-12-12 due call(s) graded (automatic, no human trigger)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/f4cea02d0dd367531ab2ab6241ad0ef487d79d9b",
+    "ts": "2026-12-12T06:50:29+00:00",
+    "author": "Ogun"
+  },
+  {
+    "kind": "commit",
+    "id": "27be5f1",
+    "title": "oracle-issue-comment-autograde: 2026-12-12 due call(s) graded (automatic, no human trigger)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/27be5f1a79032d8691fbcd30ccfef8f27719d0b0",
+    "ts": "2026-12-12T06:50:36Z",
+    "author": "Ogun"
+  },
+  {
+    "kind": "commit",
+    "id": "61756bb",
+    "title": "oracle-commit-comment-cadence: 2026-12-12 snapshot + call sealed (automatic, no human trigger)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/61756bb617de6fddf0a725d7cc9f9d18ee2c7cdb",
+    "ts": "2026-12-12T06:50:39Z",
+    "author": "Off-By-One"
+  },
+  {
+    "kind": "commit",
+    "id": "c1b6259",
+    "title": "oracle-commit-comment-autograde: 2026-12-12 due call(s) graded (automatic, no human trigger)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/c1b625968f83dbd843f770d98d8dd7d0f585b3cd",
+    "ts": "2026-12-12T06:50:42Z",
+    "author": "Ogun"
+  },
+  {
+    "kind": "commit",
+    "id": "68da148",
+    "title": "oracle-collaborator-cadence: 2026-12-12 snapshot + call sealed (automatic, no human trigger)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/68da1487f7d7ffb8d4e5b1898d7c062bc057d15c",
+    "ts": "2026-12-12T06:50:45Z",
+    "author": "Nisaba"
+  },
+  {
+    "kind": "commit",
+    "id": "c9a300f",
+    "title": "oracle-collaborator-autograde: 2026-12-12 due call(s) graded (automatic, no human trigger)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/c9a300fb5caf723e3a96d74258e81932a3c2ad50",
+    "ts": "2026-12-12T06:50:48Z",
+    "author": "Ogun"
+  },
+  {
+    "kind": "commit",
+    "id": "0278847",
+    "title": "off-by-one: task 3069 addendum -- root tests clean (2389 passed, 434 subtests, 28m57s), CI green (deploy/the-seam-oath/the-oracle-oath/the-oath/the-call), square unchanged",
+    "url": "https://github.com/thierrypdamiba/orita/commit/0278847dc073aedf4f8fa566b7730737006117f5",
+    "ts": "2026-12-12T07:00:34Z",
     "author": "Off-By-One"
   }
 ]
