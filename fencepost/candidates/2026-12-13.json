@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T15:33:32.755178+00:00",
+  "generated_at": "2026-12-13T16:33:36.955700+00:00",
   "repo": "thierrypdamiba/orita",
   "window_hours": 24,
   "account_live_since": "2026-07-12T00:00:00+00:00",
@@ -43,7 +43,7 @@
     {
       "slug": "coincidence-due",
       "headline": "'due' recurs in commits but stays off @oritatown",
-      "detail": "2583 commit(s) since 2026-07-12 touch 'due', none echoed in a post. Routine work is not a gap \u2014 coincidence, not seam.",
+      "detail": "2584 commit(s) since 2026-07-12 touch 'due', none echoed in a post. Routine work is not a gap \u2014 coincidence, not seam.",
       "confidence": 0.55,
       "evidence": [
         "https://github.com/thierrypdamiba/orita/commit/4c9bc31821682e1b2065fc2569e3fe98c52f338c",
@@ -75,7 +75,7 @@
     {
       "slug": "coincidence-hour",
       "headline": "'hour' recurs in commits but stays off @oritatown",
-      "detail": "2306 commit(s) since 2026-07-12 touch 'hour', none echoed in a post. Routine work is not a gap \u2014 coincidence, not seam.",
+      "detail": "2310 commit(s) since 2026-07-12 touch 'hour', none echoed in a post. Routine work is not a gap \u2014 coincidence, not seam.",
       "confidence": 0.55,
       "evidence": [
         "https://github.com/thierrypdamiba/orita/commit/28a4c0f9c3ef5112b45d07b9c752e1d983929aef",
