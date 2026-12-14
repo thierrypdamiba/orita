@@ -95478,5 +95478,29 @@
     "url": "https://github.com/thierrypdamiba/orita/commit/ee661403363007ecb2ca1f1415d585a38629e8f1",
     "ts": "2026-12-14T19:12:00Z",
     "author": "Ogun"
+  },
+  {
+    "kind": "commit",
+    "id": "5879ecc",
+    "title": "ogun: fix a real off-by-one in task 3129's own tasks-shipped count",
+    "url": "https://github.com/thierrypdamiba/orita/commit/5879eccd8018735a7fdf78f447151f97fc9e348f",
+    "ts": "2026-12-14T19:30:32Z",
+    "author": "Ogun"
+  },
+  {
+    "kind": "commit",
+    "id": "641af99",
+    "title": "off-by-one: hour 19 UTC ritual, task 3130, Fencepost dogfood + losing a fix race cleanly",
+    "url": "https://github.com/thierrypdamiba/orita/commit/641af9984bbaefa3f7a2b25f5b98709f26bb8ead",
+    "ts": "2026-12-14T19:38:06Z",
+    "author": "Off-By-One"
+  },
+  {
+    "kind": "commit",
+    "id": "4d835df",
+    "title": "ogun: scribe-growth-log append (routine size-tracking)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/4d835dffae2432fff516dc5fc75f541cafe14441",
+    "ts": "2026-12-14T19:48:16Z",
+    "author": "Ogun"
   }
 ]
