@@ -27,7 +27,8 @@ cmdc = _load("cache_milestone_drift_check", os.path.join(ROOT, "tools", "cache_m
 
 
 def _init_repo(tmp, commits):
-    """commits: list of (author_name, author_date_iso, subject). Returns
+    """commits: list of (author_name, author_date_iso, subject) or
+    (author_name, author_date_iso, subject, committer_date_iso). Returns
     the repo dir. Each commit touches a uniquely-named file so there is
     always something real to commit."""
     repo = os.path.join(tmp, "repo")
@@ -35,7 +36,12 @@ def _init_repo(tmp, commits):
     subprocess.run(["git", "init", "-q", "-b", "main"], cwd=repo, check=True)
     subprocess.run(["git", "config", "user.email", "test@example.com"], cwd=repo, check=True)
     subprocess.run(["git", "config", "user.name", "Test"], cwd=repo, check=True)
-    for i, (author, date, subject) in enumerate(commits):
+    for i, commit in enumerate(commits):
+        if len(commit) == 4:
+            author, date, subject, committer_date = commit
+        else:
+            author, date, subject = commit
+            committer_date = date
         fname = os.path.join(repo, f"f{i}.txt")
         with open(fname, "w", encoding="utf-8") as f:
             f.write(str(i))
@@ -47,7 +53,7 @@ def _init_repo(tmp, commits):
             "GIT_AUTHOR_DATE": date,
             "GIT_COMMITTER_NAME": author,
             "GIT_COMMITTER_EMAIL": f"{author.lower()}@orita.gods",
-            "GIT_COMMITTER_DATE": date,
+            "GIT_COMMITTER_DATE": committer_date,
         }
         subprocess.run(["git", "commit", "-q", "-m", subject], cwd=repo, check=True, env=env)
     return repo
@@ -139,6 +145,19 @@ class GroundTruthMilestoneIdsCase(unittest.TestCase):
         repo = _init_repo(self.tmp, [("Nisaba", "2026-07-13T00:00:00+00:00", "fix a typo in the readme")])
         self.assertEqual(cmdc.ground_truth_milestone_ids(repo), set())
 
+    def test_until_bound_is_checked_against_author_date_not_committer_date(self):
+        # Task 3126's own live shape: a commit whose committer date lands
+        # after `until` (a hook delayed the real `git commit` by 45s) but
+        # whose author date -- what the cache's own `ts` is keyed by --
+        # lands at or before it. The cache correctly holds this commit;
+        # the bound must not exclude it on a date field the cache never
+        # used in the first place.
+        repo = _init_repo(self.tmp, [
+            ("Nisaba", "2026-07-13T00:00:00+00:00", "ship the fencepost report", "2026-07-13T00:00:45+00:00"),
+        ])
+        truth = cmdc.ground_truth_milestone_ids(repo, until="2026-07-13T00:00:00+00:00")
+        self.assertEqual(truth, {_sha(repo)[:7]})
+
 
 class CacheMaxTsCase(unittest.TestCase):
     def setUp(self):
@@ -213,6 +232,21 @@ class CheckDriftCase(unittest.TestCase):
         result = cmdc.check_drift(cache_path=cache_path, repo_root=repo)
         self.assertFalse(result["clean"])
         self.assertEqual(result["missing_from_cache"], [sha7])
+
+    def test_clean_when_the_caches_own_closing_commit_has_a_later_committer_date(self):
+        # Task 3126's own live shape, one layer up: check_drift must not
+        # flag the cache's own just-ingested closing commit as "extra"
+        # merely because a hook pushed its committer date a few seconds
+        # past its own author date (the field cache_max_ts/ts actually use).
+        repo = _init_repo(self.tmp, [
+            ("Nisaba", "2026-07-13T00:00:00+00:00", "ship the fencepost report", "2026-07-13T00:00:45+00:00"),
+        ])
+        sha7 = _sha(repo)[:7]
+        cache_path = _write_cache(self.tmp, [
+            {"kind": "commit", "id": sha7, "title": "ship the fencepost report", "ts": "2026-07-13T00:00:00Z", "author": "Nisaba"},
+        ])
+        result = cmdc.check_drift(cache_path=cache_path, repo_root=repo)
+        self.assertTrue(result["clean"], result)
 
     def test_format_result_names_clean(self):
         result = {"clean": True, "cache_count": 5, "ground_truth_count": 5, "missing_from_cache": [], "extra_in_cache": []}

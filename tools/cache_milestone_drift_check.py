@@ -151,11 +151,26 @@ def ground_truth_milestone_ids(repo_root: str = ROOT, until: str | None = None) 
     bound flipped `broken` on the very next commit's own CI run (the
     tip commit's id, not a real drift) -- the exact crying-wolf failure
     Ogun's law forbids, now closed by comparing the cache against only
-    the history it could possibly already hold."""
-    cmd = ["git", "log", f"--since={ACCOUNT_LIVE_SINCE}", "--pretty=format:%H\x01%an\x01%s"]
-    if until is not None:
-        cmd.append(f"--until={until}")
-    cmd.append("HEAD")
+    the history it could possibly already hold.
+
+    Task 3126: that first fix bounded with git's own `--until`, which
+    filters by *committer* date -- but `cache_max_ts`/the cache's `ts`
+    field is `commit.author.date` (see `github_events_cache.py`'s own
+    docstring, line 102). Those two dates aren't always the same instant:
+    task 3125's own closing commit (b4ad748) has an author date of
+    14:31:20Z and a committer date of 14:32:05Z, 45s later (a pre-commit
+    hook ran between `git add` and the commit actually landing). Ingested
+    into the cache correctly, keyed by its 14:31:20Z author date -- then
+    `--until=2026-12-14T14:31:20Z` excluded it from ground truth, because
+    by *committer* date it lands one second past that bound. A real,
+    live false positive this check's own `RealLiveStateCase` caught
+    (`extra_in_cache: ['b4ad748']` against a cache that was never
+    actually wrong) -- the exact crying-wolf shape this docstring already
+    named once, one field off. Filtering `until` in Python against each
+    commit's own author date (`%aI`), instead of handing committer-date
+    semantics to git, closes it for good without reintroducing the
+    original self-ingestion problem."""
+    cmd = ["git", "log", f"--since={ACCOUNT_LIVE_SINCE}", "--pretty=format:%H\x01%an\x01%aI\x01%s", "HEAD"]
     out = subprocess.run(
         cmd,
         cwd=repo_root,
@@ -164,14 +179,17 @@ def ground_truth_milestone_ids(repo_root: str = ROOT, until: str | None = None) 
         check=True,
         timeout=120,
     ).stdout
+    until_dt = _parse_ts(until) if until is not None else None
     ids: set[str] = set()
     for line in out.splitlines():
         if not line:
             continue
-        parts = line.split("\x01", 2)
-        if len(parts) < 3:
+        parts = line.split("\x01", 3)
+        if len(parts) < 4:
             continue
-        full_sha, author, subject = parts
+        full_sha, author, author_date, subject = parts
+        if until_dt is not None and _parse_ts(author_date) > until_dt:
+            continue
         if _is_milestone_title(subject, author):
             ids.add(full_sha[:7])
     return ids
