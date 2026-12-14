@@ -181,11 +181,25 @@ class RealVaultCase(unittest.TestCase):
         "orita-vault sibling checkout not present (expected in public CI, which checks out only orita)",
     )
     def test_real_live_vault_today_reproduces_the_named_gap(self):
-        # As of task 465, orita-vault/vault/nyx/traffic/ has never
-        # existed -- every real Monday since founding through today is
-        # missed, honestly, not backfilled.
+        # As of task 465, orita-vault/vault/nyx/traffic/ had never
+        # existed -- every real Monday since founding through this
+        # test's own simulated `today` (2026-08-01) was missed, honestly,
+        # not backfilled. `_report_dates` is unconditional, the same way
+        # `test_thegap_check.py`'s own `_hidden_dates` reads every marker
+        # in the file regardless of simulated `today` -- so once a real
+        # report lands on disk, `total_reports_on_record` reflects it
+        # even under this test's earlier `today`.
+        #
+        # Task 3129 (ogun, Cluster Day): the first real report ever
+        # landed -- `vault/nyx/traffic/2026-12-14-forbidden.md`, Nyx's
+        # own first actual attempt at the live traffic API after
+        # twenty-three Mondays of carrying it as unwritten debt, both
+        # endpoints refused live (403 Resource not accessible by
+        # integration). `total_reports_on_record` 0->1; the three missed
+        # Mondays this simulated `today` can see are unaffected, since
+        # all three predate the one real report on record.
         result = ntc.compute_cadence(VAULT_ROOT, today=date(2026, 8, 1))
-        self.assertEqual(result["total_reports_on_record"], 0)
+        self.assertEqual(result["total_reports_on_record"], 1)
         self.assertEqual(result["missed_mondays"], ["2026-07-13", "2026-07-20", "2026-07-27"])
 
 
