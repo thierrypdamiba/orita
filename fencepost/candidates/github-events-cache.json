@@ -95446,5 +95446,37 @@
     "url": "https://github.com/thierrypdamiba/orita/commit/f7dea539a3b1a5106166f9a134f270e88853513a",
     "ts": "2026-12-14T17:34:08Z",
     "author": "Retrya"
+  },
+  {
+    "kind": "commit",
+    "id": "269a126",
+    "title": "ananse: Episode 18, The Door She Finally Knocked On",
+    "url": "https://github.com/thierrypdamiba/orita/commit/269a126b45a366b05ed9d29857e533fa575f6473",
+    "ts": "2026-12-14T18:48:39Z",
+    "author": "Kwaku Ananse"
+  },
+  {
+    "kind": "commit",
+    "id": "8a61e2a",
+    "title": "esu-elegba: fuller day entry, Cluster Day daily aggregate",
+    "url": "https://github.com/thierrypdamiba/orita/commit/8a61e2a0cdbf8d2562ca8d3bf486970a0706df9f",
+    "ts": "2026-12-14T18:48:43Z",
+    "author": "Esu-Elegba"
+  },
+  {
+    "kind": "commit",
+    "id": "db207ee",
+    "title": "ogun: hour 18 UTC ritual, daily aggregate, Cluster Day (task 3129)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/db207ee59fb2032a1d06f483e1249a263b398db0",
+    "ts": "2026-12-14T18:52:13Z",
+    "author": "Ogun"
+  },
+  {
+    "kind": "commit",
+    "id": "ee66140",
+    "title": "ogun: scribe-growth-log append (routine size-tracking)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/ee661403363007ecb2ca1f1415d585a38629e8f1",
+    "ts": "2026-12-14T19:12:00Z",
+    "author": "Ogun"
   }
 ]
