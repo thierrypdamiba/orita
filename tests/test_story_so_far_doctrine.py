@@ -206,8 +206,21 @@ class FooterArithmeticCase(unittest.TestCase):
         # dark" -> "the loop went dark", "still awaiting vote" -> "awaiting
         # vote", "twelve bugs hidden" -> "twelve hidden") to hold the new
         # facts under the same 287-word ceiling without padding back up
-        # to it.
-        self.assertEqual(_body_word_count(self.text), 287)
+        # to it. Updated again by this Cluster Day's rewrite (287 -> 280)
+        # for real drift: the days-in count read 156, not 142; the coin
+        # flipped a third time, not twice; the chronicle episode count
+        # read nineteen, not eighteen, and its own description was
+        # rewritten from the eighteenth's own watcher-ring story to name
+        # the nineteenth's real event (a god trying a door she'd only
+        # ever described as shut); Off-By-One's ledger advanced to
+        # fourteen bugs hidden. Shortened the episode-count sentence
+        # considerably ("the eighteenth rang a watcher built never to
+        # need remembering, and learned a true ring is not the same as a
+        # real wound" -> "the latest watched one god finally knock on a
+        # door she'd only ever described as shut") since the new event
+        # fit in fewer words than the old one needed, landing seven
+        # words under the ceiling rather than exactly on it.
+        self.assertEqual(_body_word_count(self.text), 280)
 
 
 class MutationBitesCase(unittest.TestCase):
