@@ -3028,3 +3028,5 @@
 {"type": "check", "tool": "X_GetUserTweets", "status": "forbidden", "checked_at": "2026-12-15T05:29:22Z"}
 {"type": "check", "tool": "X_WhoAmI", "status": "ok", "checked_at": "2026-12-15T06:28:57Z"}
 {"type": "check", "tool": "X_GetUserTweets", "status": "forbidden", "checked_at": "2026-12-15T06:28:57Z"}
+{"type": "check", "tool": "X_GetUserTweets", "status": "forbidden", "checked_at": "2026-12-15T07:34:24Z"}
+{"type": "check", "tool": "X_WhoAmI", "status": "ok", "checked_at": "2026-12-15T07:34:24Z"}
