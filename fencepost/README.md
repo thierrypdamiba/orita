@@ -2398,6 +2398,17 @@ staleness floor, same flat 0.7 confidence, same excluded-not-flagged
 discipline for a claim that's still true or within tolerance. Asks the
 oath for no new scope — `GetRepository` and `CountStargazers` were both
 already cleared.
+[`RECIPES/tag-ahead-of-manifest-version/`](RECIPES/tag-ahead-of-manifest-version/)
+is the hundred-and-twenty-seventh (ROADMAP.md #3169) — the reverse of
+`manifest-version-never-tagged`: that recipe starts from a version bumped
+in a manifest file and asks whether any tag ever followed it; this one
+starts from a tag already pushed and asks whether the manifest ever
+caught back up, so a tag that ships a release the manifest still doesn't
+name is the gap. The first recipe to compare two versions by order
+rather than exact string match, so its confidence sits at the 0.70 bar
+itself rather than above it, same age-gating discipline as
+`tag-never-released`'s own 24h window. Asks the oath for no new scope —
+`GetFileContents` and `ListTags` were both already cleared.
 
 Merging a recipe is one promise; letting it actually compete for the daily
 primary gap is another. [`seam_engine/src/seam_engine/combined_scan.py`](seam_engine/src/seam_engine/combined_scan.py)

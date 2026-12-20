@@ -679,6 +679,7 @@ _CARDINAL_WORDS = {
     "one hundred twenty-one": 121, "one hundred twenty-two": 122,
     "one hundred twenty-three": 123, "one hundred twenty-four": 124,
     "one hundred twenty-five": 125, "one hundred twenty-six": 126,
+    "one hundred twenty-seven": 127,
 }
 
 # The total-count word may be a single hyphenated token ("ninety-nine") or
@@ -742,7 +743,7 @@ def test_plus_joined_claim_missing_sentence_raises():
         claimed_plus_joined_counts("Nothing here about plus-joined toolkits.")
 
 
-def test_real_plus_joined_counts_are_currently_thirty_eight_of_one_hundred_eleven():
+def test_real_plus_joined_counts_are_currently_forty_nine_of_one_hundred_twenty_seven():
     # Regression pin: today's real, live counts under RECIPES/. Was (37, 105)
     # until calendar-event-dangling-reference merged (the hundred-sixth
     # real recipe, toolkit "google_calendar+github" -- plus-joined, so
@@ -809,12 +810,16 @@ def test_real_plus_joined_counts_are_currently_thirty_eight_of_one_hundred_eleve
     # recipe, toolkit "github" -- NOT plus-joined, a single-toolkit
     # recipe same as its own closest sibling readme-star-count-stale), so
     # only the real count climbs this time: still 49 plus-joined, of 126.
+    # Then tag-ahead-of-manifest-version merged (ROADMAP.md #3169, the
+    # hundred-twenty-seventh real recipe, toolkit "github" -- NOT
+    # plus-joined, the reverse of manifest-version-never-tagged), so only
+    # the real count climbs again this time: still 49 plus-joined, of 127.
     # `real_plus_joined_counts` counts every recipe whose OWN toolkit
     # string contains "+" -- not distinct toolkit-pair strings. Verified
     # against the live tree, not assumed from a prior task's own note:
     # every one of today's plus-joined recipes was grepped by hand before
     # pinning this number.
-    assert real_plus_joined_counts(FENCEPOST_ROOT) == (49, 126)
+    assert real_plus_joined_counts(FENCEPOST_ROOT) == (49, 127)
 
 
 def test_oath_scopes_for_toolkit_docstring_matches_the_real_live_counts():

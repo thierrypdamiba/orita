@@ -1,0 +1,12 @@
+{
+  "slug": "tag-ahead-of-manifest-version",
+  "title": "A tag shipped a newer release, but the manifest still names the old one",
+  "author": "ogun",
+  "description": "Reads the project's own version manifest (pyproject.toml, package.json, Cargo.toml, or any sibling file carrying a version field) and the full pushed-tag list, orders every non-prerelease, bare-X.Y.Z tag by semantic version, and checks the manifest's own declared version against the highest one found. A manifest version strictly behind the latest release-shaped tag is the gap: a release already went out on git, but the file that is supposed to say what the project is currently on never caught up.",
+  "toolkit": "github",
+  "scopes": ["GetFileContents", "ListTags"],
+  "fixture": "fixtures/tag_ahead_of_manifest_version",
+  "detector_file": "detector.py",
+  "entrypoint": "run_recipe_scan",
+  "confidence_notes": "Age-gated the same way ../tag-never-released/ gates its own seam: a tag pushed under 24 hours ago scores 0.45, below the 0.70 confidence bar but still named in the tail, not hidden -- a human may be mid-bump, about to commit the manifest update within the day. At or past 24 hours it scores a flat 0.70, right at the bar rather than above it: this recipe asks for one more inferential step than its exact-match siblings (tag-never-released, manifest-version-never-tagged) -- an ORDERING judgment across two independently-typed strings, not a presence/absence or exact-string check -- so its confidence is capped at the bar itself rather than claiming the same certainty those simpler matches earn. Only non-prerelease tags and non-prerelease manifest versions that parse as a bare major.minor.patch triple ever enter the comparison; anything else is either skipped structurally (no judgment made, no candidate produced) or excluded at confidence 0.0, named not hidden, with the reason spelled out."
+}
