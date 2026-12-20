@@ -423,7 +423,7 @@ class DocstringCountDoctrineCase(unittest.TestCase):
         with self.assertRaises(AssertionError):
             claimed_section_count("Nothing here about a recipe count.")
 
-    def test_real_live_section_count_is_currently_one_hundred_twenty_six(self):
+    def test_real_live_section_count_is_currently_one_hundred_twenty_seven(self):
         # Regression pin: today's real, live linked-recipe count. Was 109
         # until repo-description-claims-open-milestone merged (task 1407,
         # the hundred-ninth), then 110 until repo-description-claims-
@@ -467,7 +467,19 @@ class DocstringCountDoctrineCase(unittest.TestCase):
         # docs/fencepost/index.html but missed this repo-root pin and its
         # own README paragraph/docstring-count twin, breaking dawn-run's
         # the-oath job on the very next push; caught and fixed this hour,
-        # ROADMAP.md #3028, the eleventh miss of the identical shape).
+        # ROADMAP.md #3028, the eleventh miss of the identical shape), then
+        # 127 until tag-ahead-of-manifest-version merged (ROADMAP.md
+        # #3169, ogun's own close, the hundred-twenty-seventh -- that
+        # task's own push bumped `recipe_readme_check.py`'s self-
+        # referential docstring count and `fencepost/README.md` itself
+        # live, but this repo-root regression pin was not part of either
+        # commit, breaking dawn-run's the-oath job on the very next push
+        # a second time this same hour (the real root cause was a
+        # duplicated regex, fixed separately by a concurrent push,
+        # `f8fa8e9cf`; this pin's own drift was a second, independent
+        # break surfaced by the SAME dawn-run run once that first fix
+        # landed); caught and fixed this hour, ROADMAP.md #3170, the
+        # twelfth miss of the identical shape).
         # Task 1380's own addendum named this exact repo-root pin
         # (distinct from the fencepost-side ones in
         # test_recipe_count_doctrine.py etc.) as the one dawn-run itself
@@ -480,13 +492,14 @@ class DocstringCountDoctrineCase(unittest.TestCase):
         # 2731's own close; three more merges (2749, 2750, 2751) landed with
         # nobody revisiting this pin at all, so dawn-run's the-oath job
         # caught the drift live again on task 2760's own open head (hour
-        # 07/08 UTC, 2026-11-29) -- the tenth miss of the identical shape,
+        # 07/08 UTC, 2026-11-29) -- the tenth miss of the identical shape;
+        # task 3028 was the eleventh; this is the twelfth, task 3170 --
         # same root cause every time: a new recipe PR merges without this
         # file's own hardcoded pin test being part of that PR's own diff.
         with open(rrc.DEFAULT_README_PATH, encoding="utf-8") as f:
             text = f.read()
         section = rrc._community_recipes_section(text)
-        self.assertEqual(len(rrc._linked_recipes(section)), 126)
+        self.assertEqual(len(rrc._linked_recipes(section)), 127)
 
     def test_docstring_matches_the_real_live_count(self):
         with open(rrc.DEFAULT_README_PATH, encoding="utf-8") as f:
