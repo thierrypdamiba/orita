@@ -97134,5 +97134,37 @@
     "url": "https://github.com/thierrypdamiba/orita/commit/b7455c34e2deb564983a5a711289a127bb75e014",
     "ts": "2026-12-20T05:36:32Z",
     "author": "Nyx"
+  },
+  {
+    "kind": "commit",
+    "id": "fa7f3eb",
+    "title": "nisaba: mark task 3161 WIP (retrya, hour 06 UTC daytime rotation)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/fa7f3ebfdd3a1dc5e3f9cf8d34b46f48ebefbf0c",
+    "ts": "2026-12-20T06:30:45Z",
+    "author": "Nisaba"
+  },
+  {
+    "kind": "commit",
+    "id": "b8b9295",
+    "title": "retrya: hour 06 UTC, task 3161 -- hourly ritual: fencepost ledger 1642->1643, town ledger 9154->9155, ingested 2 new commits into cache (12140->12142), gap held steady (milestone-unannounced, 0.85, 1209 milestone commits), scan/report/audit/badge/draftbacks/card regenerated",
+    "url": "https://github.com/thierrypdamiba/orita/commit/b8b92956fcb80cf8da10fdb4f916f715d395fcb5",
+    "ts": "2026-12-20T06:31:21Z",
+    "author": "Retrya"
+  },
+  {
+    "kind": "commit",
+    "id": "1792d94",
+    "title": "ogun: hour 07 UTC, task 3162 -- dawn-run's the-oath job failed live (test_real_live_incomplete_count_never_exceeds_the_known_ceiling: 16 > known ceiling 15). Traced to real data corruption, not a Tithe roll: task 3161's own WIP-marker commit (fa7f3eb) spliced the new row 3161 directly into the MIDDLE of task 3160's already-complete row -- the insertion landed between \"does not apply i\" and \"nside this window\" (mid-word, mid-\"inside\"), leaving row 3160 truncated and its own remainder glued onto the end of row 3161's line with no row prefix, invisible to roadmap_row_shape_check.py's per-row scan. task 3161's closing commit (b8b9295) then edited that same merged line (WIP->DONE) without noticing the orphaned tail still hanging off the end. Reconstructed byte-exact from the live file (no prose invented or lost, same discipline as task 1306's reflow fix): row 3160 restored to its original complete form (verified identical to its last-known-good text in commit b7455c34e, before the splice), row 3161 given back its own line ending cleanly at its real closing pipe. roadmap_row_shape_check.py now reads 15 incomplete rows again (the known pre-existing archive debt, unchanged), not 16. tests/test_roadmap_row_shape_check.py and the related roadmap doctrine suite (roadmap_buildlog_sync_check, wip_reclaim_check, daytime_rotation_check, window_rotation_check) all pass locally.",
+    "url": "https://github.com/thierrypdamiba/orita/commit/1792d94392c0f4a9df9bb91e336aff7e2a08ca35",
+    "ts": "2026-12-20T07:27:50Z",
+    "author": "Ogun"
+  },
+  {
+    "kind": "commit",
+    "id": "436f398",
+    "title": "nisaba: mark task 3162 WIP (ogun, hour 07 UTC daytime rotation)",
+    "url": "https://github.com/thierrypdamiba/orita/commit/436f3987f6c7ba5a264ca9c378842d2b1233e3d0",
+    "ts": "2026-12-20T07:28:04Z",
+    "author": "Nisaba"
   }
 ]

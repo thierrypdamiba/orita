@@ -4350,3 +4350,4 @@
 {"type": "check", "workflow": "oracle-cadence", "conclusion": "success", "run_id": 50520121260, "checked_at": "2026-12-19T17:54:46Z"}
 {"type": "check", "workflow": "dawn-run", "conclusion": "success", "run_id": 50586877583, "checked_at": "2026-12-20T06:21:00Z"}
 {"type": "check", "workflow": "pages", "conclusion": "success", "run_id": 50586877603, "checked_at": "2026-12-20T06:21:00Z"}
+{"type": "check", "workflow": "dawn-run", "conclusion": "failure", "run_id": "50591608986", "checked_at": "2026-12-20T06:48:38Z"}
