@@ -51,17 +51,19 @@ from pathlib import Path
 from typing import Any
 
 from seam_engine.scan import GapCandidate
+from seam_engine.version_claims import PRERELEASE_MARKER_RE as _PRERELEASE_MARKER_RE
 
 _HERE = Path(__file__).resolve().parent
 DEFAULT_MANIFESTS_FIXTURE = _HERE.parents[1] / "fixtures" / "tag_ahead_of_manifest_version" / "manifest_versions.json"
 DEFAULT_TAGS_FIXTURE = _HERE.parents[1] / "fixtures" / "tag_ahead_of_manifest_version" / "tags.json"
 
 # Same vocabulary, same regex, as `../manifest-version-never-tagged/detector.py`'s
-# own `_PRERELEASE_MARKER_RE` -- semver's own way of a human saying "not
-# released yet," checked identically on both a manifest version and a tag name.
-_PRERELEASE_MARKER_RE = re.compile(
-    r"[-+](rc|alpha|beta|dev|snapshot|pre|nightly|build)\b", re.IGNORECASE
-)
+# own check -- semver's own way of a human saying "not released yet,"
+# checked identically on both a manifest version and a tag name. Imported
+# from `seam_engine.version_claims` rather than redefined locally --
+# `tools/duplicate_regex_check.py` refuses two local copies of the same
+# pattern on sight (task 397's own standing campaign), so this sibling
+# pair shares one real definition instead of two mirrors of it.
 
 _SEMVER_RE = re.compile(r"^(\d+)\.(\d+)\.(\d+)$")
 

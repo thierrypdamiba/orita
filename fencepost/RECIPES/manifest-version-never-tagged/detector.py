@@ -47,13 +47,13 @@ string itself, that this one is not done.
 from __future__ import annotations
 
 import json
-import re
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
 from seam_engine.scan import GapCandidate
+from seam_engine.version_claims import PRERELEASE_MARKER_RE as _PRERELEASE_MARKER_RE
 
 _HERE = Path(__file__).resolve().parent
 DEFAULT_MANIFESTS_FIXTURE = _HERE.parents[1] / "fixtures" / "manifest_version_never_tagged" / "manifest_versions.json"
@@ -63,10 +63,11 @@ DEFAULT_TAGS_FIXTURE = _HERE.parents[1] / "fixtures" / "manifest_version_never_t
 # whoever wrote the version string -- a pre-release/build-metadata suffix
 # is excluded on sight, never scored as a gap. Matches case-insensitively,
 # anywhere after a `-` or `+` separator, the same "named exception, not a
-# guess" shape `gmail_calendar._is_invite` uses for its own ICS-required gate.
-_PRERELEASE_MARKER_RE = re.compile(
-    r"[-+](rc|alpha|beta|dev|snapshot|pre|nightly|build)\b", re.IGNORECASE
-)
+# guess" shape `gmail_calendar._is_invite` uses for its own ICS-required
+# gate. Defined once in `seam_engine.version_claims` and imported here
+# (ROADMAP.md #3169) -- `../tag-ahead-of-manifest-version/detector.py`
+# needs the identical check, and `tools/duplicate_regex_check.py` refuses
+# two local copies of the same pattern on sight.
 
 
 def _parse_ts(s: str) -> datetime:
