@@ -94,6 +94,7 @@ _ORDINAL_WORDS = {
     "hundred-twenty-second": 122, "hundred-twenty-third": 123,
     "hundred-twenty-fourth": 124, "hundred-twenty-fifth": 125,
     "hundred-twenty-sixth": 126, "hundred-twenty-seventh": 127,
+    "hundred-twenty-eighth": 128,
 }
 
 # Matches right at the top of the docstring only (``re.match``, not
@@ -248,11 +249,14 @@ def test_the_real_ordinal_claims_are_currently_clean():
     description-field twin of readme-star-count-stale), then 126/2..126
     until tag-ahead-of-manifest-version merged (ROADMAP.md #3169, the
     hundred-twenty-seventh real recipe, the reverse of
-    manifest-version-never-tagged)."""
+    manifest-version-never-tagged), then 127/2..127 until
+    merged-pr-not-slacked merged (ROADMAP.md #3172, the
+    hundred-twenty-eighth real recipe, the Slack-side twin of
+    merged-pr-not-tweeted)."""
     claims = live_ordinal_claims(FENCEPOST_ROOT)
     numbered = sorted(n for n in claims.values() if n is not None)
-    assert len(claims) == 127
-    assert numbered == list(range(2, 128))
+    assert len(claims) == 128
+    assert numbered == list(range(2, 129))
 
 
 def test_a_duplicate_ordinal_would_flip_this_check_red(tmp_path):

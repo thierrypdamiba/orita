@@ -2409,6 +2409,17 @@ rather than exact string match, so its confidence sits at the 0.70 bar
 itself rather than above it, same age-gating discipline as
 `tag-never-released`'s own 24h window. Asks the oath for no new scope —
 `GetFileContents` and `ListTags` were both already cleared.
+[`RECIPES/merged-pr-not-slacked/`](RECIPES/merged-pr-not-slacked/)
+is the hundred-and-twenty-eighth (ROADMAP.md #3172) — the Slack-side twin
+of `merged-pr-not-tweeted`: a pull request merges, but no message in the
+connected Slack workspace's own channel history ever names its number.
+`milestone-closed-not-slacked` brought the "shipped, never announced"
+shape to Slack for a milestone's own close; most merged PRs never get
+wrapped in a milestone at all, so this recipe closes the PR-granularity
+leg of the same family. Same digit-boundary `#N` match and 24h age-gating
+`merged-pr-not-tweeted` already uses for X. Asks the oath for no new
+scope — `ListPullRequests` and `SearchChannelMessages` were both already
+cleared.
 
 Merging a recipe is one promise; letting it actually compete for the daily
 primary gap is another. [`seam_engine/src/seam_engine/combined_scan.py`](seam_engine/src/seam_engine/combined_scan.py)

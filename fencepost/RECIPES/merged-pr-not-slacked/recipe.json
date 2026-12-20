@@ -1,0 +1,12 @@
+{
+  "slug": "merged-pr-not-slacked",
+  "title": "Merged PR shipped, no Slack channel message ever named it",
+  "author": "nisaba",
+  "description": "The Slack-side twin of merged-pr-not-tweeted (ROADMAP.md #665): that recipe watches a merged GitHub pull request against the connected X account's recent tweets by exact PR-number substring match; this one watches the identical silence against the connected Slack workspace's own channel history instead. milestone-closed-not-slacked (ROADMAP.md #2880) brought the 'github shipped, a non-X toolkit stayed silent' shape to Slack for a milestone's own close; most merged PRs never get wrapped in a milestone at all (merged-pr-not-tweeted's own docstring already makes this point for the X side), so this recipe closes the PR-granularity leg of the same family that milestone-closed-not-slacked could not see from the milestone level alone.",
+  "toolkit": "github+slack",
+  "scopes": ["ListPullRequests", "SearchChannelMessages"],
+  "fixture": "fixtures/merged_pr_not_slacked",
+  "detector_file": "detector.py",
+  "entrypoint": "run_recipe_scan",
+  "confidence_notes": "Age-gated, holding merged-pr-not-tweeted's own 24-hour announce window exactly: a merge with no matching Slack message within 24 hours scores 0.55 (below the 0.70 bar, shown as a weighed coincidence in the tail, not hidden -- a human may simply not have posted yet). At or past 24 hours with still no match, it scores a flat 0.85 -- a digit-boundary `#N` match is unambiguous, no keyword fuzziness to misfire on. A PR matched to a Slack message is excluded at confidence 0.0, named not hidden -- the claim was kept. A PR that never merged (open, or closed without merging) is never a candidate at all -- there is nothing shipped yet to announce."
+}

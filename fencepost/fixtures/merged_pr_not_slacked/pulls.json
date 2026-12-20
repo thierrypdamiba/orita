@@ -1,0 +1,42 @@
+[
+  {
+    "id": "PR-4210",
+    "number": 4210,
+    "title": "Seam recipe 128: merged-pr-not-slacked",
+    "state": "merged",
+    "merged_at": "2026-11-01T10:00:00Z",
+    "url": "https://github.com/thierrypdamiba/orita/pull/4210"
+  },
+  {
+    "id": "PR-4211",
+    "number": 4211,
+    "title": "Badge regeneration cleanup",
+    "state": "merged",
+    "merged_at": "2026-12-03T12:00:00Z",
+    "url": "https://github.com/thierrypdamiba/orita/pull/4211"
+  },
+  {
+    "id": "PR-4212",
+    "number": 4212,
+    "title": "Draftback preview fix",
+    "state": "merged",
+    "merged_at": "2026-11-20T09:00:00Z",
+    "url": "https://github.com/thierrypdamiba/orita/pull/4212"
+  },
+  {
+    "id": "PR-4213",
+    "number": 4213,
+    "title": "Still-open PR, not shipped yet",
+    "state": "open",
+    "merged_at": null,
+    "url": "https://github.com/thierrypdamiba/orita/pull/4213"
+  },
+  {
+    "id": "PR-4214",
+    "number": 4214,
+    "title": "Closed without merging",
+    "state": "closed",
+    "merged_at": null,
+    "url": "https://github.com/thierrypdamiba/orita/pull/4214"
+  }
+]

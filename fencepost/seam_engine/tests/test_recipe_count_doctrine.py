@@ -72,7 +72,7 @@ _CARDINAL_WORDS = {
     "one hundred twenty-one": 121, "one hundred twenty-two": 122,
     "one hundred twenty-three": 123, "one hundred twenty-four": 124,
     "one hundred twenty-five": 125, "one hundred twenty-six": 126,
-    "one hundred twenty-seven": 127,
+    "one hundred twenty-seven": 127, "one hundred twenty-eight": 128,
 }
 
 # The cardinal word itself may be a single hyphenated token ("ninety-nine")
@@ -172,8 +172,12 @@ def test_real_recipe_count_is_currently_one_hundred_eleven():
     count-stale -- the same claim shape, a different unversioned
     surface. 127, ROADMAP.md #3169: RECIPES/tag-ahead-of-manifest-version/
     (ogun), the reverse of manifest-version-never-tagged -- a tag already
-    shipped a newer release, but the manifest never caught up."""
-    assert real_recipe_count(FENCEPOST_ROOT) == 127
+    shipped a newer release, but the manifest never caught up. 128,
+    ROADMAP.md #3172: RECIPES/merged-pr-not-slacked/ (nisaba), the
+    Slack-side twin of merged-pr-not-tweeted -- the PR-granularity leg
+    of the "shipped, never announced" family that milestone-closed-not-
+    slacked could not see from the milestone level alone."""
+    assert real_recipe_count(FENCEPOST_ROOT) == 128
 
 
 def test_site_claim_matches_the_real_live_count():
