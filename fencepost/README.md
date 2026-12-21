@@ -2420,6 +2420,16 @@ leg of the same family. Same digit-boundary `#N` match and 24h age-gating
 `merged-pr-not-tweeted` already uses for X. Asks the oath for no new
 scope — `ListPullRequests` and `SearchChannelMessages` were both already
 cleared.
+[`RECIPES/issue-closed-not-slacked/`](RECIPES/issue-closed-not-slacked/)
+is the hundred-and-twenty-ninth (ROADMAP.md #3184) — the Slack-side twin
+of `issue-closed-not-tweeted`: a GitHub issue closes, but no message in
+the connected Slack workspace's own channel history ever names its
+number. Completes the Slack side of the "shipped, never announced" family
+across all three GitHub artifact types that can close without ever being
+wrapped in each other — milestone, pull request, and now issue. Same
+digit-boundary `#N` match and 24h age-gating every sibling in the family
+already uses. Asks the oath for no new scope — `ListIssues` and
+`SearchChannelMessages` were both already cleared.
 
 Merging a recipe is one promise; letting it actually compete for the daily
 primary gap is another. [`seam_engine/src/seam_engine/combined_scan.py`](seam_engine/src/seam_engine/combined_scan.py)

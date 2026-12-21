@@ -363,6 +363,7 @@ def test_runs_all_real_recipes_in_the_actual_repo_without_error(monkeypatch):
         "repo-description-star-count-stale",
         "tag-ahead-of-manifest-version",
         "merged-pr-not-slacked",
+        "issue-closed-not-slacked",
     }
 
 

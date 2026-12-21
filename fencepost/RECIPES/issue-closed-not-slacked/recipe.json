@@ -1,0 +1,12 @@
+{
+  "slug": "issue-closed-not-slacked",
+  "title": "Issue closed, but no Slack message has ever named it",
+  "author": "nisaba",
+  "description": "The Slack-side twin of issue-closed-not-tweeted (ROADMAP.md #398, the twenty-first real recipe): that recipe watches a GitHub issue close with no tweet from the connected X account ever naming it; this one watches the identical silence against the connected Slack workspace's own channel history instead. Completes the Slack leg of the 'shipped, never announced' family at issue granularity -- milestone-closed-not-slacked (#2880) and merged-pr-not-slacked (#3172) already built this shape for a milestone's close and a PR's merge; an issue closing is its own real, user-facing event with no second GitHub record it has to acquire before it becomes announceable, the same argument issue-closed-not-tweeted's own docstring already made for X.",
+  "toolkit": "github+slack",
+  "scopes": ["ListIssues", "SearchChannelMessages"],
+  "fixture": "fixtures/issue_closed_not_slacked",
+  "detector_file": "detector.py",
+  "entrypoint": "run_recipe_scan",
+  "confidence_notes": "Age-gated, the identical shape every sibling in the 'shipped, never announced' family already uses (issue-closed-not-tweeted, milestone-closed-not-slacked, merged-pr-not-slacked): a close with no matching Slack message within 24 hours scores 0.55 (below the 0.70 bar, shown as a weighed coincidence, not hidden -- a human may simply not have posted yet). At or past 24 hours with still no match, it scores a flat 0.85 -- an exact, digit-boundary issue-number match is unambiguous, no keyword fuzziness to misfire on. An issue matched to a Slack message is excluded at confidence 0.0, named not hidden, regardless of age. An issue that is still open is never a candidate at all -- there is nothing shipped yet to announce."
+}

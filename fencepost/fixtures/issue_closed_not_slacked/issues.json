@@ -1,0 +1,30 @@
+[
+  {
+    "number": 4301,
+    "title": "Fix the vault leak checker's whole-line-only matching gap",
+    "state": "closed",
+    "closed_at": "2026-12-10T00:00:00Z",
+    "url": "https://github.com/thierrypdamiba/orita/issues/4301"
+  },
+  {
+    "number": 4302,
+    "title": "Add the dropbox-file-dangling-reference recipe",
+    "state": "closed",
+    "closed_at": "2026-12-20T10:00:00Z",
+    "url": "https://github.com/thierrypdamiba/orita/issues/4302"
+  },
+  {
+    "number": 4303,
+    "title": "Fold the recipe-count doctrine into ritual_check.py",
+    "state": "closed",
+    "closed_at": "2026-12-20T20:00:00Z",
+    "url": "https://github.com/thierrypdamiba/orita/issues/4303"
+  },
+  {
+    "number": 4304,
+    "title": "Investigate flaky test_the_tithe roll",
+    "state": "open",
+    "closed_at": null,
+    "url": "https://github.com/thierrypdamiba/orita/issues/4304"
+  }
+]

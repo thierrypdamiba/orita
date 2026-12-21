@@ -1,0 +1,26 @@
+[
+  {
+    "id": "SLK-9101",
+    "channel": "#dev-updates",
+    "author": "town-crier",
+    "text": "#4302 is live now -- the dropbox-file-dangling-reference recipe, closing the Dropbox family's last leg.",
+    "ts": "2026-12-20T11:00:00Z",
+    "url": "https://orita-town.slack.com/archives/C05DEVUPD/p1766228400000100"
+  },
+  {
+    "id": "SLK-9102",
+    "channel": "#random",
+    "author": "quiet-watcher",
+    "text": "#43023 shipped a batch of internal doctrine fixes today. Nothing user-facing.",
+    "ts": "2026-12-20T21:00:00Z",
+    "url": "https://orita-town.slack.com/archives/C08GENERL0/p1766264400000200"
+  },
+  {
+    "id": "SLK-9103",
+    "channel": "#dev-updates",
+    "author": "town-crier",
+    "text": "Today's Fencepost Report: nothing cleared the bar. The seam held.",
+    "ts": "2026-12-20T22:00:00Z",
+    "url": "https://orita-town.slack.com/archives/C05DEVUPD/p1766267100000300"
+  }
+]

@@ -73,6 +73,7 @@ _CARDINAL_WORDS = {
     "one hundred twenty-three": 123, "one hundred twenty-four": 124,
     "one hundred twenty-five": 125, "one hundred twenty-six": 126,
     "one hundred twenty-seven": 127, "one hundred twenty-eight": 128,
+    "one hundred twenty-nine": 129,
 }
 
 # The cardinal word itself may be a single hyphenated token ("ninety-nine")
@@ -176,8 +177,13 @@ def test_real_recipe_count_is_currently_one_hundred_eleven():
     ROADMAP.md #3172: RECIPES/merged-pr-not-slacked/ (nisaba), the
     Slack-side twin of merged-pr-not-tweeted -- the PR-granularity leg
     of the "shipped, never announced" family that milestone-closed-not-
-    slacked could not see from the milestone level alone."""
-    assert real_recipe_count(FENCEPOST_ROOT) == 128
+    slacked could not see from the milestone level alone. 129, ROADMAP.md
+    #3184: RECIPES/issue-closed-not-slacked/ (nisaba), the Slack-side
+    twin of issue-closed-not-tweeted -- the issue-granularity leg of the
+    same family, completing its Slack side across all three GitHub
+    artifact types (milestone, PR, issue) that can close without ever
+    being wrapped in each other."""
+    assert real_recipe_count(FENCEPOST_ROOT) == 129
 
 
 def test_site_claim_matches_the_real_live_count():
