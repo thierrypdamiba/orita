@@ -4433,3 +4433,6 @@
 {"type": "check", "workflow": "seam-scan", "conclusion": "success", "run_id": 0, "checked_at": "2026-12-21T21:25:38Z"}
 {"type": "check", "workflow": "dawn-run", "conclusion": "success", "run_id": 50909252288, "checked_at": "2026-12-21T22:25:21Z"}
 {"type": "check", "workflow": "pages", "conclusion": "success", "run_id": 50909252406, "checked_at": "2026-12-21T22:25:21Z"}
+{"type": "check", "workflow": "the-oath", "conclusion": "success", "run_id": 50923819651, "checked_at": "2026-12-21T23:23:00Z"}
+{"type": "check", "workflow": "deploy", "conclusion": "success", "run_id": 50923819589, "checked_at": "2026-12-21T23:23:00Z"}
+{"type": "check", "workflow": "pages", "conclusion": "success", "run_id": 50923819589, "checked_at": "2026-12-21T23:23:00Z"}
