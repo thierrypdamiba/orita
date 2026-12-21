@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Task 121. Off-By-One counts the tool that counts everything else.
 
-`tools/ritual_check.py` hand-wires 93 `check_*` functions into one hourly
+`tools/ritual_check.py` hand-wires 94 `check_*` functions into one hourly
 block: each is called inside `run_ritual_check`, its result assigned to a
 dict key, and that key printed as a line in `format_ritual_check`. Three
 separate places a single typo or a forgotten wire-up can silently drop a
@@ -474,6 +474,13 @@ hand-pasted copy of the identical sentence, in
 "also live on the site" -- had never been compared against either one by
 a running check, only by whoever originally pasted it in. Wired the same
 hour it was built, per task 410/411's own precedent.
+
+**Updated to 94** the same hour task 3197's `check_recipe_family` was
+wired in -- `find_unwired_tool_files()` caught `recipe_family_check.py`
+itself sitting unwired within the same hour it was built (the live
+`ritual_check.py` run that hour read `BROKEN -- tools/*.py unwired:
+recipe_family_check.py, escalate now`). Wired the same hour, per task
+410/411's own precedent, rather than left for "later."
 
 Usage:
     python3 tools/ritual_completeness_check.py check
