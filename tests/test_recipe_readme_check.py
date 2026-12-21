@@ -493,15 +493,21 @@ class DocstringCountDoctrineCase(unittest.TestCase):
         # nobody revisiting this pin at all, so dawn-run's the-oath job
         # caught the drift live again on task 2760's own open head (hour
         # 07/08 UTC, 2026-11-29) -- the tenth miss of the identical shape;
-        # task 3028 was the eleventh; task 3170 was the twelfth; this is
-        # the thirteenth, task 3172's own merge of merged-pr-not-slacked
-        # (the hundred-twenty-eighth real recipe) -- same root cause every
+        # task 3028 was the eleventh; task 3170 was the twelfth; task 3172's
+        # own merge of merged-pr-not-slacked (the hundred-twenty-eighth
+        # real recipe) was the thirteenth; this is the fourteenth, task
+        # 3184's own merge of issue-closed-not-slacked (the
+        # hundred-twenty-ninth real recipe) -- same root cause every
         # time: a new recipe PR merges without this file's own hardcoded
-        # pin test being part of that PR's own diff.
+        # pin test being part of that PR's own diff. Caught live this hour
+        # by the backgrounded root `tests/` run (not by the faster
+        # fencepost-local suite, which has no mirror of this specific
+        # repo-root pin) -- fixed before this task's own commit, not left
+        # for a fifteenth miss.
         with open(rrc.DEFAULT_README_PATH, encoding="utf-8") as f:
             text = f.read()
         section = rrc._community_recipes_section(text)
-        self.assertEqual(len(rrc._linked_recipes(section)), 128)
+        self.assertEqual(len(rrc._linked_recipes(section)), 129)
 
     def test_docstring_matches_the_real_live_count(self):
         with open(rrc.DEFAULT_README_PATH, encoding="utf-8") as f:
