@@ -494,7 +494,7 @@ class DocstringClaimDoctrineCase(unittest.TestCase):
     def test_docstring_claim_equals_the_real_live_check_count(self):
         self.assertEqual(src.claimed_check_count(), self._real_check_count())
 
-    def test_real_check_count_is_currently_94(self):
+    def test_real_check_count_is_currently_95(self):
         # Regression pin: task 121 shipped this module claiming 27. Five
         # more check_* functions (this module's own check_ritual_completeness
         # fold-in among them, plus task 145's check_toolkits_in_use) were
@@ -626,8 +626,10 @@ class DocstringClaimDoctrineCase(unittest.TestCase):
         # check_connect_capabilities_sync moved this from 92 to 93,
         # docstring updated in the same commit that added it. Task 3197's
         # check_recipe_family moved this from 93 to 94, docstring updated
-        # in the same commit that added it.
-        self.assertEqual(self._real_check_count(), 94)
+        # in the same commit that added it. Task 3199's
+        # check_cron_escalation moved this from 94 to 95, docstring
+        # updated in the same commit that added it.
+        self.assertEqual(self._real_check_count(), 95)
 
     def test_stale_27_claim_would_have_been_flagged_against_todays_real_count(self):
         # Mutation-based hand-verification: reconstruct the module's own

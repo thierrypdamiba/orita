@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Task 121. Off-By-One counts the tool that counts everything else.
 
-`tools/ritual_check.py` hand-wires 94 `check_*` functions into one hourly
+`tools/ritual_check.py` hand-wires 95 `check_*` functions into one hourly
 block: each is called inside `run_ritual_check`, its result assigned to a
 dict key, and that key printed as a line in `format_ritual_check`. Three
 separate places a single typo or a forgotten wire-up can silently drop a
@@ -480,7 +480,19 @@ wired in -- `find_unwired_tool_files()` caught `recipe_family_check.py`
 itself sitting unwired within the same hour it was built (the live
 `ritual_check.py` run that hour read `BROKEN -- tools/*.py unwired:
 recipe_family_check.py, escalate now`). Wired the same hour, per task
-410/411's own precedent, rather than left for "later."
+410/411's own precedent, rather than left for "later." **Updated to 95**
+the same hour task 3199's `check_cron_escalation` was wired in --
+`cron_health.py`'s own new escalation fold (a sustained `oracle-cadence`
+scheduling-lateness window, watched by `check_cron` since task 82 but
+never surfaced past a status line), the identical gap `check_ci_escalation`
+(task 2694) already closed for CI failure streaks, applied here for cron
+lateness, a distinct signal `check_ci`'s own failure-streak fold would
+never catch (a late-but-green workflow is not a failure). This exact
+docstring-vs-real-count drift -- a check wired in correctly but this
+number never bumped in the same commit -- is precisely what task 2525
+caught cold for task 2523's own `check_onboarding_doctrine`; caught here
+the same way, by this module's own regression-pinned test suite, before
+it ever reached `dawn-run`.
 
 Usage:
     python3 tools/ritual_completeness_check.py check
