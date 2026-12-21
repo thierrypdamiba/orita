@@ -428,6 +428,10 @@ def _scopes_completeness_check() -> ModuleType:
     return _load("_ritual_scopes_completeness_check", os.path.join(ROOT, "tools", "scopes_completeness_check.py"))
 
 
+def _recipe_family_check() -> ModuleType:
+    return _load("_ritual_recipe_family_check", os.path.join(ROOT, "tools", "recipe_family_check.py"))
+
+
 def _toolkits_in_use_check() -> ModuleType:
     return _load("_ritual_toolkits_in_use_check", os.path.join(ROOT, "tools", "toolkits_in_use_check.py"))
 
@@ -1803,6 +1807,26 @@ def check_scopes_completeness(scopes_path: str | None = None, app_log_path: str 
     return cast(dict[str, object], mod.check_scopes_completeness(**kwargs))
 
 
+def check_recipe_family(recipes_dir: str | None = None) -> dict[str, object]:
+    """Task 3197: fold `recipe_family_check.py`'s own live grid of the
+    five-leg `claims-*`/`dangling-reference` family across every
+    `fencepost/RECIPES/*/recipe.json` source into the one block.
+    Unconditional, local-filesystem-only, the same cheap always-on class
+    `check_scopes_completeness`/`check_wip_reclaim` already hold. A real
+    hit here DOES flip `broken`: a stale ALIAS/EXCEPTION entry (one that
+    cites a recipe slug no longer on disk) means this module's own
+    documentation of the grid has drifted from the real recipe tree --
+    the exact silent-drift shape this whole checker class exists to
+    catch, not an honest in-progress family (a source with some but not
+    all five legs built never flips this, the ordinary, historical way
+    every family actually gets built)."""
+    mod = _recipe_family_check()
+    kwargs = {}
+    if recipes_dir is not None:
+        kwargs["recipes_dir"] = recipes_dir
+    return cast(dict[str, object], mod.check_recipe_family(**kwargs))
+
+
 def check_toolkits_in_use(metrics_path: str | None = None, consent_log_path: str | None = None) -> dict[str, object]:
     """Task 145: fold `toolkits_in_use_check.py`'s own cross-check of
     `records/metrics.jsonl`'s last `distinct_toolkits_in_use` reading
@@ -3033,6 +3057,7 @@ def run_ritual_check(
     good_first_issues_state: list[dict[str, object]] | None = None,
     scopes_path: str | None = None,
     app_log_path: str | None = None,
+    recipe_family_recipes_dir: str | None = None,
     toolkits_metrics_path: str | None = None,
     toolkits_consent_log_path: str | None = None,
     connected_users_metrics_path: str | None = None,
@@ -3210,6 +3235,7 @@ def run_ritual_check(
         repo_root=cache_milestone_drift_repo_root,
     )
     scopes_completeness = check_scopes_completeness(scopes_path=scopes_path, app_log_path=app_log_path)
+    recipe_family = check_recipe_family(recipes_dir=recipe_family_recipes_dir)
     toolkits_in_use = check_toolkits_in_use(
         metrics_path=toolkits_metrics_path, consent_log_path=toolkits_consent_log_path
     )
@@ -3331,6 +3357,7 @@ def run_ritual_check(
         or (not roadmap_row_order["clean"])
         or (not roadmap_buildlog_sync["clean"])
         or (not scopes_completeness["clean"])
+        or (not recipe_family["clean"])
         or (not toolkits_in_use["clean"])
         or (not connected_users["clean"])
         or (not strategy_targets["clean"])
@@ -3425,6 +3452,7 @@ def run_ritual_check(
         "roadmap_row_shape": roadmap_row_shape,
         "cache_milestone_drift": cache_milestone_drift,
         "scopes_completeness": scopes_completeness,
+        "recipe_family": recipe_family,
         "toolkits_in_use": toolkits_in_use,
         "connected_users": connected_users,
         "cluster_day": cluster_day,
@@ -3816,6 +3844,15 @@ def format_ritual_check(result: dict[str, Any]) -> str:
         lines.append(f"  scopes completeness: clean ({len(sc['connected_app_ids'])} connected app(s), all accounted for)")
     else:
         lines.append(f"  scopes completeness: BROKEN -- undocumented connected app(s): {', '.join(sc['missing'])}, escalate now")
+    rf = result["recipe_family"]
+    if rf["clean"]:
+        lines.append(
+            f"  recipe family: clean ({rf['source_count']} source(s), "
+            f"{len(rf['complete_sources'])} complete, {len(rf['incomplete_sources'])} still open, "
+            "no stale references)"
+        )
+    else:
+        lines.append(f"  recipe family: BROKEN -- {'; '.join(rf['stale_references'])}, escalate now")
     ti = result["toolkits_in_use"]
     if ti["claimed"] is None:
         lines.append(f"  toolkits in use: clean (no metrics.jsonl reading yet; real ground truth is {ti['real']})")
