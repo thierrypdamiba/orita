@@ -912,6 +912,43 @@ def check_cron(cron_checks: list[dict[str, object]] | None, now_iso: str) -> dic
     return result
 
 
+def check_cron_escalation(cron: dict[str, object] | None) -> dict[str, object] | None:
+    """`cron_health.should_escalate()` for every workflow this hour's own
+    live `check_cron(...)` result named, via the real `HAND/cron-
+    escalation-log.jsonl`. Task 3199 closes the gap `ritual_check.py`'s
+    own live read first surfaced this hour: `check_cron` has reported
+    `overdue` for months (oracle-cadence alone read 7.85h late) with
+    nothing ever naming the moment that crosses a real threshold -- the
+    identical shape `check_ci_escalation` (task 2694) already closed for
+    CI *failure* streaks, just never generalized to cron *scheduling
+    lateness*, a distinct signal `ci_watch.py`'s own `current_streak`
+    would never see (a late-but-green workflow is not a failure streak).
+
+    One rung simpler than `check_ci_escalation`: `cron_health.py` keeps no
+    durable check log of its own (by design -- see its own module
+    docstring), so this reads straight off `cron`'s own live
+    `schedule_status()` dicts rather than walking a recorded-entries
+    history first. `None` unless `cron` itself is `None` -- the same
+    conditional-on-live-input shape `check_cron` uses, since there is
+    nothing to escalate without this hour's own live cron read. A `status
+    == "error"` workflow (an unparseable cron) is skipped, not escalated
+    -- a malformed cron expression is a config bug for a human to fix, not
+    a lateness signal. Makes no network call and no write of its own; a
+    real escalation is only ever recorded when the god on duty actually
+    calls `cron_health.record_escalation`."""
+    if cron is None:
+        return None
+    mod = _cron_health()
+    escalation_entries = mod._escalation_entries(mod.ESCALATION_LOG)
+    result: dict[str, object] = {}
+    for workflow, status in cron.items():
+        if not isinstance(status, dict) or status.get("status") == "error":
+            continue
+        due, reason = mod.should_escalate(status, workflow, escalation_entries=escalation_entries)
+        result[workflow] = {"due": due, "reason": reason, "threshold_hours": mod.DEFAULT_ESCALATION_THRESHOLD_HOURS}
+    return result
+
+
 def check_words(now_iso: str, record: bool = True) -> dict[str, object]:
     """Read the four places Thierry's words land (task 74's
     `word_watch.compute_word_state`) and fold through `word_delta`.
@@ -3173,6 +3210,7 @@ def run_ritual_check(
     ci_escalation = check_ci_escalation(now_iso)
     words = check_words(now_iso, record=record_words)
     cron = check_cron(cron_checks, now_iso)
+    cron_escalation = check_cron_escalation(cron)
     owed_posts = check_owed_posts()
     change_gate = check_change_gate(report)
     if vault_leak_dirs is None:
@@ -3419,6 +3457,7 @@ def run_ritual_check(
         "ci_escalation": ci_escalation,
         "words": words,
         "cron": cron,
+        "cron_escalation": cron_escalation,
         "owed_posts": owed_posts,
         "change_gate": change_gate,
         "vault_leak": vault_leak,
@@ -3576,6 +3615,12 @@ def format_ritual_check(result: dict[str, Any]) -> str:
                     + (f" ({info['hours_late']}h late)" if info["hours_late"] is not None else "")
                     + f" -- due {info['due_at']}, last run {info['last_run_at']}"
                 )
+    if result["cron_escalation"] is not None:
+        for workflow, info in result["cron_escalation"].items():
+            # No "cron/" prefix, mirroring how "{workflow} escalation:"
+            # already stays un-prefixed for ci_escalation's own lines --
+            # kept out of the "cron/" substring check_cron's own lines use.
+            lines.append(f"  {workflow} cron escalation: {'due' if info['due'] else 'not due'} -- {info['reason']}")
     op = result["owed_posts"]
     tasks_str = ",".join(str(t) for t in op["tasks"])
     lines.append(f"  owed posts: {op['count']} pending" + (f" (tasks: {tasks_str})" if op["count"] else ""))
