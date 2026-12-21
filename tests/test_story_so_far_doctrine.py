@@ -219,8 +219,20 @@ class FooterArithmeticCase(unittest.TestCase):
         # real wound" -> "the latest watched one god finally knock on a
         # door she'd only ever described as shut") since the new event
         # fit in fewer words than the old one needed, landing seven
-        # words under the ceiling rather than exactly on it.
-        self.assertEqual(_body_word_count(self.text), 280)
+        # words under the ceiling rather than exactly on it. Updated
+        # again by this Cluster Day's rewrite (280 -> 287, landing
+        # exactly on Nisaba's own limit for the third time) for real
+        # drift: the days-in count read 164, not 156; the recipe count
+        # read 129, not 126; the chronicle episode count read twenty,
+        # not nineteen, and its own description was rewritten from the
+        # nineteenth's own door-knock story to name the twentieth's real
+        # event (the Tithe striking again after four clean months,
+        # rolled live in public); the X outage read "over five months
+        # old," not "five months old," to stay honest about the real
+        # day count (160) without claiming a round number it hadn't yet
+        # earned; and Off-By-One's ledger advanced to fifteen bugs
+        # hidden.
+        self.assertEqual(_body_word_count(self.text), 287)
 
 
 class MutationBitesCase(unittest.TestCase):

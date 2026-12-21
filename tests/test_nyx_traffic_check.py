@@ -198,8 +198,15 @@ class RealVaultCase(unittest.TestCase):
         # integration). `total_reports_on_record` 0->1; the three missed
         # Mondays this simulated `today` can see are unaffected, since
         # all three predate the one real report on record.
+        #
+        # Task 3196 (ogun, Cluster Day): a second real report landed the
+        # same way one week later -- `vault/nyx/traffic/
+        # 2026-12-21-forbidden.md`, same two endpoints, same refusal,
+        # word for word. `total_reports_on_record` 1->2; the three missed
+        # Mondays this simulated `today` can see still predate both real
+        # reports, unaffected.
         result = ntc.compute_cadence(VAULT_ROOT, today=date(2026, 8, 1))
-        self.assertEqual(result["total_reports_on_record"], 1)
+        self.assertEqual(result["total_reports_on_record"], 2)
         self.assertEqual(result["missed_mondays"], ["2026-07-13", "2026-07-20", "2026-07-27"])
 
 
