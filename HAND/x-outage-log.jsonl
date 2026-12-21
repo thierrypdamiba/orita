@@ -3089,3 +3089,6 @@
 {"type": "check", "tool": "X_WhoAmI", "status": "ok", "checked_at": "2026-12-21T11:35:00Z"}
 {"type": "check", "tool": "X_GetUserTweets", "status": "forbidden", "checked_at": "2026-12-21T11:35:00Z"}
 {"type": "check", "tool": "X_PostTweet", "status": "forbidden", "checked_at": "2026-12-21T12:34:30Z"}
+{"type": "check", "tool": "X_GetUserTweets", "status": "forbidden", "checked_at": "2026-12-21T14:33:24Z"}
+{"type": "check", "tool": "X_WhoAmI", "status": "ok", "checked_at": "2026-12-21T14:33:28Z"}
+{"type": "check", "tool": "X_PostTweet", "status": "forbidden", "checked_at": "2026-12-21T14:42:04Z"}
