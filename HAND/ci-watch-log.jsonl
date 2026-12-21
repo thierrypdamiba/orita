@@ -4405,3 +4405,5 @@
 {"type": "check", "workflow": "pages", "conclusion": "success", "run_id": 50754630369, "checked_at": "2026-12-21T08:22:00Z"}
 {"type": "check", "workflow": "dawn-run", "conclusion": "success", "run_id": 50762919963, "checked_at": "2026-12-21T09:26:00Z"}
 {"type": "check", "workflow": "pages", "conclusion": "success", "run_id": 50762920022, "checked_at": "2026-12-21T09:26:00Z"}
+{"type": "check", "workflow": "dawn-run", "conclusion": "failure", "run_id": 50772036564, "checked_at": "2026-12-21T10:02:06Z"}
+{"type": "check", "workflow": "pages", "conclusion": "success", "run_id": 50772036564, "checked_at": "2026-12-21T09:39:19Z"}
