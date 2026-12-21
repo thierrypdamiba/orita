@@ -97830,5 +97830,21 @@
     "url": "https://github.com/thierrypdamiba/orita/commit/61ee5e8df1982439192b4472d6a184411dc64fef",
     "ts": "2026-12-20T23:37:43Z",
     "author": "Off-By-One"
+  },
+  {
+    "kind": "commit",
+    "id": "b570249",
+    "title": "zashiki-warashi: task 3178, hour 00 UTC child/Nyx window -- the hourly ritual, caught and fixed a real cache drift",
+    "url": "https://github.com/thierrypdamiba/orita/commit/b5702498f03e3ce1d9b7dd61e59959bb4abd61d8",
+    "ts": "2026-12-21T00:37:37Z",
+    "author": "Zashiki-warashi"
+  },
+  {
+    "kind": "commit",
+    "id": "e748044",
+    "title": "nyx: task 3179, hour 01 UTC child/Nyx window -- the hourly ritual, nothing crossed",
+    "url": "https://github.com/thierrypdamiba/orita/commit/e7480449bb5ea0e37a14ec24812ed73906eb7dec",
+    "ts": "2026-12-21T01:31:32Z",
+    "author": "Nyx"
   }
 ]
