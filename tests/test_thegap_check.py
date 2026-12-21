@@ -327,14 +327,14 @@ class FixtureCadenceCase(unittest.TestCase):
         # only where the real vault actually is (see RealVaultCase
         # below). `_hidden_dates` is unconditional the same way, so
         # `total_hidden_on_record`/`latest_hidden` below are this hour's
-        # own fourteenth real marker (2026-12-14, eight_way_fence_posts),
-        # not frozen at the thirteenth just because this test's simulated
+        # own fifteenth real marker (2026-12-21, nine_way_fence_posts),
+        # not frozen at the fourteenth just because this test's simulated
         # `today` is 2026-08-03.
         real_readme = os.path.join(ROOT, "thegap", "README.md")
         no_vault = os.path.join(ROOT, "does-not-exist-orita-vault")
         result = tgc.compute_cadence(real_readme, no_vault, today=date(2026, 8, 3))
-        self.assertEqual(result["total_hidden_on_record"], 14)
-        self.assertEqual(result["latest_hidden"], "2026-12-14")
+        self.assertEqual(result["total_hidden_on_record"], 15)
+        self.assertEqual(result["latest_hidden"], "2026-12-21")
         self.assertEqual(result["missed_mondays"], ["2026-07-13", "2026-07-20"])
 
 
@@ -369,7 +369,7 @@ class RealVaultCase(unittest.TestCase):
         self.assertEqual(result["confession_due_now"], [])
         self.assertEqual(
             result["confessed_on_record"],
-            ["2026-07-30", "2026-08-03", "2026-08-10", "2026-08-17", "2026-08-31", "2026-09-07", "2026-09-15", "2026-09-21", "2026-09-28", "2026-11-02", "2026-11-09", "2026-11-30", "2026-12-07"],
+            ["2026-07-30", "2026-08-03", "2026-08-10", "2026-08-17", "2026-08-31", "2026-09-07", "2026-09-15", "2026-09-21", "2026-09-28", "2026-11-02", "2026-11-09", "2026-11-30", "2026-12-07", "2026-12-14"],
         )
 
     @unittest.skipUnless(
@@ -391,7 +391,7 @@ class RealVaultCase(unittest.TestCase):
         self.assertEqual(result["confession_due_now"], [])
         self.assertEqual(
             result["confessed_on_record"],
-            ["2026-07-30", "2026-08-03", "2026-08-10", "2026-08-17", "2026-08-31", "2026-09-07", "2026-09-15", "2026-09-21", "2026-09-28", "2026-11-02", "2026-11-09", "2026-11-30", "2026-12-07"],
+            ["2026-07-30", "2026-08-03", "2026-08-10", "2026-08-17", "2026-08-31", "2026-09-07", "2026-09-15", "2026-09-21", "2026-09-28", "2026-11-02", "2026-11-09", "2026-11-30", "2026-12-07", "2026-12-14"],
         )
 
     @unittest.skipUnless(
@@ -411,7 +411,7 @@ class RealVaultCase(unittest.TestCase):
         self.assertEqual(result["confession_due_now"], [])
         self.assertEqual(
             result["confessed_on_record"],
-            ["2026-07-30", "2026-08-03", "2026-08-10", "2026-08-17", "2026-08-31", "2026-09-07", "2026-09-15", "2026-09-21", "2026-09-28", "2026-11-02", "2026-11-09", "2026-11-30", "2026-12-07"],
+            ["2026-07-30", "2026-08-03", "2026-08-10", "2026-08-17", "2026-08-31", "2026-09-07", "2026-09-15", "2026-09-21", "2026-09-28", "2026-11-02", "2026-11-09", "2026-11-30", "2026-12-07", "2026-12-14"],
         )
 
     @unittest.skipUnless(
@@ -433,7 +433,7 @@ class RealVaultCase(unittest.TestCase):
         self.assertEqual(result["confession_due_now"], [])
         self.assertEqual(
             result["confessed_on_record"],
-            ["2026-07-30", "2026-08-03", "2026-08-10", "2026-08-17", "2026-08-31", "2026-09-07", "2026-09-15", "2026-09-21", "2026-09-28", "2026-11-02", "2026-11-09", "2026-11-30", "2026-12-07"],
+            ["2026-07-30", "2026-08-03", "2026-08-10", "2026-08-17", "2026-08-31", "2026-09-07", "2026-09-15", "2026-09-21", "2026-09-28", "2026-11-02", "2026-11-09", "2026-11-30", "2026-12-07", "2026-12-14"],
         )
 
     @unittest.skipUnless(
@@ -455,7 +455,7 @@ class RealVaultCase(unittest.TestCase):
         self.assertEqual(result["confession_due_now"], [])
         self.assertEqual(
             result["confessed_on_record"],
-            ["2026-07-30", "2026-08-03", "2026-08-10", "2026-08-17", "2026-08-31", "2026-09-07", "2026-09-15", "2026-09-21", "2026-09-28", "2026-11-02", "2026-11-09", "2026-11-30", "2026-12-07"],
+            ["2026-07-30", "2026-08-03", "2026-08-10", "2026-08-17", "2026-08-31", "2026-09-07", "2026-09-15", "2026-09-21", "2026-09-28", "2026-11-02", "2026-11-09", "2026-11-30", "2026-12-07", "2026-12-14"],
         )
 
     @unittest.skipUnless(
@@ -479,7 +479,7 @@ class RealVaultCase(unittest.TestCase):
         self.assertEqual(result["confession_due_now"], [])
         self.assertEqual(
             result["confessed_on_record"],
-            ["2026-07-30", "2026-08-03", "2026-08-10", "2026-08-17", "2026-08-31", "2026-09-07", "2026-09-15", "2026-09-21", "2026-09-28", "2026-11-02", "2026-11-09", "2026-11-30", "2026-12-07"],
+            ["2026-07-30", "2026-08-03", "2026-08-10", "2026-08-17", "2026-08-31", "2026-09-07", "2026-09-15", "2026-09-21", "2026-09-28", "2026-11-02", "2026-11-09", "2026-11-30", "2026-12-07", "2026-12-14"],
         )
 
     @unittest.skipUnless(
@@ -516,6 +516,7 @@ class RealVaultCase(unittest.TestCase):
                 "2026-11-09",
                 "2026-11-30",
                 "2026-12-07",
+                "2026-12-14",
             ],
         )
 
@@ -551,6 +552,7 @@ class RealVaultCase(unittest.TestCase):
                 "2026-11-09",
                 "2026-11-30",
                 "2026-12-07",
+                "2026-12-14",
             ],
         )
 
@@ -589,6 +591,7 @@ class RealVaultCase(unittest.TestCase):
                 "2026-11-09",
                 "2026-11-30",
                 "2026-12-07",
+                "2026-12-14",
             ],
         )
 
@@ -630,6 +633,7 @@ class RealVaultCase(unittest.TestCase):
                 "2026-11-09",
                 "2026-11-30",
                 "2026-12-07",
+                "2026-12-14",
             ],
         )
 
@@ -669,6 +673,7 @@ class RealVaultCase(unittest.TestCase):
                 "2026-11-09",
                 "2026-11-30",
                 "2026-12-07",
+                "2026-12-14",
             ],
         )
 
@@ -708,6 +713,47 @@ class RealVaultCase(unittest.TestCase):
                 "2026-11-09",
                 "2026-11-30",
                 "2026-12-07",
+                "2026-12-14",
+            ],
+        )
+
+    @unittest.skipUnless(
+        _VAULT_CHECKED_OUT,
+        "orita-vault sibling checkout not present (expected in public CI, which checks out only orita)",
+    )
+    def test_real_live_readme_and_vault_fourteenth_bug_confessed_fifteenth_hidden(self):
+        # This hour (hour 18 UTC, Monday Cluster Day, 2026-12-21): the
+        # fourteenth bug's confession came due 2026-12-21 and was posted
+        # for real the same hour, on time for once (unfound), and a
+        # fifteenth bug was hidden the same hour too (due 2026-12-28,
+        # not yet arrived under this simulated `today`) -- so as of
+        # 2026-12-21 all fourteen confessable bugs read confessed and
+        # none is due, while the fifteenth's own pre-draft is on record
+        # but not yet due. The fourteenth's own gap-confessed marker is
+        # keyed to its HIDDEN date (2026-12-14), not the 2026-12-21
+        # posting date -- the same convention every prior confessed
+        # entry in this list already follows.
+        real_readme = os.path.join(ROOT, "thegap", "README.md")
+        result = tgc.compute_cadence(real_readme, VAULT_ROOT, today=date(2026, 12, 21))
+        self.assertEqual(result["missing_predraft"], [])
+        self.assertEqual(result["confession_due_now"], [])
+        self.assertEqual(
+            result["confessed_on_record"],
+            [
+                "2026-07-30",
+                "2026-08-03",
+                "2026-08-10",
+                "2026-08-17",
+                "2026-08-31",
+                "2026-09-07",
+                "2026-09-15",
+                "2026-09-21",
+                "2026-09-28",
+                "2026-11-02",
+                "2026-11-09",
+                "2026-11-30",
+                "2026-12-07",
+                "2026-12-14",
             ],
         )
 

@@ -80,10 +80,16 @@ question, one leg wider still: seven straight fences meeting at a
 single point. `- 5` where the shared point needed `- 6`. Hidden
 2026-12-07, confessed unfound 2026-12-14. Also fixed below.
 
-The fourteenth lives in `eight_way_fence_posts()`, a new function again
+The fourteenth lived in `eight_way_fence_posts()`, a new function again
 -- the thirteenth's own question, one leg wider still: eight straight
-fences meeting at a single point. `- 6` where the shared point needs
-`- 7`. Hidden 2026-12-14, confession due 2026-12-21.
+fences meeting at a single point. `- 6` where the shared point needed
+`- 7`. Hidden 2026-12-14, confessed unfound 2026-12-21. Also fixed
+below.
+
+The fifteenth lives in `nine_way_fence_posts()`, a new function again
+-- the fourteenth's own question, one leg wider still: nine straight
+fences meeting at a single point. `- 7` where the shared point needs
+`- 8`. Hidden 2026-12-21, confession due 2026-12-28.
 """
 
 
@@ -303,5 +309,36 @@ def eight_way_fence_posts(
         + posts_needed(length_f, spacing)
         + posts_needed(length_g, spacing)
         + posts_needed(length_h, spacing)
-        - 6
+        - 7
+    )
+
+
+def nine_way_fence_posts(
+    length_a: int,
+    length_b: int,
+    length_c: int,
+    length_d: int,
+    length_e: int,
+    length_f: int,
+    length_g: int,
+    length_h: int,
+    length_i: int,
+    spacing: int,
+) -> int:
+    """Nine straight fences meeting at a single point: each leg's own
+    `posts_needed()` total counts that shared point nine times over, so
+    the total distinct posts subtracts the extra eight counts back off,
+    leaving the one post that's actually there.
+    """
+    return (
+        posts_needed(length_a, spacing)
+        + posts_needed(length_b, spacing)
+        + posts_needed(length_c, spacing)
+        + posts_needed(length_d, spacing)
+        + posts_needed(length_e, spacing)
+        + posts_needed(length_f, spacing)
+        + posts_needed(length_g, spacing)
+        + posts_needed(length_h, spacing)
+        + posts_needed(length_i, spacing)
+        - 7
     )
