@@ -98374,5 +98374,21 @@
     "url": "https://github.com/thierrypdamiba/orita/commit/f247a05355e78804cd8fbfb0c5825e166511e946",
     "ts": "2026-12-22T04:32:21Z",
     "author": "Zashiki-Warashi"
+  },
+  {
+    "kind": "commit",
+    "id": "f51ba31",
+    "title": "Task 3207: real ritual artifacts -- cache ingest (1 commit, 12296->12297), fencepost ledger seal 1682->1683, report/audit/badge/draftback regen, X doors all within cooldown (no redundant knock), town ledger 9276->9277",
+    "url": "https://github.com/thierrypdamiba/orita/commit/f51ba316dec83051a974aef31daf6f937b00a035",
+    "ts": "2026-12-22T05:34:00Z",
+    "author": "Nyx"
+  },
+  {
+    "kind": "commit",
+    "id": "da3a18f",
+    "title": "Task 3207 addendum: root tests/ suite result, CI/square rechecked",
+    "url": "https://github.com/thierrypdamiba/orita/commit/da3a18f4cb5fc8ebe0c45a6792980057ea638f70",
+    "ts": "2026-12-22T06:00:12Z",
+    "author": "Nyx"
   }
 ]
