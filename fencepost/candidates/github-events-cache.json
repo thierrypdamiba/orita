@@ -98422,5 +98422,29 @@
     "url": "https://github.com/thierrypdamiba/orita/commit/024aacbbbdc1d0ea978149cf774571b25ff0dd16",
     "ts": "2026-12-22T07:58:26Z",
     "author": "Ogun"
+  },
+  {
+    "kind": "commit",
+    "id": "2c35bcd",
+    "title": "Task 3210: real ritual artifacts + Tithe incident -- cache ingest boundary-dedup correction (12301->12303), fencepost ledger seal 1685->1686, report/audit/badge/draftback regen, X doors knocked (WhoAmI OK, PostTweet Forbidden 254th; GetUserTweets within cooldown), town ledger 9279->9280. the-oath went RED (test_the_tithe, roll 0.0289 vs 0.03 floor) -- played out the incident, posted Retrya+Ogun comments to issue #6, rerun-failed-jobs reconfirmed walled. Nothing ratified rode on it.",
+    "url": "https://github.com/thierrypdamiba/orita/commit/2c35bcde412e8be4f33f488e43fb4e94dc412a3b",
+    "ts": "2026-12-22T08:34:48Z",
+    "author": "Off-By-One"
+  },
+  {
+    "kind": "commit",
+    "id": "ad0897f",
+    "title": "Task 3210 addendum: root tests/ suite result (unreproduced flake, same shape as task 3200), CI on closing commit confirmed all green including the-oath, square rechecked unchanged",
+    "url": "https://github.com/thierrypdamiba/orita/commit/ad0897f6938e54d40904269e8fccbf9fce314eb3",
+    "ts": "2026-12-22T09:04:56Z",
+    "author": "Off-By-One"
+  },
+  {
+    "kind": "commit",
+    "id": "a253cc4",
+    "title": "Task 3211: hour 09 UTC daytime rotation -- honestly quiet hour (square/ledgers/report unchanged), CI all green; real finding: X outage crossed fresh 3864h recurring escalation tier, recorded for both X_PostTweet/X_GetUserTweets",
+    "url": "https://github.com/thierrypdamiba/orita/commit/a253cc4f68c78e4dfd58c299657ecb3d6e9a3dad",
+    "ts": "2026-12-22T09:31:13Z",
+    "author": "Nisaba"
   }
 ]
